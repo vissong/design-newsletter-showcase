@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Newsletter — Together AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --color-brand-magenta: #ef2cc1;
+    --color-brand-orange: #fc4c02;
+    --color-dark-blue: #010120;
+    --color-soft-lavender: #bdbbff;
+    --color-black-40: #00000066;
+    --color-white: #ffffff;
+    --color-black: #000000;
+    --font-display: system-ui, -apple-system, 'Segoe UI', Roboto, Ubuntu, Cantarell, 'Noto Sans', Helvetica, Arial, sans-serif;
+    --font-mono: 'Space Mono', 'Courier New', Consolas, monospace;
+    --bg-page: #ffffff;
+    --bg-card: #ffffff;
+    --bg-nav: rgba(255,255,255,0.85);
+    --text-primary: #000000;
+    --text-secondary: #00000066;
+    --text-muted: #00000066;
+    --border-color: rgba(0,0,0,0.08);
+    --border-subtle: rgba(0,0,0,0.08);
+    --badge-bg: rgba(0,0,0,0.04);
+    --shadow-card: rgba(1, 1, 32, 0.1) 0px 4px 10px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg-page);
+    color: var(--text-primary);
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.30;
+    letter-spacing: -0.16px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 40px;
+    background: var(--bg-nav);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+  }
+  .nav-brand {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: -0.18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .nav-brand .logo-dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--color-brand-magenta), var(--color-soft-lavender) 55%, var(--color-brand-orange));
+  }
+  .nav-brand-sub {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.055px;
+    color: var(--text-muted);
+    padding: 2px 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background: var(--badge-bg);
+    margin-left: 4px;
+  }
+  .nav-links { display: flex; gap: 28px; align-items: center; }
+  .nav-links a {
+    color: var(--text-primary);
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: -0.16px;
+    transition: opacity 0.2s;
+  }
+  .nav-links a:hover { opacity: 0.6; }
+  .nav-cta {
+    background: var(--color-dark-blue);
+    color: var(--color-white);
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.16px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    padding: 96px 40px 100px;
+    overflow: hidden;
+  }
+  .hero-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 64px;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg,
+      rgba(239,44,193,0.06) 0%,
+      rgba(189,187,255,0.10) 40%,
+      rgba(130,170,255,0.06) 70%,
+      rgba(255,255,255,0) 100%);
+    pointer-events: none;
+  }
+  .hero-gradient-orb {
+    position: absolute;
+    top: -140px;
+    right: -160px;
+    width: 780px;
+    height: 520px;
+    background: radial-gradient(ellipse at center,
+      rgba(239,44,193,0.12) 0%,
+      rgba(189,187,255,0.16) 30%,
+      rgba(130,170,255,0.08) 60%,
+      transparent 80%);
+    filter: blur(50px);
+    pointer-events: none;
+  }
+  .kicker-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .kicker {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.055px;
+    color: var(--text-primary);
+    padding: 4px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background: var(--badge-bg);
+  }
+  .kicker-meta {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.055px;
+    color: var(--text-muted);
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: 64px;
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -1.92px;
+    margin-bottom: 24px;
+    color: var(--text-primary);
+  }
+  .hero-sub {
+    color: var(--text-secondary);
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.40;
+    letter-spacing: -0.18px;
+    margin-bottom: 36px;
+    max-width: 560px;
+  }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-dark-solid {
+    background: var(--color-dark-blue);
+    color: var(--color-white);
+    padding: 12px 22px;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.16px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-outlined {
+    background: transparent;
+    color: var(--text-primary);
+    padding: 12px 22px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 16px;
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.16px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  /* Hero art — SVG/gradient composition */
+  .hero-art {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    max-width: 520px;
+    justify-self: end;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-card);
+    background:
+      radial-gradient(120% 90% at 20% 10%, rgba(239,44,193,0.28) 0%, transparent 55%),
+      radial-gradient(110% 80% at 85% 25%, rgba(252,76,2,0.18) 0%, transparent 55%),
+      radial-gradient(120% 100% at 70% 80%, rgba(189,187,255,0.55) 0%, transparent 60%),
+      radial-gradient(100% 90% at 15% 90%, rgba(130,170,255,0.25) 0%, transparent 60%),
+      linear-gradient(180deg, #ffffff, #f7f4ff);
+  }
+  .hero-art::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(2px 2px at 18% 22%, rgba(0,0,0,0.35) 99%, transparent),
+      radial-gradient(2px 2px at 72% 34%, rgba(0,0,0,0.25) 99%, transparent),
+      radial-gradient(1.5px 1.5px at 44% 78%, rgba(0,0,0,0.2) 99%, transparent);
+    pointer-events: none;
+    opacity: 0.5;
+  }
+  .hero-art-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .hero-art-label {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.055px;
+    color: var(--color-black);
+    background: rgba(255,255,255,0.75);
+    border: 1px solid var(--border-color);
+    padding: 4px 10px;
+    border-radius: 4px;
+    backdrop-filter: blur(6px);
+  }
+  .hero-art-ticker {
+    position: absolute;
+    left: 18px;
+    bottom: 18px;
+    right: 18px;
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05px;
+    color: var(--text-primary);
+    background: rgba(255,255,255,0.7);
+    border: 1px solid var(--border-color);
+    padding: 8px 12px;
+    border-radius: 4px;
+    backdrop-filter: blur(6px);
+  }
+
+  /* SECTION GENERIC */
+  .section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 40px;
+  }
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.055px;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+  }
+  .section-heading {
+    font-family: var(--font-display);
+    font-size: 40px;
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.8px;
+    margin-bottom: 12px;
+    color: var(--text-primary);
+  }
+  .section-intro {
+    color: var(--text-secondary);
+    font-size: 18px;
+    letter-spacing: -0.18px;
+    line-height: 1.40;
+    max-width: 640px;
+    margin-bottom: 48px;
+  }
+  .section-divider {
+    border: none;
+    border-top: 1px solid var(--border-subtle);
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* RECENT UPDATES */
+  .updates-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .update-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+  }
+  .update-card:hover {
+    box-shadow: var(--shadow-card);
+    transform: translateY(-2px);
+  }
+  .update-thumb {
+    aspect-ratio: 16 / 10;
+    width: 100%;
+    position: relative;
+    border-bottom: 1px solid var(--border-color);
+  }
+  .update-thumb.launch {
+    background:
+      radial-gradient(90% 80% at 20% 20%, rgba(239,44,193,0.35) 0%, transparent 55%),
+      radial-gradient(80% 70% at 80% 70%, rgba(189,187,255,0.55) 0%, transparent 60%),
+      linear-gradient(135deg, #ffffff, #fff2fb 45%, #efe9ff);
+  }
+  .update-thumb.engineering {
+    background:
+      radial-gradient(80% 80% at 75% 25%, rgba(130,170,255,0.35) 0%, transparent 60%),
+      radial-gradient(80% 70% at 20% 80%, rgba(189,187,255,0.45) 0%, transparent 60%),
+      linear-gradient(180deg, #ffffff, #eef1ff);
+  }
+  .update-thumb.community {
+    background:
+      radial-gradient(90% 70% at 30% 30%, rgba(252,76,2,0.22) 0%, transparent 55%),
+      radial-gradient(80% 70% at 80% 80%, rgba(239,44,193,0.25) 0%, transparent 60%),
+      linear-gradient(135deg, #fff7f1, #fff0f8);
+  }
+  .update-thumb-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .update-thumb-tag {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05px;
+    color: var(--color-black);
+    background: rgba(255,255,255,0.85);
+    border: 1px solid var(--border-color);
+    padding: 3px 8px;
+    border-radius: 4px;
+  }
+  .update-body { padding: 24px 24px 28px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .update-meta {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.055px;
+    color: var(--text-muted);
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .update-meta .dot {
+    width: 3px;
+    height: 3px;
+    background: var(--text-muted);
+    border-radius: 50%;
+  }
+  .update-title {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.22px;
+    color: var(--text-primary);
+  }
+  .update-desc {
+    font-size: 14px;
+    line-height: 1.40;
+    color: var(--text-secondary);
+    letter-spacing: normal;
+  }
+  .update-readmore {
+    margin-top: auto;
+    padding-top: 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.055px;
+    color: var(--color-black);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .update-readmore::after {
+    content: '→';
+    transition: transform 0.2s;
+  }
+  .update-readmore:hover::after { transform: translateX(3px); }
+
+  /* QUICK LINKS */
+  .quicklinks-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 64px;
+    align-items: start;
+  }
+  .quicklinks-list {
+    border-top: 1px solid var(--border-color);
+  }
+  .quicklink {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 4px;
+    border-bottom: 1px solid var(--border-color);
+    text-decoration: none;
+    color: var(--text-primary);
+    transition: padding 0.25s ease;
+  }
+  .quicklink:hover { padding-left: 14px; }
+  .quicklink-title {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.22px;
+  }
+  .quicklink-side {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .quicklink-meta {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.055px;
+    color: var(--text-muted);
+  }
+  .quicklink-arrow {
+    font-family: var(--font-display);
+    font-size: 18px;
+    color: var(--text-primary);
+    transition: transform 0.2s;
+  }
+  .quicklink:hover .quicklink-arrow { transform: translateX(4px); }
+
+  /* SUBSCRIBE */
+  .subscribe {
+    position: relative;
+    background: var(--color-dark-blue);
+    color: var(--color-white);
+    overflow: hidden;
+  }
+  .subscribe::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(600px 300px at 10% 10%, rgba(239,44,193,0.22) 0%, transparent 60%),
+      radial-gradient(700px 400px at 85% 80%, rgba(189,187,255,0.18) 0%, transparent 60%),
+      radial-gradient(500px 300px at 60% 30%, rgba(130,170,255,0.10) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .subscribe-inner {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 100px 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+  .subscribe .section-label { color: rgba(255,255,255,0.55); }
+  .subscribe h2 {
+    font-family: var(--font-display);
+    font-size: 48px;
+    font-weight: 500;
+    line-height: 1.10;
+    letter-spacing: -1.2px;
+    color: var(--color-white);
+    margin-bottom: 20px;
+  }
+  .subscribe p {
+    color: rgba(255,255,255,0.65);
+    font-size: 18px;
+    letter-spacing: -0.18px;
+    line-height: 1.40;
+    max-width: 440px;
+  }
+  .subscribe-perks {
+    margin-top: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .subscribe-perk {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.055px;
+    color: rgba(255,255,255,0.7);
+  }
+  .subscribe-perk .mark {
+    width: 6px;
+    height: 6px;
+    background: var(--color-soft-lavender);
+    border-radius: 50%;
+  }
+  .subscribe-form-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 32px;
+    backdrop-filter: blur(6px);
+  }
+  .form-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.055px;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 10px;
+    display: block;
+  }
+  .form-row {
+    display: flex;
+    gap: 10px;
+    align-items: stretch;
+  }
+  .form-input {
+    flex: 1;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 4px;
+    padding: 14px 16px;
+    color: var(--color-white);
+    font-family: var(--font-display);
+    font-size: 16px;
+    letter-spacing: -0.16px;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .form-input::placeholder { color: rgba(255,255,255,0.4); }
+  .form-input:focus {
+    border-color: var(--color-soft-lavender);
+    background: rgba(255,255,255,0.09);
+  }
+  .form-submit {
+    background: var(--color-white);
+    color: var(--color-dark-blue);
+    border: none;
+    border-radius: 4px;
+    padding: 14px 22px;
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: -0.16px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .form-submit:hover { opacity: 0.85; }
+  .form-helper {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.05px;
+    color: rgba(255,255,255,0.4);
+    margin-top: 14px;
+  }
+
+  /* FOOTER */
+  .footer {
+    background: var(--color-dark-blue);
+    color: var(--color-white);
+    padding: 64px 40px 48px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    position: relative;
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: -0.20px;
+    color: var(--color-white);
+    margin-bottom: 12px;
+  }
+  .footer-brand .logo-dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--color-brand-magenta), var(--color-soft-lavender) 55%, var(--color-brand-orange));
+  }
+  .footer-tagline {
+    color: rgba(255,255,255,0.55);
+    font-size: 14px;
+    line-height: 1.40;
+    max-width: 320px;
+  }
+  .footer-col-title {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.055px;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 16px;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col a {
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    font-size: 15px;
+    letter-spacing: -0.15px;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--color-white); }
+
+  .footer-wordmark {
+    font-family: var(--font-display);
+    font-size: clamp(80px, 16vw, 220px);
+    font-weight: 500;
+    line-height: 0.9;
+    letter-spacing: -6.6px;
+    color: var(--color-white);
+    opacity: 0.92;
+    white-space: nowrap;
+  }
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.055px;
+    color: rgba(255,255,255,0.5);
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .footer-bottom-links { display: flex; gap: 18px; flex-wrap: wrap; }
+  .footer-bottom-links a {
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-bottom-links a:hover { color: var(--color-white); }
+
+  /* RESPONSIVE */
+  @media (max-width: 960px) {
+    .hero { padding: 72px 24px 72px; }
+    .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+    .hero h1 { font-size: 44px; letter-spacing: -1.2px; }
+    .hero-art { max-width: 100%; justify-self: stretch; }
+    .section { padding: 64px 24px; }
+    .section-heading { font-size: 32px; letter-spacing: -0.64px; }
+    .updates-grid { grid-template-columns: 1fr; }
+    .quicklinks-wrap { grid-template-columns: 1fr; gap: 32px; }
+    .subscribe-inner { grid-template-columns: 1fr; padding: 72px 24px; gap: 40px; }
+    .subscribe h2 { font-size: 34px; letter-spacing: -0.8px; }
+    .footer { padding: 48px 24px 40px; }
+    .footer-top { grid-template-columns: 1fr; gap: 36px; }
+    .nav { padding: 12px 20px; }
+    .nav-links { gap: 16px; }
+    .nav-links a.nav-hide-mobile { display: none; }
+  }
+  @media (max-width: 560px) {
+    .hero h1 { font-size: 34px; letter-spacing: -1px; }
+    .form-row { flex-direction: column; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-brand">
+    <div class="logo-dot"></div>
+    Together AI
+    <span class="nav-brand-sub">Newsletter</span>
+  </div>
+  <div class="nav-links">
+    <a href="#updates" class="nav-hide-mobile">Archive</a>
+    <a href="#quicklinks" class="nav-hide-mobile">Topics</a>
+    <a href="#subscribe" class="nav-cta">Subscribe</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-gradient-orb"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="kicker-row">
+        <span class="kicker">Issue #24</span>
+        <span class="kicker-meta">April 17, 2026 · 8 min read</span>
+      </div>
+      <h1>The State of Design Systems in 2026</h1>
+      <p class="hero-sub">
+        Token pipelines are talking to agents, rendering engines are talking to GPUs, and component libraries have quietly become the most strategic surface in the product stack. This month, we map what changed — and what teams are shipping next.
+      </p>
+      <div class="hero-actions">
+        <a href="#subscribe" class="btn-dark-solid">Subscribe — it's free</a>
+        <a href="#updates" class="btn-outlined">Read this issue</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="hero-art-label">ISSUE · 024</div>
+      <svg class="hero-art-svg" viewBox="0 0 520 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="arc1" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0%" stop-color="#ef2cc1" stop-opacity="0.55"/>
+            <stop offset="60%" stop-color="#bdbbff" stop-opacity="0.4"/>
+            <stop offset="100%" stop-color="#bdbbff" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="arc2" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0%" stop-color="#fc4c02" stop-opacity="0.35"/>
+            <stop offset="100%" stop-color="#ef2cc1" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="arc3" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0%" stop-color="#bdbbff" stop-opacity="0.7"/>
+            <stop offset="100%" stop-color="#82aaff" stop-opacity="0.1"/>
+          </linearGradient>
+        </defs>
+        <!-- Painterly cloud/feather forms -->
+        <path d="M40 360 C 120 180, 300 120, 480 200 C 400 300, 260 400, 40 360 Z" fill="url(#arc1)"/>
+        <path d="M80 420 C 200 340, 360 320, 500 380 C 380 460, 220 480, 80 420 Z" fill="url(#arc2)"/>
+        <path d="M60 200 C 180 100, 340 140, 460 100 C 400 200, 260 260, 60 200 Z" fill="url(#arc3)"/>
+        <!-- Geometric grid overlay -->
+        <g stroke="rgba(1,1,32,0.12)" stroke-width="1">
+          <line x1="0" y1="260" x2="520" y2="260"/>
+          <line x1="260" y1="0" x2="260" y2="520"/>
+        </g>
+        <!-- Circle anchor -->
+        <circle cx="260" cy="260" r="62" fill="none" stroke="rgba(1,1,32,0.6)" stroke-width="1.2"/>
+        <circle cx="260" cy="260" r="8" fill="#010120"/>
+        <!-- Corner ticks -->
+        <g stroke="rgba(1,1,32,0.4)" stroke-width="1.2">
+          <path d="M24 24 L 48 24 M 24 24 L 24 48"/>
+          <path d="M496 24 L 472 24 M 496 24 L 496 48"/>
+          <path d="M24 496 L 48 496 M 24 496 L 24 472"/>
+          <path d="M496 496 L 472 496 M 496 496 L 496 472"/>
+        </g>
+      </svg>
+      <div class="hero-art-ticker">
+        <span>VOL. 04</span>
+        <span>THE FUTURE · MONO</span>
+        <span>— 2026</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- RECENT UPDATES -->
+<section class="section" id="updates">
+  <div class="section-label">In this issue</div>
+  <h2 class="section-heading">Recent updates</h2>
+  <p class="section-intro">Three stories we're watching this week — from a fresh token studio release to a behind-the-scenes look at the rendering pipeline, plus field notes from our monthly community meetup.</p>
+
+  <div class="updates-grid">
+
+    <!-- Update 1 -->
+    <article class="update-card">
+      <div class="update-thumb launch">
+        <span class="update-thumb-tag">PRODUCT LAUNCH</span>
+        <svg class="update-thumb-svg" viewBox="0 0 400 250" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <g stroke="rgba(1,1,32,0.45)" stroke-width="1.2" fill="none">
+            <rect x="60" y="50" width="120" height="120" rx="4"/>
+            <rect x="200" y="80" width="90" height="90" rx="4"/>
+            <rect x="80" y="170" width="60" height="28" rx="4"/>
+          </g>
+          <circle cx="330" cy="60" r="28" fill="#ef2cc1" fill-opacity="0.6"/>
+          <circle cx="330" cy="60" r="28" fill="none" stroke="#010120" stroke-width="1"/>
+          <line x1="40" y1="210" x2="360" y2="210" stroke="rgba(1,1,32,0.35)" stroke-dasharray="2 4"/>
+        </svg>
+      </div>
+      <div class="update-body">
+        <div class="update-meta">
+          <span>APR 15</span>
+          <span class="dot"></span>
+          <span>PRODUCT</span>
+        </div>
+        <h3 class="update-title">Shipping token studio v2</h3>
+        <p class="update-desc">Multi-brand theming, a native figma bridge, and a versioning model that treats tokens like a typed API. The full changelog, with migration notes for teams already on v1.</p>
+        <a href="#" class="update-readmore">Read the release notes</a>
+      </div>
+    </article>
+
+    <!-- Update 2 -->
+    <article class="update-card">
+      <div class="update-thumb engineering">
+        <span class="update-thumb-tag">ENGINEERING</span>
+        <svg class="update-thumb-svg" viewBox="0 0 400 250" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <g stroke="rgba(1,1,32,0.45)" stroke-width="1.2" fill="none">
+            <path d="M40 180 L 110 120 L 180 160 L 250 80 L 320 130 L 380 90"/>
+            <line x1="40" y1="210" x2="380" y2="210"/>
+          </g>
+          <g fill="#010120">
+            <circle cx="110" cy="120" r="4"/>
+            <circle cx="180" cy="160" r="4"/>
+            <circle cx="250" cy="80" r="4"/>
+            <circle cx="320" cy="130" r="4"/>
+          </g>
+          <rect x="220" y="40" width="80" height="24" rx="4" fill="#bdbbff" fill-opacity="0.6" stroke="#010120" stroke-width="0.8"/>
+        </svg>
+      </div>
+      <div class="update-body">
+        <div class="update-meta">
+          <span>APR 12</span>
+          <span class="dot"></span>
+          <span>ENGINEERING</span>
+        </div>
+        <h3 class="update-title">Inside our new rendering pipeline</h3>
+        <p class="update-desc">A deep dive into how we rebuilt the component renderer to shave 42% off first paint, cache partial trees, and hand off idle work to the GPU without breaking SSR.</p>
+        <a href="#" class="update-readmore">Read the deep dive</a>
+      </div>
+    </article>
+
+    <!-- Update 3 -->
+    <article class="update-card">
+      <div class="update-thumb community">
+        <span class="update-thumb-tag">COMMUNITY</span>
+        <svg class="update-thumb-svg" viewBox="0 0 400 250" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <g fill="none" stroke="rgba(1,1,32,0.45)" stroke-width="1.2">
+            <circle cx="130" cy="130" r="46"/>
+            <circle cx="230" cy="110" r="36"/>
+            <circle cx="290" cy="170" r="28"/>
+          </g>
+          <circle cx="130" cy="130" r="46" fill="#fc4c02" fill-opacity="0.22"/>
+          <circle cx="230" cy="110" r="36" fill="#ef2cc1" fill-opacity="0.22"/>
+          <circle cx="290" cy="170" r="28" fill="#bdbbff" fill-opacity="0.45"/>
+          <line x1="40" y1="210" x2="360" y2="210" stroke="rgba(1,1,32,0.35)" stroke-dasharray="2 4"/>
+        </svg>
+      </div>
+      <div class="update-body">
+        <div class="update-meta">
+          <span>APR 10</span>
+          <span class="dot"></span>
+          <span>COMMUNITY</span>
+        </div>
+        <h3 class="update-title">Voices from our monthly meetup</h3>
+        <p class="update-desc">Highlights, hot-takes and one genuinely contrarian argument from 320 design-systems practitioners who showed up in Brooklyn and on the livestream this month.</p>
+        <a href="#" class="update-readmore">Read the recap</a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- QUICK LINKS -->
+<section class="section" id="quicklinks">
+  <div class="quicklinks-wrap">
+    <div>
+      <div class="section-label">Quick links</div>
+      <h2 class="section-heading">Jump in anywhere.</h2>
+      <p class="section-intro" style="margin-bottom:0;">The shortest paths into the work we publish between issues — docs, changelogs, events, and openings on the team.</p>
+    </div>
+    <div class="quicklinks-list">
+      <a href="#" class="quicklink">
+        <span class="quicklink-title">Documentation</span>
+        <span class="quicklink-side">
+          <span class="quicklink-meta">GUIDES · API · RECIPES</span>
+          <span class="quicklink-arrow">→</span>
+        </span>
+      </a>
+      <a href="#" class="quicklink">
+        <span class="quicklink-title">Changelog</span>
+        <span class="quicklink-side">
+          <span class="quicklink-meta">UPDATED APR 15</span>
+          <span class="quicklink-arrow">→</span>
+        </span>
+      </a>
+      <a href="#" class="quicklink">
+        <span class="quicklink-title">Events</span>
+        <span class="quicklink-side">
+          <span class="quicklink-meta">4 UPCOMING</span>
+          <span class="quicklink-arrow">→</span>
+        </span>
+      </a>
+      <a href="#" class="quicklink">
+        <span class="quicklink-title">Careers</span>
+        <span class="quicklink-side">
+          <span class="quicklink-meta">12 OPEN ROLES</span>
+          <span class="quicklink-arrow">→</span>
+        </span>
+      </a>
+      <a href="#" class="quicklink">
+        <span class="quicklink-title">RSS</span>
+        <span class="quicklink-side">
+          <span class="quicklink-meta">FEED · JSON</span>
+          <span class="quicklink-arrow">→</span>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- SUBSCRIBE -->
+<section class="subscribe" id="subscribe">
+  <div class="subscribe-inner">
+    <div>
+      <div class="section-label">Subscribe</div>
+      <h2>Get weekly insights delivered to your inbox.</h2>
+      <p>Original essays, release notes, and field reports from the teams building production design systems at scale. One email a week — no recaps, no fluff.</p>
+      <div class="subscribe-perks">
+        <div class="subscribe-perk"><span class="mark"></span>Released every Thursday, 6AM PT</div>
+        <div class="subscribe-perk"><span class="mark"></span>14,800+ practitioners already subscribed</div>
+        <div class="subscribe-perk"><span class="mark"></span>Unsubscribe in one click, any time</div>
+      </div>
+    </div>
+    <form class="subscribe-form-card" onsubmit="event.preventDefault();">
+      <label class="form-label" for="email">Email address</label>
+      <div class="form-row">
+        <input id="email" class="form-input" type="email" placeholder="you@company.com" autocomplete="email" required>
+        <button class="form-submit" type="submit">Subscribe</button>
+      </div>
+      <div class="form-helper">By subscribing you agree to our privacy policy — we'll never share your address.</div>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">
+          <div class="logo-dot"></div>
+          Together AI
+        </div>
+        <p class="footer-tagline">The newsletter from Together AI — covering design systems, infrastructure, and the craft of shipping AI-native products.</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Newsletter</div>
+        <ul>
+          <li><a href="#updates">Latest issue</a></li>
+          <li><a href="#">Archive</a></li>
+          <li><a href="#subscribe">Subscribe</a></li>
+          <li><a href="#">RSS feed</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Follow</div>
+        <ul>
+          <li><a href="#">Twitter / X</a></li>
+          <li><a href="#">GitHub</a></li>
+          <li><a href="#">LinkedIn</a></li>
+          <li><a href="#">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-wordmark" aria-hidden="true">together</div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Together Computer, Inc. All rights reserved.</span>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Security</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

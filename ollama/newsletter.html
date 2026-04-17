@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ollama Newsletter — Issue #24</title>
+<style>
+  :root {
+    --black: #000000;
+    --near-black: #262626;
+    --darkest: #090909;
+    --white: #ffffff;
+    --snow: #fafafa;
+    --light-gray: #e5e5e5;
+    --border-light: #d4d4d4;
+    --stone: #737373;
+    --mid-gray: #525252;
+    --silver: #a3a3a3;
+    --btn-text-dark: #404040;
+    --font-display: system-ui, -apple-system, 'SF Pro Rounded', 'Segoe UI', Roboto, sans-serif;
+    --font-body: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    background: var(--white);
+    color: var(--black);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  /* NAV */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(12px);
+  }
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 40px;
+  }
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--black);
+    letter-spacing: -0.3px;
+  }
+  .nav-brand svg { display: block; }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+  .nav-links a {
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--black);
+  }
+  .nav-links a.muted { color: var(--stone); }
+  .btn-black {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--black);
+    color: var(--white);
+    border: 1px solid var(--black);
+    border-radius: 9999px;
+    padding: 10px 24px;
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .btn-gray {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--light-gray);
+    color: var(--near-black);
+    border: 1px solid var(--light-gray);
+    border-radius: 9999px;
+    padding: 10px 24px;
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 400;
+    cursor: pointer;
+  }
+  .btn-white {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--white);
+    color: var(--btn-text-dark);
+    border: 1px solid var(--border-light);
+    border-radius: 9999px;
+    padding: 10px 24px;
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 400;
+    cursor: pointer;
+  }
+
+  /* HERO */
+  .hero {
+    padding: 96px 0 72px;
+    text-align: center;
+  }
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--light-gray);
+    color: var(--near-black);
+    border-radius: 9999px;
+    padding: 6px 14px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.2px;
+    margin-bottom: 28px;
+  }
+  .kicker .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: var(--black);
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: 64px;
+    font-weight: 500;
+    line-height: 1.0;
+    letter-spacing: -0.5px;
+    color: var(--black);
+    max-width: 900px;
+    margin: 0 auto 24px;
+  }
+  .hero .lede {
+    max-width: 680px;
+    margin: 0 auto 36px;
+    color: var(--stone);
+    font-size: 18px;
+    line-height: 1.56;
+  }
+
+  /* HERO VISUAL — pure grayscale geometry */
+  .hero-visual {
+    margin: 56px auto 0;
+    max-width: 1040px;
+    aspect-ratio: 16 / 7;
+    background: var(--snow);
+    border: 1px solid var(--light-gray);
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-visual svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .hero-visual .caption {
+    position: absolute;
+    left: 24px;
+    bottom: 20px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--silver);
+    letter-spacing: 0.2px;
+  }
+  .hero-visual .issue-tag {
+    position: absolute;
+    right: 24px;
+    top: 20px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--silver);
+    letter-spacing: 0.2px;
+  }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--light-gray);
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* SECTION */
+  .section {
+    padding: 88px 0;
+  }
+  .section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+  }
+  .section-kicker {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--stone);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: 36px;
+    font-weight: 500;
+    line-height: 1.11;
+    color: var(--black);
+    letter-spacing: -0.3px;
+  }
+  .section-link {
+    color: var(--near-black);
+    font-size: 16px;
+    border-bottom: 1px solid var(--light-gray);
+    padding-bottom: 2px;
+  }
+
+  /* UPDATES GRID */
+  .updates-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .update-card {
+    background: var(--white);
+    border: 1px solid var(--light-gray);
+    border-radius: 12px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-height: 340px;
+  }
+  .update-thumb {
+    aspect-ratio: 16 / 10;
+    background: var(--snow);
+    border: 1px solid var(--light-gray);
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+  .update-thumb svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .update-tag {
+    display: inline-flex;
+    align-items: center;
+    background: var(--light-gray);
+    color: var(--near-black);
+    border-radius: 9999px;
+    padding: 4px 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.4px;
+    width: fit-content;
+  }
+  .update-title {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--black);
+    letter-spacing: -0.2px;
+  }
+  .update-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 8px;
+    color: var(--silver);
+    font-family: var(--font-mono);
+    font-size: 12px;
+  }
+  .update-meta .read {
+    color: var(--near-black);
+    border-bottom: 1px solid var(--light-gray);
+    padding-bottom: 1px;
+    font-family: var(--font-body);
+    font-size: 14px;
+  }
+
+  /* QUICK LINKS */
+  .quick-links-section {
+    padding: 72px 0;
+    background: var(--snow);
+  }
+  .quick-links-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+  .quick-links-inner .section-kicker { margin-bottom: 10px; }
+  .quick-links-inner h3 {
+    font-family: var(--font-display);
+    font-size: 30px;
+    font-weight: 500;
+    line-height: 1.15;
+    color: var(--black);
+    letter-spacing: -0.2px;
+  }
+  .quick-links-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .quick-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--white);
+    border: 1px solid var(--light-gray);
+    border-radius: 9999px;
+    padding: 10px 20px;
+    font-size: 15px;
+    color: var(--near-black);
+  }
+  .quick-link .arrow {
+    color: var(--silver);
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+
+  /* SUBSCRIBE */
+  .subscribe {
+    padding: 112px 0;
+    text-align: center;
+  }
+  .subscribe .mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border: 1px solid var(--light-gray);
+    border-radius: 12px;
+    margin-bottom: 28px;
+    background: var(--snow);
+  }
+  .subscribe h2 {
+    font-family: var(--font-display);
+    font-size: 48px;
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.4px;
+    color: var(--black);
+    max-width: 760px;
+    margin: 0 auto 20px;
+  }
+  .subscribe p {
+    color: var(--stone);
+    font-size: 18px;
+    line-height: 1.56;
+    max-width: 560px;
+    margin: 0 auto 36px;
+  }
+  .subscribe-form {
+    display: flex;
+    gap: 10px;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 6px;
+    background: var(--white);
+    border: 1px solid var(--light-gray);
+    border-radius: 9999px;
+  }
+  .subscribe-form input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 10px 20px;
+    font-family: var(--font-body);
+    font-size: 16px;
+    color: var(--black);
+  }
+  .subscribe-form input::placeholder { color: var(--silver); }
+  .subscribe-form button {
+    padding: 10px 24px;
+  }
+  .subscribe .fine {
+    margin-top: 20px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--silver);
+  }
+
+  /* ARCHIVE PEEK */
+  .archive-peek {
+    padding: 88px 0;
+    border-top: 1px solid var(--light-gray);
+  }
+  .archive-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0;
+    border-top: 1px solid var(--light-gray);
+  }
+  .archive-item {
+    padding: 24px 28px;
+    border-right: 1px solid var(--light-gray);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .archive-item:last-child { border-right: none; }
+  .archive-issue {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--silver);
+    letter-spacing: 0.2px;
+  }
+  .archive-title {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--near-black);
+    line-height: 1.3;
+  }
+  .archive-date {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--stone);
+    margin-top: auto;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--darkest);
+    color: var(--silver);
+    padding: 64px 0 32px;
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 40px;
+    align-items: start;
+  }
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--white);
+    letter-spacing: -0.3px;
+    margin-bottom: 12px;
+  }
+  .footer-tag {
+    color: var(--silver);
+    font-size: 14px;
+    max-width: 380px;
+    line-height: 1.6;
+  }
+  .socials {
+    display: flex;
+    gap: 10px;
+  }
+  .social {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 9999px;
+    border: 1px solid rgba(255,255,255,0.12);
+    color: var(--silver);
+  }
+  .social svg { display: block; }
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 48px auto 0;
+    padding: 20px 40px 0;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--silver);
+  }
+  .footer-bottom a { color: var(--silver); margin-left: 20px; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .updates-grid { grid-template-columns: 1fr; }
+    .quick-links-inner { grid-template-columns: 1fr; gap: 24px; }
+    .archive-row { grid-template-columns: 1fr; }
+    .archive-item { border-right: none; border-bottom: 1px solid var(--light-gray); }
+    .archive-item:last-child { border-bottom: none; }
+    .hero h1 { font-size: 44px; }
+    .subscribe h2 { font-size: 36px; }
+    .section-title { font-size: 28px; }
+    .footer-inner { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; gap: 12px; padding-top: 20px; }
+    .nav-links a:not(.cta) { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="#">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M7 21c0-4 1.5-6 5-6s5 2 5 6"/>
+        <path d="M8 15c-2 0-3.5-1.5-3.5-4 0-3 2-6 5-6"/>
+        <path d="M16 15c2 0 3.5-1.5 3.5-4 0-3-2-6-5-6"/>
+        <circle cx="9.5" cy="10" r="0.6" fill="currentColor"/>
+        <circle cx="14.5" cy="10" r="0.6" fill="currentColor"/>
+      </svg>
+      ollama
+    </a>
+    <div class="nav-links">
+      <a href="#updates">Archive</a>
+      <a href="#quick">Topics</a>
+      <a href="#subscribe" class="btn-black cta">Subscribe</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="kicker"><span class="dot"></span>Issue #24 · April 17, 2026</div>
+    <h1>The State of Design Systems in 2026</h1>
+    <p class="lede">A monthly dispatch from the Ollama team on tooling, tokens, and the quiet work of building interfaces that get out of the way. This issue: what shipped, what we learned, and what&rsquo;s next.</p>
+
+    <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+      <a href="#subscribe" class="btn-black">Subscribe free</a>
+      <a href="#updates" class="btn-white">Read issue &rarr;</a>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <svg viewBox="0 0 1040 455" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#e5e5e5" stroke-width="1"/>
+          </pattern>
+          <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1" fill="#d4d4d4"/>
+          </pattern>
+        </defs>
+        <rect width="1040" height="455" fill="#fafafa"/>
+        <rect width="1040" height="455" fill="url(#grid)"/>
+
+        <!-- Large pill -->
+        <rect x="120" y="120" width="420" height="120" rx="60" fill="#ffffff" stroke="#e5e5e5"/>
+        <rect x="150" y="155" width="240" height="14" rx="7" fill="#e5e5e5"/>
+        <rect x="150" y="185" width="160" height="10" rx="5" fill="#ededed"/>
+        <circle cx="480" cy="180" r="20" fill="#000000"/>
+
+        <!-- Small pills -->
+        <rect x="580" y="130" width="160" height="44" rx="22" fill="#000000"/>
+        <rect x="755" y="130" width="120" height="44" rx="22" fill="#ffffff" stroke="#d4d4d4"/>
+        <rect x="580" y="186" width="100" height="34" rx="17" fill="#e5e5e5"/>
+        <rect x="695" y="186" width="80" height="34" rx="17" fill="#e5e5e5"/>
+        <rect x="790" y="186" width="90" height="34" rx="17" fill="#e5e5e5"/>
+
+        <!-- Card block -->
+        <rect x="120" y="280" width="320" height="120" rx="12" fill="#ffffff" stroke="#e5e5e5"/>
+        <rect x="140" y="300" width="60" height="10" rx="5" fill="#a3a3a3"/>
+        <rect x="140" y="320" width="240" height="14" rx="7" fill="#262626"/>
+        <rect x="140" y="345" width="200" height="10" rx="5" fill="#d4d4d4"/>
+        <rect x="140" y="362" width="160" height="10" rx="5" fill="#e5e5e5"/>
+
+        <rect x="460" y="280" width="200" height="120" rx="12" fill="#ffffff" stroke="#e5e5e5"/>
+        <rect x="478" y="298" width="40" height="40" rx="8" fill="#090909"/>
+        <rect x="478" y="348" width="120" height="10" rx="5" fill="#262626"/>
+        <rect x="478" y="368" width="80" height="8" rx="4" fill="#d4d4d4"/>
+
+        <rect x="680" y="280" width="240" height="120" rx="12" fill="#ffffff" stroke="#e5e5e5"/>
+        <rect x="700" y="300" width="60" height="10" rx="5" fill="#a3a3a3"/>
+        <rect x="700" y="322" width="180" height="12" rx="6" fill="#262626"/>
+        <rect x="700" y="345" width="140" height="10" rx="5" fill="#d4d4d4"/>
+        <rect x="700" y="365" width="90" height="28" rx="14" fill="#e5e5e5"/>
+
+        <!-- dot texture -->
+        <rect x="0" y="0" width="1040" height="60" fill="url(#dots)" opacity="0.6"/>
+        <rect x="0" y="395" width="1040" height="60" fill="url(#dots)" opacity="0.6"/>
+
+        <!-- Line accents -->
+        <line x1="0" y1="60" x2="1040" y2="60" stroke="#e5e5e5"/>
+        <line x1="0" y1="395" x2="1040" y2="395" stroke="#e5e5e5"/>
+      </svg>
+      <span class="issue-tag">ISSUE · 24</span>
+      <span class="caption">monochrome · pill-shaped · zero-shadow</span>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- RECENT UPDATES -->
+<section class="section" id="updates">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">Recent updates</div>
+        <h2 class="section-title">Three things worth your time</h2>
+      </div>
+      <a class="section-link" href="#">Full archive &rarr;</a>
+    </div>
+
+    <div class="updates-grid">
+
+      <article class="update-card">
+        <div class="update-thumb" aria-hidden="true">
+          <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice">
+            <rect width="320" height="200" fill="#ffffff"/>
+            <rect x="30" y="30" width="260" height="140" rx="12" fill="#fafafa" stroke="#e5e5e5"/>
+            <circle cx="70" cy="70" r="16" fill="#000000"/>
+            <rect x="100" y="60" width="140" height="10" rx="5" fill="#262626"/>
+            <rect x="100" y="76" width="90" height="8" rx="4" fill="#d4d4d4"/>
+            <rect x="50" y="110" width="70" height="24" rx="12" fill="#e5e5e5"/>
+            <rect x="128" y="110" width="90" height="24" rx="12" fill="#e5e5e5"/>
+            <rect x="226" y="110" width="50" height="24" rx="12" fill="#000000"/>
+            <rect x="50" y="146" width="220" height="8" rx="4" fill="#ededed"/>
+          </svg>
+        </div>
+        <div class="update-tag">Product launch</div>
+        <h3 class="update-title">Shipping token studio v2</h3>
+        <p style="color: var(--stone); font-size: 15px; line-height: 1.6;">A rebuilt editor for design tokens: faster diffing, cleaner export, and first-class support for monochrome scales.</p>
+        <div class="update-meta">
+          <span>APR 15</span>
+          <a class="read" href="#">Read &rarr;</a>
+        </div>
+      </article>
+
+      <article class="update-card">
+        <div class="update-thumb" aria-hidden="true">
+          <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice">
+            <rect width="320" height="200" fill="#ffffff"/>
+            <rect x="30" y="30" width="260" height="140" rx="12" fill="#090909"/>
+            <rect x="50" y="55" width="8" height="8" rx="4" fill="#737373"/>
+            <rect x="64" y="55" width="8" height="8" rx="4" fill="#525252"/>
+            <rect x="78" y="55" width="8" height="8" rx="4" fill="#404040"/>
+            <rect x="50" y="85" width="140" height="8" rx="4" fill="#e5e5e5"/>
+            <rect x="50" y="101" width="90" height="8" rx="4" fill="#737373"/>
+            <rect x="50" y="117" width="170" height="8" rx="4" fill="#a3a3a3"/>
+            <rect x="50" y="133" width="50" height="8" rx="4" fill="#e5e5e5"/>
+            <rect x="50" y="149" width="120" height="8" rx="4" fill="#525252"/>
+          </svg>
+        </div>
+        <div class="update-tag">Engineering</div>
+        <h3 class="update-title">Inside our new rendering pipeline</h3>
+        <p style="color: var(--stone); font-size: 15px; line-height: 1.6;">How we cut paint time in half by flattening the render tree and leaning on the platform&rsquo;s native compositor.</p>
+        <div class="update-meta">
+          <span>APR 11</span>
+          <a class="read" href="#">Read &rarr;</a>
+        </div>
+      </article>
+
+      <article class="update-card">
+        <div class="update-thumb" aria-hidden="true">
+          <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice">
+            <rect width="320" height="200" fill="#ffffff"/>
+            <rect x="30" y="30" width="260" height="140" rx="12" fill="#fafafa" stroke="#e5e5e5"/>
+            <circle cx="80" cy="100" r="22" fill="#ffffff" stroke="#d4d4d4"/>
+            <circle cx="120" cy="100" r="22" fill="#ffffff" stroke="#d4d4d4"/>
+            <circle cx="160" cy="100" r="22" fill="#000000"/>
+            <circle cx="200" cy="100" r="22" fill="#ffffff" stroke="#d4d4d4"/>
+            <circle cx="240" cy="100" r="22" fill="#ffffff" stroke="#d4d4d4"/>
+            <rect x="60" y="140" width="200" height="8" rx="4" fill="#d4d4d4"/>
+            <rect x="100" y="154" width="120" height="6" rx="3" fill="#e5e5e5"/>
+          </svg>
+        </div>
+        <div class="update-tag">Community</div>
+        <h3 class="update-title">Voices from our monthly meetup</h3>
+        <p style="color: var(--stone); font-size: 15px; line-height: 1.6;">Highlights and transcripts from April&rsquo;s open session — from motion rules to naming tokens you&rsquo;ll still like in 2028.</p>
+        <div class="update-meta">
+          <span>APR 08</span>
+          <a class="read" href="#">Read &rarr;</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- QUICK LINKS -->
+<section class="quick-links-section" id="quick">
+  <div class="quick-links-inner">
+    <div>
+      <div class="section-kicker">Quick links</div>
+      <h3>Jump to the parts you actually need.</h3>
+    </div>
+    <div class="quick-links-list">
+      <a class="quick-link" href="#">Documentation <span class="arrow">&rarr;</span></a>
+      <a class="quick-link" href="#">Changelog <span class="arrow">&rarr;</span></a>
+      <a class="quick-link" href="#">Events <span class="arrow">&rarr;</span></a>
+      <a class="quick-link" href="#">Careers <span class="arrow">&rarr;</span></a>
+      <a class="quick-link" href="#">RSS <span class="arrow">&rarr;</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- SUBSCRIBE -->
+<section class="subscribe" id="subscribe">
+  <div class="container">
+    <div class="mark" aria-hidden="true">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="5" width="18" height="14" rx="2"/>
+        <path d="M3 7l9 6 9-6"/>
+      </svg>
+    </div>
+    <h2>Get weekly insights delivered to your inbox</h2>
+    <p>One issue per week. Short, considered, and easy to skim. Unsubscribe any time, no drama.</p>
+
+    <form class="subscribe-form" onsubmit="event.preventDefault();">
+      <input type="email" placeholder="you@domain.com" aria-label="Email address">
+      <button type="submit" class="btn-black">Subscribe</button>
+    </form>
+    <div class="fine">Joined by 42,300 designers &amp; engineers · no spam, ever</div>
+  </div>
+</section>
+
+<!-- ARCHIVE PEEK -->
+<section class="archive-peek">
+  <div class="container">
+    <div class="section-head" style="margin-bottom: 28px;">
+      <div>
+        <div class="section-kicker">From the archive</div>
+        <h2 class="section-title" style="font-size: 28px;">Recent issues</h2>
+      </div>
+      <a class="section-link" href="#">Browse all &rarr;</a>
+    </div>
+    <div class="archive-row">
+      <div class="archive-item">
+        <span class="archive-issue">ISSUE 23</span>
+        <span class="archive-title">Writing CLI tools that feel calm</span>
+        <span class="archive-date">APR 10, 2026</span>
+      </div>
+      <div class="archive-item">
+        <span class="archive-issue">ISSUE 22</span>
+        <span class="archive-title">Notes on monochrome interfaces</span>
+        <span class="archive-date">APR 03, 2026</span>
+      </div>
+      <div class="archive-item">
+        <span class="archive-issue">ISSUE 21</span>
+        <span class="archive-title">The case for the pill shape</span>
+        <span class="archive-date">MAR 27, 2026</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7 21c0-4 1.5-6 5-6s5 2 5 6"/>
+          <path d="M8 15c-2 0-3.5-1.5-3.5-4 0-3 2-6 5-6"/>
+          <path d="M16 15c2 0 3.5-1.5 3.5-4 0-3-2-6-5-6"/>
+          <circle cx="9.5" cy="10" r="0.6" fill="currentColor"/>
+          <circle cx="14.5" cy="10" r="0.6" fill="currentColor"/>
+        </svg>
+        ollama
+      </div>
+      <div class="footer-tag">A quiet dispatch from the Ollama team. Tools, tokens, and the art of getting out of the way.</div>
+    </div>
+    <div class="socials" aria-label="Social links">
+      <a class="social" href="#" aria-label="Twitter">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2H21.5l-7.5 8.571L22.5 22h-6.656l-5.219-6.82L4.5 22H1.244l8.063-9.214L1.5 2h6.813l4.72 6.24L18.244 2zM17.1 20h1.81L7.028 4H5.1l12 16z"/></svg>
+      </a>
+      <a class="social" href="#" aria-label="GitHub">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.38 7.86 10.9.58.1.8-.25.8-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.26 3.38.96.1-.75.4-1.26.73-1.55-2.55-.3-5.24-1.28-5.24-5.7 0-1.26.45-2.3 1.2-3.1-.12-.3-.52-1.5.1-3.1 0 0 .97-.3 3.2 1.18a11.1 11.1 0 0 1 5.82 0c2.23-1.48 3.2-1.18 3.2-1.18.62 1.6.22 2.8.1 3.1.75.8 1.2 1.84 1.2 3.1 0 4.43-2.7 5.4-5.26 5.68.42.36.78 1.06.78 2.15v3.18c0 .32.2.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
+      </a>
+      <a class="social" href="#" aria-label="LinkedIn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.66H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>&copy; 2026 Ollama, Inc. All rights reserved.</div>
+    <div>
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">RSS</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

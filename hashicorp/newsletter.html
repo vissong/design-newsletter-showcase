@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HashiCorp Newsletter — Issue #24</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --color-black: #000000;
+    --color-dark-charcoal: #15181e;
+    --color-near-black: #0d0e12;
+    --color-light-gray: #f1f2f3;
+    --color-mid-gray: #d5d7db;
+    --color-cool-gray: #b2b6bd;
+    --color-dark-gray: #656a76;
+    --color-charcoal: #3b3d45;
+    --color-near-white: #efeff1;
+
+    --color-terraform: #7b42bc;
+    --color-vault: #ffcf25;
+    --color-waypoint: #14c6cb;
+    --color-vagrant: #1868f2;
+    --color-purple-accent: #911ced;
+
+    --color-action-blue: #1060ff;
+    --color-link-blue: #2264d6;
+    --color-bright-blue: #2b89ff;
+
+    --shadow-whisper: rgba(97, 104, 117, 0.05) 0px 1px 1px, rgba(97, 104, 117, 0.05) 0px 2px 2px;
+    --shadow-whisper-lift: rgba(97, 104, 117, 0.08) 0px 2px 4px, rgba(97, 104, 117, 0.08) 0px 4px 8px;
+
+    --font-brand: 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    --font-system: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+
+    --border-color: rgba(178, 182, 189, 0.4);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: #ffffff;
+    color: var(--color-black);
+    font-family: var(--font-system);
+    font-size: 16px;
+    line-height: 1.63;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* -------- NAV -------- */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 40px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+  }
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-brand);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    color: var(--color-black);
+    text-decoration: none;
+  }
+  .nav-brand .logo {
+    width: 28px;
+    height: 28px;
+    background: var(--color-dark-charcoal);
+    border-radius: 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: var(--shadow-whisper);
+  }
+  .nav-brand .logo svg { display: block; }
+  .nav-brand .brand-mark {
+    font-family: var(--font-brand);
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: -0.3px;
+  }
+  .nav-brand .brand-mark .dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: var(--color-purple-accent);
+    border-radius: 1px;
+    transform: translateY(-1px);
+    margin-left: 2px;
+  }
+
+  .nav-right { display: flex; align-items: center; gap: 28px; }
+  .nav-links { display: flex; gap: 28px; align-items: center; }
+  .nav-links a {
+    color: var(--color-charcoal);
+    text-decoration: none;
+    font-family: var(--font-system);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.60;
+    transition: color 0.15s;
+  }
+  .nav-links a:hover { color: var(--color-link-blue); }
+  .nav-cta {
+    background: var(--color-dark-charcoal);
+    color: var(--color-mid-gray);
+    padding: 9px 9px 9px 15px;
+    border: 1px solid rgba(178, 182, 189, 0.4);
+    border-radius: 5px;
+    font-size: 14px;
+    font-family: var(--font-system);
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: var(--shadow-whisper);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.15s;
+  }
+  .nav-cta:hover { background: #1d2128; }
+
+  /* -------- HERO -------- */
+  .hero {
+    position: relative;
+    background: var(--color-dark-charcoal);
+    overflow: hidden;
+    padding: 96px 40px 88px;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px;
+    left: -200px;
+    width: 900px;
+    height: 900px;
+    background: radial-gradient(circle, rgba(123, 66, 188, 0.18) 0%, rgba(20, 198, 203, 0.06) 40%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -260px;
+    right: -160px;
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, rgba(16, 96, 255, 0.14) 0%, rgba(145, 28, 237, 0.06) 40%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    position: relative;
+    max-width: 1120px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 72px;
+    align-items: center;
+  }
+  .hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-brand);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.69;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+    color: var(--color-dark-gray);
+    margin-bottom: 24px;
+  }
+  .hero-kicker .badge {
+    background: #42225b;
+    color: var(--color-near-white);
+    padding: 3px 8px;
+    border: 1px solid rgb(180, 87, 255);
+    border-radius: 5px;
+    font-size: 12px;
+    letter-spacing: 0.6px;
+  }
+  .hero h1 {
+    font-family: var(--font-brand);
+    font-size: 72px;
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -1.2px;
+    font-feature-settings: "kern" 1;
+    color: #ffffff;
+    margin-bottom: 24px;
+  }
+  .hero h1 .accent {
+    background: linear-gradient(90deg, #b47afc 0%, #14c6cb 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-sub {
+    font-family: var(--font-system);
+    font-size: 19px;
+    font-weight: 400;
+    line-height: 1.55;
+    color: var(--color-mid-gray);
+    max-width: 540px;
+    margin-bottom: 36px;
+  }
+  .hero-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    font-family: var(--font-system);
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: background 0.15s, transform 0.15s, box-shadow 0.15s;
+  }
+  .btn-primary-dark {
+    background: var(--color-dark-charcoal);
+    color: var(--color-mid-gray);
+    padding: 9px 9px 9px 15px;
+    border: 1px solid rgba(178, 182, 189, 0.4);
+    border-radius: 5px;
+    box-shadow: var(--shadow-whisper);
+  }
+  .btn-primary-dark:hover { background: #1d2128; }
+  .btn-white {
+    background: #ffffff;
+    color: var(--color-charcoal);
+    padding: 8px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+  }
+  .btn-white:hover { box-shadow: var(--shadow-whisper-lift); }
+
+  /* Hero illustration */
+  .hero-art {
+    position: relative;
+    height: 420px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #1c2029 0%, #15181e 100%);
+    border: 1px solid rgba(178, 182, 189, 0.15);
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+  }
+  .hero-art::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(178, 182, 189, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(178, 182, 189, 0.08) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: radial-gradient(circle at 50% 50%, black 0%, transparent 75%);
+    -webkit-mask-image: radial-gradient(circle at 50% 50%, black 0%, transparent 75%);
+  }
+  .hero-art .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(1px);
+  }
+  .hero-art .orb-1 {
+    width: 140px; height: 140px;
+    top: 40px; right: 50px;
+    background: radial-gradient(circle at 30% 30%, #b47afc, #7b42bc 60%, transparent 75%);
+    box-shadow: 0 0 80px rgba(145, 28, 237, 0.5);
+  }
+  .hero-art .orb-2 {
+    width: 90px; height: 90px;
+    bottom: 60px; left: 48px;
+    background: radial-gradient(circle at 30% 30%, #5fe3e7, #14c6cb 60%, transparent 75%);
+    box-shadow: 0 0 60px rgba(20, 198, 203, 0.45);
+  }
+  .hero-art .orb-3 {
+    width: 64px; height: 64px;
+    top: 200px; left: 180px;
+    background: radial-gradient(circle at 30% 30%, #ffe27a, #ffcf25 60%, transparent 75%);
+    box-shadow: 0 0 50px rgba(255, 207, 37, 0.35);
+  }
+  .hero-art .panel {
+    position: absolute;
+    left: 32px;
+    bottom: 32px;
+    right: 32px;
+    background: rgba(13, 14, 18, 0.75);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(178, 182, 189, 0.15);
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-family: 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+    color: var(--color-mid-gray);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .hero-art .panel .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-waypoint);
+  }
+  .hero-art .panel .status::before {
+    content: '';
+    width: 8px; height: 8px;
+    background: var(--color-waypoint);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--color-waypoint);
+  }
+  .hero-art .panel .meta { color: var(--color-dark-gray); }
+
+  /* -------- SECTIONS -------- */
+  .section {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 88px 40px;
+  }
+  .section-head { margin-bottom: 40px; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .section-label {
+    font-family: var(--font-brand);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.69;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+    color: var(--color-dark-gray);
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: var(--font-brand);
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.19;
+    letter-spacing: -0.42px;
+    font-feature-settings: "kern" 1;
+    color: var(--color-black);
+  }
+  .section-head .see-all {
+    font-family: var(--font-system);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-link-blue);
+    text-decoration: none;
+  }
+  .section-head .see-all:hover { text-decoration: underline; }
+
+  /* -------- UPDATES -------- */
+  .updates {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .update-card {
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--shadow-whisper);
+    transition: box-shadow 0.2s, transform 0.2s;
+    display: flex;
+    flex-direction: column;
+  }
+  .update-card:hover {
+    box-shadow: var(--shadow-whisper-lift);
+    transform: translateY(-2px);
+  }
+  .update-visual {
+    height: 140px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border-color);
+  }
+  .update-visual .bar {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+  }
+  .update-visual.viz-product {
+    background:
+      radial-gradient(circle at 20% 120%, rgba(123, 66, 188, 0.25), transparent 55%),
+      linear-gradient(135deg, #f8f6fb 0%, #f1f2f3 100%);
+  }
+  .update-visual.viz-product .bar { background: var(--color-terraform); }
+  .update-visual.viz-eng {
+    background:
+      radial-gradient(circle at 80% 120%, rgba(20, 198, 203, 0.25), transparent 55%),
+      linear-gradient(135deg, #f6fbfc 0%, #f1f2f3 100%);
+  }
+  .update-visual.viz-eng .bar { background: var(--color-waypoint); }
+  .update-visual.viz-community {
+    background:
+      radial-gradient(circle at 50% 120%, rgba(255, 207, 37, 0.3), transparent 55%),
+      linear-gradient(135deg, #fdfaf0 0%, #f1f2f3 100%);
+  }
+  .update-visual.viz-community .bar { background: var(--color-vault); }
+  .update-visual svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .update-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+  .update-tag {
+    font-family: var(--font-brand);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .update-tag.t-product { color: var(--color-terraform); }
+  .update-tag.t-eng { color: #0f9499; }
+  .update-tag.t-community { color: #a9722e; }
+  .update-title {
+    font-family: var(--font-brand);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.22;
+    font-feature-settings: "kern" 1;
+    color: var(--color-black);
+    margin-bottom: 8px;
+  }
+  .update-desc {
+    font-family: var(--font-system);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--color-charcoal);
+    margin-bottom: 18px;
+    flex: 1;
+  }
+  .update-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-system);
+    font-size: 13px;
+    color: var(--color-dark-gray);
+  }
+  .update-meta a {
+    color: var(--color-link-blue);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .update-meta a:hover { text-decoration: underline; }
+
+  /* -------- QUICK LINKS -------- */
+  .quicklinks-section {
+    background: var(--color-light-gray);
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+  }
+  .quicklinks-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 56px 40px;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+  .quicklinks-inner h3 {
+    font-family: var(--font-brand);
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.19;
+    font-feature-settings: "kern" 1;
+    color: var(--color-black);
+    margin-bottom: 6px;
+  }
+  .quicklinks-inner p {
+    font-family: var(--font-system);
+    font-size: 14px;
+    color: var(--color-dark-gray);
+    line-height: 1.5;
+  }
+  .quicklinks-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+  }
+  .quicklink {
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 18px 16px;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    box-shadow: var(--shadow-whisper);
+    transition: box-shadow 0.2s, transform 0.15s;
+  }
+  .quicklink:hover {
+    box-shadow: var(--shadow-whisper-lift);
+    transform: translateY(-1px);
+  }
+  .quicklink .icon {
+    width: 22px; height: 22px;
+    color: var(--color-charcoal);
+  }
+  .quicklink .icon.c-terra { color: var(--color-terraform); }
+  .quicklink .icon.c-vault { color: #a9722e; }
+  .quicklink .icon.c-waypoint { color: #0f9499; }
+  .quicklink .icon.c-vagrant { color: var(--color-vagrant); }
+  .quicklink .icon.c-dark { color: var(--color-charcoal); }
+  .quicklink .label {
+    font-family: var(--font-brand);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--color-black);
+    line-height: 1.2;
+  }
+  .quicklink .sub {
+    font-family: var(--font-system);
+    font-size: 12px;
+    color: var(--color-dark-gray);
+    line-height: 1.4;
+  }
+
+  /* -------- SUBSCRIBE -------- */
+  .subscribe-section { padding: 96px 40px; }
+  .subscribe-card {
+    max-width: 1120px;
+    margin: 0 auto;
+    background: var(--color-dark-charcoal);
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    padding: 72px 64px;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+  .subscribe-card::before {
+    content: '';
+    position: absolute;
+    top: -150px;
+    right: -150px;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(123, 66, 188, 0.22) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .subscribe-card::after {
+    content: '';
+    position: absolute;
+    bottom: -180px;
+    left: -120px;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(20, 198, 203, 0.12) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .subscribe-content { position: relative; }
+  .subscribe-kicker {
+    font-family: var(--font-brand);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+    color: var(--color-dark-gray);
+    margin-bottom: 16px;
+  }
+  .subscribe-content h2 {
+    font-family: var(--font-brand);
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+    font-feature-settings: "kern" 1;
+    color: #ffffff;
+    margin-bottom: 16px;
+  }
+  .subscribe-content p {
+    font-family: var(--font-system);
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--color-mid-gray);
+    max-width: 440px;
+  }
+
+  .subscribe-form { position: relative; }
+  .form-row {
+    display: flex;
+    gap: 10px;
+    background: var(--color-near-black);
+    border: 1px solid rgb(97, 104, 117);
+    border-radius: 8px;
+    padding: 6px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .form-row:focus-within {
+    border-color: var(--color-action-blue);
+    box-shadow: 0 0 0 3px rgba(16, 96, 255, 0.3);
+  }
+  .form-row input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 10px 12px;
+    font-family: var(--font-system);
+    font-size: 15px;
+    color: var(--color-near-white);
+  }
+  .form-row input::placeholder { color: var(--color-dark-gray); }
+  .form-row button {
+    background: #ffffff;
+    color: var(--color-charcoal);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    padding: 9px 16px;
+    font-family: var(--font-system);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.15s;
+  }
+  .form-row button:hover { background: var(--color-light-gray); }
+  .subscribe-fine {
+    font-family: var(--font-system);
+    font-size: 13px;
+    color: var(--color-dark-gray);
+    margin-top: 14px;
+    line-height: 1.5;
+  }
+  .subscribe-fine a { color: var(--color-bright-blue); text-decoration: none; }
+  .subscribe-fine a:hover { text-decoration: underline; }
+
+  .subscribe-stats {
+    display: flex;
+    gap: 28px;
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(178, 182, 189, 0.15);
+  }
+  .subscribe-stats .stat .num {
+    font-family: var(--font-brand);
+    font-size: 22px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -0.3px;
+  }
+  .subscribe-stats .stat .lbl {
+    font-family: var(--font-system);
+    font-size: 12px;
+    color: var(--color-dark-gray);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-top: 2px;
+  }
+
+  /* -------- FOOTER -------- */
+  .footer {
+    background: var(--color-near-black);
+    color: var(--color-mid-gray);
+    padding: 48px 40px 40px;
+    border-top: 1px solid rgba(178, 182, 189, 0.08);
+  }
+  .footer-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--color-near-white);
+    font-family: var(--font-brand);
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: -0.3px;
+  }
+  .footer-brand .logo {
+    width: 28px; height: 28px;
+    background: linear-gradient(135deg, #7b42bc, #14c6cb);
+    border-radius: 5px;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .footer-copy {
+    font-family: var(--font-system);
+    font-size: 13px;
+    color: var(--color-dark-gray);
+  }
+  .footer-social { display: flex; gap: 8px; }
+  .footer-social a {
+    width: 38px; height: 38px;
+    border-radius: 5px;
+    border: 1px solid rgba(178, 182, 189, 0.2);
+    background: var(--color-dark-charcoal);
+    display: inline-flex; align-items: center; justify-content: center;
+    color: var(--color-mid-gray);
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+  }
+  .footer-social a:hover {
+    background: #1d2128;
+    border-color: rgba(178, 182, 189, 0.4);
+    color: #ffffff;
+  }
+
+  /* -------- RESPONSIVE -------- */
+  @media (max-width: 1024px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+    .hero h1 { font-size: 56px; }
+    .subscribe-card { grid-template-columns: 1fr; gap: 40px; padding: 56px 40px; }
+    .quicklinks-inner { grid-template-columns: 1fr; gap: 28px; }
+    .quicklinks-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 768px) {
+    .nav { padding: 14px 20px; }
+    .nav-links { display: none; }
+    .hero { padding: 64px 20px 56px; }
+    .hero h1 { font-size: 42px; letter-spacing: -0.6px; }
+    .section { padding: 64px 20px; }
+    .section-title, .subscribe-content h2 { font-size: 32px; }
+    .updates { grid-template-columns: 1fr; }
+    .quicklinks-inner { padding: 40px 20px; }
+    .quicklinks-grid { grid-template-columns: repeat(2, 1fr); }
+    .subscribe-section { padding: 64px 20px; }
+    .subscribe-card { padding: 40px 24px; }
+    .form-row { flex-direction: column; background: transparent; border: none; padding: 0; gap: 10px; }
+    .form-row input { background: var(--color-near-black); border: 1px solid rgb(97, 104, 117); border-radius: 5px; padding: 12px; }
+    .form-row button { justify-content: center; padding: 12px 16px; }
+    .footer-inner { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a class="nav-brand" href="#">
+    <span class="logo" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path d="M3 2 L8 0 L13 2 L13 11 L8 13 L3 11 Z" stroke="#efeff1" stroke-width="1.2" fill="none"/>
+        <path d="M6.5 5 L6.5 8 L9.5 8 L9.5 11" stroke="#efeff1" stroke-width="1.2" fill="none" stroke-linecap="square"/>
+      </svg>
+    </span>
+    <span class="brand-mark">HashiCorp Weekly<span class="dot"></span></span>
+  </a>
+  <div class="nav-right">
+    <div class="nav-links">
+      <a href="#updates">Archive</a>
+      <a href="#quicklinks">Resources</a>
+      <a href="#subscribe">Subscribe</a>
+    </div>
+    <a class="nav-cta" href="#subscribe">Subscribe &rarr;</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-kicker">
+        <span class="badge">Issue #24</span>
+        <span>April 17, 2026</span>
+      </div>
+      <h1>The State of <span class="accent">Design Systems</span> in 2026.</h1>
+      <p class="hero-sub">
+        A quarterly dispatch from the teams shipping enterprise infrastructure and the
+        design systems that hold them together. Tokens, tooling, and the quiet rituals
+        that make large organizations move in sync.
+      </p>
+      <div class="hero-buttons">
+        <a class="btn btn-primary-dark" href="#subscribe">Subscribe &rarr;</a>
+        <a class="btn btn-white" href="#updates">Read this issue</a>
+      </div>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+      <svg viewBox="0 0 400 420" preserveAspectRatio="none" style="position:absolute;inset:0;opacity:0.45;">
+        <path d="M0,300 C90,260 150,320 220,280 C300,240 340,300 400,270" stroke="#b47afc" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <path d="M0,340 C90,300 150,360 220,330 C300,290 340,340 400,310" stroke="#14c6cb" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      </svg>
+      <div class="panel">
+        <span class="status">pipeline deployed</span>
+        <span class="meta">build #2431 · 4m 12s</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RECENT UPDATES -->
+<section class="section" id="updates">
+  <div class="section-head">
+    <div>
+      <div class="section-label">Recent Updates</div>
+      <h2 class="section-title">What shipped this week.</h2>
+    </div>
+    <a class="see-all" href="#">View the archive &rarr;</a>
+  </div>
+
+  <div class="updates">
+    <!-- CARD 1: Product -->
+    <article class="update-card">
+      <div class="update-visual viz-product">
+        <div class="bar"></div>
+        <svg viewBox="0 0 400 140" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <pattern id="grid1" width="24" height="24" patternUnits="userSpaceOnUse">
+              <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(123,66,188,0.08)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="400" height="140" fill="url(#grid1)"/>
+          <g transform="translate(140,30)">
+            <rect x="0" y="0" width="120" height="80" rx="6" fill="#ffffff" stroke="#7b42bc" stroke-width="1.5"/>
+            <rect x="12" y="14" width="40" height="8" rx="2" fill="#7b42bc" opacity="0.9"/>
+            <rect x="12" y="30" width="80" height="4" rx="2" fill="#d5d7db"/>
+            <rect x="12" y="40" width="64" height="4" rx="2" fill="#d5d7db"/>
+            <rect x="12" y="56" width="22" height="14" rx="3" fill="#7b42bc"/>
+            <rect x="42" y="56" width="22" height="14" rx="3" fill="#f1f2f3" stroke="#d5d7db" stroke-width="0.8"/>
+          </g>
+          <circle cx="60" cy="70" r="20" fill="#7b42bc" opacity="0.12"/>
+          <circle cx="340" cy="90" r="12" fill="#911ced" opacity="0.18"/>
+        </svg>
+      </div>
+      <div class="update-body">
+        <div class="update-tag t-product">Product Launch</div>
+        <h3 class="update-title">Shipping token studio v2.</h3>
+        <p class="update-desc">
+          A ground-up rewrite of our design token editor. Multi-brand theming, inline
+          diff reviews, and a new GitHub-backed sync that ships tokens from Figma to
+          production in under a minute.
+        </p>
+        <div class="update-meta">
+          <span>Apr 15 · 6 min read</span>
+          <a href="#">Read story &rarr;</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD 2: Engineering -->
+    <article class="update-card">
+      <div class="update-visual viz-eng">
+        <div class="bar"></div>
+        <svg viewBox="0 0 400 140" preserveAspectRatio="xMidYMid slice">
+          <g transform="translate(0,0)">
+            <polyline points="20,110 70,80 120,95 170,55 220,70 270,35 320,60 380,30"
+              stroke="#14c6cb" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="20,110 70,80 120,95 170,55 220,70 270,35 320,60 380,30 380,130 20,130"
+              fill="#14c6cb" opacity="0.12"/>
+            <circle cx="170" cy="55" r="4" fill="#14c6cb"/>
+            <circle cx="270" cy="35" r="4" fill="#14c6cb"/>
+            <circle cx="320" cy="60" r="4" fill="#14c6cb"/>
+          </g>
+          <g transform="translate(30,22)" opacity="0.8">
+            <rect x="0" y="0" width="80" height="18" rx="4" fill="#ffffff" stroke="#14c6cb" stroke-width="1"/>
+            <circle cx="10" cy="9" r="3" fill="#14c6cb"/>
+            <rect x="20" y="6" width="50" height="6" rx="2" fill="#656a76" opacity="0.4"/>
+          </g>
+        </svg>
+      </div>
+      <div class="update-body">
+        <div class="update-tag t-eng">Engineering</div>
+        <h3 class="update-title">Inside our new rendering pipeline.</h3>
+        <p class="update-desc">
+          How we cut component render time by 62% across 180 product surfaces by
+          rethinking tokenization at the CSS layer and moving theme switching off
+          the critical render path.
+        </p>
+        <div class="update-meta">
+          <span>Apr 12 · 11 min read</span>
+          <a href="#">Read story &rarr;</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD 3: Community -->
+    <article class="update-card">
+      <div class="update-visual viz-community">
+        <div class="bar"></div>
+        <svg viewBox="0 0 400 140" preserveAspectRatio="xMidYMid slice">
+          <g>
+            <circle cx="100" cy="70" r="28" fill="#ffcf25" opacity="0.35"/>
+            <circle cx="100" cy="70" r="18" fill="#ffcf25"/>
+            <text x="100" y="75" font-family="DM Sans, system-ui" font-size="14" font-weight="700" fill="#15181e" text-anchor="middle">JH</text>
+            <circle cx="170" cy="50" r="18" fill="#15181e"/>
+            <text x="170" y="55" font-family="DM Sans, system-ui" font-size="12" font-weight="700" fill="#efeff1" text-anchor="middle">MR</text>
+            <circle cx="170" cy="95" r="18" fill="#7b42bc"/>
+            <text x="170" y="100" font-family="DM Sans, system-ui" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">AL</text>
+            <circle cx="240" cy="68" r="18" fill="#14c6cb"/>
+            <text x="240" y="73" font-family="DM Sans, system-ui" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">SK</text>
+            <circle cx="310" cy="58" r="18" fill="#1868f2"/>
+            <text x="310" y="63" font-family="DM Sans, system-ui" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">+9</text>
+          </g>
+          <line x1="118" y1="70" x2="152" y2="52" stroke="#d5d7db" stroke-width="1.2"/>
+          <line x1="118" y1="70" x2="152" y2="93" stroke="#d5d7db" stroke-width="1.2"/>
+          <line x1="188" y1="50" x2="222" y2="66" stroke="#d5d7db" stroke-width="1.2"/>
+          <line x1="188" y1="95" x2="222" y2="70" stroke="#d5d7db" stroke-width="1.2"/>
+          <line x1="258" y1="66" x2="292" y2="58" stroke="#d5d7db" stroke-width="1.2"/>
+        </svg>
+      </div>
+      <div class="update-body">
+        <div class="update-tag t-community">Community</div>
+        <h3 class="update-title">Voices from our monthly meetup.</h3>
+        <p class="update-desc">
+          Eleven practitioners on the quiet governance work that keeps large systems
+          coherent — the playbooks, review rituals, and escalation paths that don't
+          fit in a Figma library.
+        </p>
+        <div class="update-meta">
+          <span>Apr 9 · 8 min read</span>
+          <a href="#">Read story &rarr;</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- QUICK LINKS -->
+<section class="quicklinks-section" id="quicklinks">
+  <div class="quicklinks-inner">
+    <div>
+      <div class="section-label" style="margin-bottom: 8px;">Jump to</div>
+      <h3>Quick links.</h3>
+      <p>The fastest paths into the archive, changelog, and community.</p>
+    </div>
+    <div class="quicklinks-grid">
+      <a class="quicklink" href="#">
+        <svg class="icon c-terra" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <path d="M14 2v6h6"/>
+          <path d="M8 13h8"/>
+          <path d="M8 17h5"/>
+        </svg>
+        <span class="label">Documentation</span>
+        <span class="sub">Guides &amp; API</span>
+      </a>
+      <a class="quicklink" href="#">
+        <svg class="icon c-vault" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="12 6 12 12 16 14"/>
+        </svg>
+        <span class="label">Changelog</span>
+        <span class="sub">Every release</span>
+      </a>
+      <a class="quicklink" href="#">
+        <svg class="icon c-waypoint" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="2"/>
+          <line x1="16" y1="2" x2="16" y2="6"/>
+          <line x1="8" y1="2" x2="8" y2="6"/>
+          <line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+        <span class="label">Events</span>
+        <span class="sub">Meetups &amp; talks</span>
+      </a>
+      <a class="quicklink" href="#">
+        <svg class="icon c-vagrant" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 7h-3V5a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/>
+          <path d="M9 7V5h6v2"/>
+        </svg>
+        <span class="label">Careers</span>
+        <span class="sub">Join the team</span>
+      </a>
+      <a class="quicklink" href="#">
+        <svg class="icon c-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 11a9 9 0 0 1 9 9"/>
+          <path d="M4 4a16 16 0 0 1 16 16"/>
+          <circle cx="5" cy="19" r="1.5" fill="currentColor"/>
+        </svg>
+        <span class="label">RSS Feed</span>
+        <span class="sub">Raw, unfiltered</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- SUBSCRIBE -->
+<section class="subscribe-section" id="subscribe">
+  <div class="subscribe-card">
+    <div class="subscribe-content">
+      <div class="subscribe-kicker">Join the newsletter</div>
+      <h2>Get weekly insights delivered to your inbox.</h2>
+      <p>One email, every Wednesday. Deep technical writing from the teams building
+        HashiCorp — no filler, no promotions, easy to unsubscribe.</p>
+
+      <div class="subscribe-stats">
+        <div class="stat">
+          <div class="num">42,180</div>
+          <div class="lbl">Subscribers</div>
+        </div>
+        <div class="stat">
+          <div class="num">96 issues</div>
+          <div class="lbl">Since 2024</div>
+        </div>
+        <div class="stat">
+          <div class="num">4.9 / 5</div>
+          <div class="lbl">Reader rating</div>
+        </div>
+      </div>
+    </div>
+
+    <form class="subscribe-form" onsubmit="event.preventDefault();">
+      <label class="form-label" for="email-input" style="display:block;font-family:var(--font-brand);font-size:13px;font-weight:600;letter-spacing:1.3px;text-transform:uppercase;color:var(--color-dark-gray);margin-bottom:10px;">Email address</label>
+      <div class="form-row">
+        <input id="email-input" type="email" placeholder="you@company.com" autocomplete="email"/>
+        <button type="submit">Subscribe &rarr;</button>
+      </div>
+      <p class="subscribe-fine">
+        We respect your inbox. Read our <a href="#">privacy policy</a> — unsubscribe anytime.
+      </p>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="logo" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M3 2 L8 0 L13 2 L13 11 L8 13 L3 11 Z" stroke="#ffffff" stroke-width="1.2" fill="none"/>
+          <path d="M6.5 5 L6.5 8 L9.5 8 L9.5 11" stroke="#ffffff" stroke-width="1.2" fill="none" stroke-linecap="square"/>
+        </svg>
+      </span>
+      <span>HashiCorp Weekly</span>
+    </div>
+    <div class="footer-copy">&copy; 2026 HashiCorp Weekly. All rights reserved.</div>
+    <div class="footer-social">
+      <a href="#" aria-label="Twitter">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+      </a>
+      <a href="#" aria-label="GitHub">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.69c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/>
+        </svg>
+      </a>
+      <a href="#" aria-label="LinkedIn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zm1.78 13.02H3.56V9h3.56zM22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.72V1.72C24 .77 23.21 0 22.23 0z"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

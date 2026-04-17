@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PostHog Newsletter — Issue #24</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --olive-ink: #4d4f46;
+    --deep-olive: #23251d;
+    --posthog-orange: #F54E00;
+    --amber-gold: #F7A501;
+    --gold-border: #b17816;
+    --focus-blue: #3b82f6;
+    --warm-parchment: #fdfdf8;
+    --sage-cream: #eeefe9;
+    --light-sage: #e5e7e0;
+    --warm-tan: #d4c9b8;
+    --hover-white: #f4f4f4;
+    --muted-olive: #65675e;
+    --sage-placeholder: #9ea096;
+    --sage-border: #bfc1b7;
+    --light-border: #b6b7af;
+    --near-black: #1e1f23;
+    --white: #ffffff;
+    --font: 'IBM Plex Sans', -apple-system, system-ui, 'Segoe UI', 'Helvetica Neue', Helvetica, Ubuntu, Roboto, Noto, Arial, sans-serif;
+    --mono: 'Source Code Pro', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font);
+    background: var(--warm-parchment);
+    color: var(--olive-ink);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.50;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--warm-parchment);
+    border-bottom: 1px solid var(--sage-border);
+  }
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 14px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .brand-logo {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    background: var(--near-black);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .brand-logo svg { display: block; }
+  .brand-name {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--deep-olive);
+    letter-spacing: -0.3px;
+  }
+  .brand-tag {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 2px 8px;
+    border: 1px solid var(--sage-border);
+    border-radius: 9999px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted-olive);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    background: var(--sage-cream);
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--deep-olive);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  .nav-links a:hover { color: var(--posthog-orange); }
+  .nav-cta {
+    background: var(--near-black);
+    color: var(--white);
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+  .nav-cta:hover { opacity: 0.7; color: var(--amber-gold); }
+
+  /* HERO */
+  .hero {
+    padding: 64px 0 56px;
+    border-bottom: 1px solid var(--sage-border);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 56px;
+    align-items: center;
+  }
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 12px;
+    border: 1px solid var(--sage-border);
+    border-radius: 9999px;
+    background: var(--sage-cream);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted-olive);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 20px;
+  }
+  .kicker-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--posthog-orange);
+    border-radius: 9999px;
+  }
+  .hero h1 {
+    font-size: 52px;
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -1.2px;
+    color: var(--deep-olive);
+    margin-bottom: 20px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--posthog-orange);
+  }
+  .hero .lede {
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.56;
+    color: var(--muted-olive);
+    max-width: 520px;
+    margin-bottom: 28px;
+  }
+  .hero-meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 13px;
+    color: var(--muted-olive);
+  }
+  .hero-meta .dot { color: var(--sage-placeholder); }
+  .hero-meta strong { color: var(--deep-olive); font-weight: 700; }
+
+  /* HERO ARTWORK — CSS/SVG only */
+  .artwork {
+    position: relative;
+    aspect-ratio: 5 / 4;
+    background: var(--sage-cream);
+    border: 1px solid var(--sage-border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .artwork::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--sage-border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--sage-border) 1px, transparent 1px);
+    background-size: 32px 32px;
+    background-position: -1px -1px;
+    opacity: 0.35;
+  }
+  .artwork-stage {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .blob-lg {
+    position: absolute;
+    width: 62%;
+    aspect-ratio: 1;
+    background: var(--warm-tan);
+    border: 1px solid var(--gold-border);
+    border-radius: 9999px;
+    top: 18%;
+    left: 8%;
+    box-shadow: 0px 25px 50px -12px rgba(0,0,0,0.18);
+  }
+  .blob-sm {
+    position: absolute;
+    width: 28%;
+    aspect-ratio: 1;
+    background: var(--warm-parchment);
+    border: 1px solid var(--sage-border);
+    border-radius: 9999px;
+    top: 12%;
+    right: 12%;
+  }
+  .stamp {
+    position: absolute;
+    bottom: 18%;
+    right: 10%;
+    padding: 10px 14px;
+    background: var(--near-black);
+    color: var(--white);
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    transform: rotate(-4deg);
+  }
+  .stamp span { color: var(--amber-gold); }
+  .hog {
+    position: absolute;
+    width: 46%;
+    left: 18%;
+    top: 24%;
+  }
+  .ticker {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    background: var(--warm-parchment);
+    border: 1px solid var(--sage-border);
+    border-radius: 9999px;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--muted-olive);
+  }
+  .ticker::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: var(--posthog-orange);
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  /* SECTION BASE */
+  section { padding: 72px 0; }
+  .section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 32px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--sage-border);
+  }
+  .section-eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--posthog-orange);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+    font-family: var(--mono);
+  }
+  .section-title {
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.6px;
+    color: var(--deep-olive);
+  }
+  .section-link {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--deep-olive);
+    text-decoration: none;
+    border-bottom: 1px solid var(--sage-border);
+    padding-bottom: 2px;
+    transition: color 0.15s, border-color 0.15s;
+    white-space: nowrap;
+  }
+  .section-link:hover { color: var(--posthog-orange); border-color: var(--posthog-orange); }
+
+  /* UPDATES */
+  .updates-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .update-card {
+    background: var(--white);
+    border: 1px solid var(--sage-border);
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.15s, border-color 0.15s;
+  }
+  .update-card:hover { transform: translateY(-2px); border-color: var(--muted-olive); }
+  .update-card:hover .update-title { color: var(--posthog-orange); }
+  .update-visual {
+    height: 140px;
+    border-bottom: 1px solid var(--sage-border);
+    position: relative;
+    overflow: hidden;
+  }
+  .v-launch { background: var(--sage-cream); }
+  .v-engineering { background: var(--light-sage); }
+  .v-community { background: var(--warm-tan); }
+  .v-launch::before, .v-engineering::before, .v-community::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--sage-border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--sage-border) 1px, transparent 1px);
+    background-size: 20px 20px;
+    opacity: 0.25;
+  }
+  .update-shape {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .shape-a {
+    width: 64px; height: 64px;
+    background: var(--posthog-orange);
+    border: 1px solid var(--deep-olive);
+    border-radius: 6px;
+    transform: rotate(-8deg);
+  }
+  .shape-a::after {
+    content: "";
+    position: absolute;
+    width: 64px; height: 64px;
+    background: var(--warm-parchment);
+    border: 1px solid var(--sage-border);
+    border-radius: 9999px;
+    transform: translate(28px, 16px);
+  }
+  .shape-b {
+    width: 90px; height: 20px;
+    background: var(--near-black);
+    border-radius: 9999px;
+    position: relative;
+  }
+  .shape-b::before, .shape-b::after {
+    content: "";
+    position: absolute;
+    border-radius: 9999px;
+  }
+  .shape-b::before {
+    width: 50px; height: 50px;
+    background: var(--amber-gold);
+    border: 1px solid var(--gold-border);
+    top: -35px; left: -8px;
+  }
+  .shape-b::after {
+    width: 30px; height: 30px;
+    background: var(--warm-parchment);
+    border: 1px solid var(--sage-border);
+    top: 5px; left: 70px;
+  }
+  .shape-c {
+    width: 70px; height: 70px;
+    background: var(--deep-olive);
+    border-radius: 9999px;
+    position: relative;
+  }
+  .shape-c::after {
+    content: "";
+    position: absolute;
+    width: 34px; height: 34px;
+    background: var(--posthog-orange);
+    border-radius: 9999px;
+    top: -10px; right: -18px;
+    border: 1px solid var(--deep-olive);
+  }
+  .update-body { padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .update-cat {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--muted-olive);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+  }
+  .update-title {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.30;
+    letter-spacing: -0.4px;
+    color: var(--deep-olive);
+    transition: color 0.15s;
+  }
+  .update-excerpt {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--muted-olive);
+  }
+  .update-meta {
+    margin-top: auto;
+    padding-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--sage-placeholder);
+    font-family: var(--mono);
+  }
+  .read-arrow { color: var(--deep-olive); font-weight: 700; }
+  .update-card:hover .read-arrow { color: var(--posthog-orange); }
+
+  /* QUICK LINKS */
+  .quick-wrap {
+    background: var(--sage-cream);
+    border: 1px solid var(--sage-border);
+    border-radius: 6px;
+    padding: 28px 32px;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 28px;
+    align-items: center;
+  }
+  .quick-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--deep-olive);
+    letter-spacing: -0.3px;
+  }
+  .quick-title .ampersand { color: var(--posthog-orange); }
+  .quick-sub {
+    font-size: 13px;
+    color: var(--muted-olive);
+    margin-top: 4px;
+  }
+  .quick-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+  .quick-link {
+    padding: 8px 14px;
+    background: var(--warm-parchment);
+    border: 1px solid var(--sage-border);
+    border-radius: 9999px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--deep-olive);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.15s, border-color 0.15s, background 0.15s;
+  }
+  .quick-link .arrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--sage-placeholder);
+    transition: transform 0.15s, color 0.15s;
+  }
+  .quick-link:hover {
+    color: var(--posthog-orange);
+    border-color: var(--posthog-orange);
+    background: var(--warm-parchment);
+  }
+  .quick-link:hover .arrow { color: var(--posthog-orange); transform: translateX(2px); }
+
+  /* SUBSCRIBE */
+  .subscribe {
+    padding: 72px 0;
+  }
+  .subscribe-inner {
+    background: var(--near-black);
+    border-radius: 6px;
+    padding: 56px 56px;
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+  .subscribe-inner::before {
+    content: "";
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    border-radius: 9999px;
+    background: var(--posthog-orange);
+    right: -120px;
+    top: -140px;
+    opacity: 0.9;
+  }
+  .subscribe-inner::after {
+    content: "";
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    border-radius: 9999px;
+    background: var(--amber-gold);
+    right: 180px;
+    bottom: -120px;
+    opacity: 0.7;
+    border: 1px solid var(--gold-border);
+  }
+  .subscribe-copy { position: relative; z-index: 2; color: var(--white); }
+  .sub-kicker {
+    display: inline-block;
+    padding: 4px 10px;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 9999px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--amber-gold);
+    margin-bottom: 18px;
+    font-family: var(--mono);
+  }
+  .subscribe h2 {
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.8px;
+    margin-bottom: 14px;
+  }
+  .subscribe p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: rgba(255,255,255,0.72);
+    max-width: 420px;
+  }
+  .subscribe-form {
+    position: relative;
+    z-index: 2;
+    background: var(--warm-parchment);
+    border: 1px solid var(--sage-border);
+    border-radius: 6px;
+    padding: 24px;
+  }
+  .form-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted-olive);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 10px;
+    font-family: var(--mono);
+  }
+  .form-row {
+    display: flex;
+    gap: 8px;
+  }
+  .form-row input {
+    flex: 1;
+    font-family: var(--font);
+    font-size: 15px;
+    font-weight: 400;
+    padding: 12px 14px;
+    border-radius: 4px;
+    border: 1px solid var(--light-border);
+    background: var(--sage-cream);
+    color: var(--deep-olive);
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .form-row input::placeholder { color: var(--sage-placeholder); }
+  .form-row input:focus {
+    border-color: var(--focus-blue);
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.3);
+  }
+  .form-submit {
+    background: var(--near-black);
+    color: var(--white);
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: var(--font);
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.15s, color 0.15s;
+    white-space: nowrap;
+  }
+  .form-submit:hover { opacity: 0.8; color: var(--amber-gold); }
+  .form-helpers {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--muted-olive);
+    font-family: var(--mono);
+  }
+  .form-helpers .count {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .form-helpers .count::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: var(--posthog-orange);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--warm-parchment);
+    border-top: 1px solid var(--sage-border);
+    padding: 40px 0 48px;
+  }
+  .footer-grid {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .footer-left { display: flex; align-items: center; gap: 16px; }
+  .footer-brand {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--deep-olive);
+  }
+  .footer-copy {
+    font-size: 13px;
+    color: var(--muted-olive);
+  }
+  .socials {
+    display: flex;
+    gap: 8px;
+  }
+  .social {
+    width: 36px; height: 36px;
+    border-radius: 6px;
+    border: 1px solid var(--sage-border);
+    background: var(--warm-parchment);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--deep-olive);
+    text-decoration: none;
+    transition: color 0.15s, border-color 0.15s, background 0.15s;
+  }
+  .social:hover { color: var(--posthog-orange); border-color: var(--posthog-orange); background: var(--hover-white); }
+  .social svg { display: block; }
+
+  /* RESPONSIVE */
+  @media (max-width: 960px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+    .hero h1 { font-size: 40px; letter-spacing: -0.8px; }
+    .updates-grid { grid-template-columns: 1fr; }
+    .quick-wrap { grid-template-columns: 1fr; }
+    .quick-links { justify-content: flex-start; }
+    .subscribe-inner { grid-template-columns: 1fr; padding: 40px 28px; }
+    .subscribe h2 { font-size: 28px; }
+  }
+  @media (max-width: 640px) {
+    .container, .nav-inner { padding-left: 20px; padding-right: 20px; }
+    .hero h1 { font-size: 32px; }
+    .section-title { font-size: 22px; }
+    .nav-links { display: none; }
+    section { padding: 48px 0; }
+    .form-row { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="brand">
+      <span class="brand-logo" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="3" y="3" width="6" height="6" rx="1" fill="#F54E00"/>
+          <rect x="11" y="3" width="6" height="6" rx="1" fill="#F7A501"/>
+          <rect x="3" y="11" width="6" height="6" rx="1" fill="#fdfdf8"/>
+          <rect x="11" y="11" width="6" height="6" rx="1" fill="#fdfdf8"/>
+          <rect x="3" y="17" width="14" height="4" rx="1" fill="#fdfdf8"/>
+        </svg>
+      </span>
+      <span class="brand-name">PostHog Dispatch<span class="brand-tag">Newsletter</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#updates">Archive</a></li>
+      <li><a href="#quick">Topics</a></li>
+      <li><a href="#subscribe">Subscribe</a></li>
+    </ul>
+    <a href="#subscribe" class="nav-cta">Subscribe - free</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="kicker"><span class="kicker-dot"></span>Issue #24 &middot; April 17, 2026</span>
+      <h1>The State of <em>Design Systems</em> in 2026</h1>
+      <p class="lede">We surveyed 1,400 product teams, shipped a new token studio, and argued (politely) about naming conventions. A field report from the people building the plumbing of the modern web — no fluff, no gradients, no pitch decks.</p>
+      <div class="hero-meta">
+        <span><strong>8 min read</strong></span>
+        <span class="dot">&bull;</span>
+        <span>Written by the PostHog crew</span>
+        <span class="dot">&bull;</span>
+        <span>4 case studies inside</span>
+      </div>
+    </div>
+    <div class="artwork" aria-hidden="true">
+      <span class="ticker">LIVE &middot; issue_24.md</span>
+      <div class="blob-lg"></div>
+      <div class="blob-sm"></div>
+      <!-- Hand-drawn hedgehog illustration -->
+      <svg class="hog" viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg" fill="none">
+        <!-- body -->
+        <ellipse cx="130" cy="115" rx="78" ry="52" fill="#23251d" stroke="#23251d" stroke-width="2"/>
+        <!-- spikes -->
+        <path d="M60 90 L72 60 L80 92 Z M78 82 L92 52 L100 86 Z M98 76 L112 48 L120 82 Z M118 74 L132 46 L140 80 Z M138 74 L152 48 L160 82 Z M158 78 L172 52 L180 86 Z M178 86 L190 58 L196 92 Z" fill="#4d4f46" stroke="#23251d" stroke-width="1.5" stroke-linejoin="round"/>
+        <!-- belly -->
+        <ellipse cx="130" cy="130" rx="50" ry="28" fill="#d4c9b8"/>
+        <!-- face -->
+        <ellipse cx="58" cy="112" rx="30" ry="26" fill="#d4c9b8" stroke="#23251d" stroke-width="2"/>
+        <!-- nose -->
+        <circle cx="34" cy="108" r="5" fill="#23251d"/>
+        <!-- eye -->
+        <circle cx="54" cy="104" r="3.5" fill="#23251d"/>
+        <circle cx="55" cy="103" r="1" fill="#fdfdf8"/>
+        <!-- cheek blush -->
+        <circle cx="48" cy="118" r="4" fill="#F54E00" opacity="0.35"/>
+        <!-- feet -->
+        <ellipse cx="95" cy="162" rx="10" ry="5" fill="#23251d"/>
+        <ellipse cx="160" cy="162" rx="10" ry="5" fill="#23251d"/>
+        <!-- little flag -->
+        <line x1="190" y1="60" x2="190" y2="100" stroke="#23251d" stroke-width="2"/>
+        <path d="M190 60 L216 68 L190 76 Z" fill="#F54E00" stroke="#23251d" stroke-width="1.5"/>
+      </svg>
+      <div class="stamp">Dispatch <span>Vol. 24</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- RECENT UPDATES -->
+<section id="updates">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-eyebrow">// Recent updates</div>
+        <h2 class="section-title">What we've been shipping, breaking, and learning</h2>
+      </div>
+      <a href="#" class="section-link">Browse archive &rarr;</a>
+    </div>
+
+    <div class="updates-grid">
+      <article class="update-card">
+        <div class="update-visual v-launch">
+          <div class="update-shape"><div class="shape-a"></div></div>
+        </div>
+        <div class="update-body">
+          <span class="update-cat">Product launch</span>
+          <h3 class="update-title">Shipping token studio v2</h3>
+          <p class="update-excerpt">Rebuilt from scratch around a first-class primitives layer. Aliases, themes, and drift detection now live in the same tree — no more three tabs and a prayer.</p>
+          <div class="update-meta">
+            <span>apr 12 &middot; 6 min</span>
+            <span class="read-arrow">Read &rarr;</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="update-card">
+        <div class="update-visual v-engineering">
+          <div class="update-shape"><div class="shape-b"></div></div>
+        </div>
+        <div class="update-body">
+          <span class="update-cat">Engineering</span>
+          <h3 class="update-title">Inside our new rendering pipeline</h3>
+          <p class="update-excerpt">How we cut first contentful paint on the docs site from 1.8s to 340ms by moving theming out of React and into static CSS variables. With graphs. So many graphs.</p>
+          <div class="update-meta">
+            <span>apr 08 &middot; 11 min</span>
+            <span class="read-arrow">Read &rarr;</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="update-card">
+        <div class="update-visual v-community">
+          <div class="update-shape"><div class="shape-c"></div></div>
+        </div>
+        <div class="update-body">
+          <span class="update-cat">Community</span>
+          <h3 class="update-title">Voices from our monthly meetup</h3>
+          <p class="update-excerpt">Thirty designers, three cities, one shared complaint about Figma variables. We captured the best stories from our April meetup — including a token-naming intervention.</p>
+          <div class="update-meta">
+            <span>apr 03 &middot; 4 min</span>
+            <span class="read-arrow">Read &rarr;</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- QUICK LINKS -->
+<section id="quick" style="padding-top: 0;">
+  <div class="container">
+    <div class="quick-wrap">
+      <div>
+        <div class="quick-title">Quick links <span class="ampersand">&amp;</span> fresh drops</div>
+        <div class="quick-sub">For when you only have a minute.</div>
+      </div>
+      <div class="quick-links">
+        <a href="#" class="quick-link">Documentation <span class="arrow">&rarr;</span></a>
+        <a href="#" class="quick-link">Changelog <span class="arrow">&rarr;</span></a>
+        <a href="#" class="quick-link">Events <span class="arrow">&rarr;</span></a>
+        <a href="#" class="quick-link">Careers <span class="arrow">&rarr;</span></a>
+        <a href="#" class="quick-link">RSS <span class="arrow">&rarr;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUBSCRIBE -->
+<section id="subscribe" class="subscribe">
+  <div class="container">
+    <div class="subscribe-inner">
+      <div class="subscribe-copy">
+        <span class="sub-kicker">// Weekly &middot; no spam</span>
+        <h2>Get weekly insights delivered to your inbox.</h2>
+        <p>One email, every Friday. Shipping notes, postmortems, community highlights, and the occasional hedgehog sighting. Unsubscribe with a single click.</p>
+      </div>
+      <form class="subscribe-form" onsubmit="event.preventDefault();">
+        <label class="form-label" for="email">Your email address</label>
+        <div class="form-row">
+          <input id="email" type="email" placeholder="you@yourteam.com" required>
+          <button type="submit" class="form-submit">Subscribe</button>
+        </div>
+        <div class="form-helpers">
+          <span class="count">28,412 readers</span>
+          <span>GDPR &middot; CAN-SPAM compliant</span>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container footer-grid">
+    <div class="footer-left">
+      <span class="footer-brand">PostHog Dispatch</span>
+      <span class="footer-copy">&copy; 2026 PostHog. All fonts set in IBM Plex.</span>
+    </div>
+    <div class="socials">
+      <a href="#" class="social" aria-label="Twitter">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </a>
+      <a href="#" class="social" aria-label="GitHub">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844a9.59 9.59 0 012.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .269.18.58.688.482A10.02 10.02 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <a href="#" class="social" aria-label="LinkedIn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.063 2.063 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

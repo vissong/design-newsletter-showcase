@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cursor Newsletter — Issue #24 · April 17, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cursor-dark: #26251e;
+    --cursor-cream: #f2f1ed;
+    --cursor-light: #e6e5e0;
+    --surface-100: #f7f7f4;
+    --surface-200: #f2f1ed;
+    --surface-300: #ebeae5;
+    --surface-400: #e6e5e0;
+    --surface-500: #e1e0db;
+    --white: #ffffff;
+    --accent: #f54e00;
+    --error: #cf2d56;
+    --success: #1f8a65;
+    --gold: #c08532;
+    --thinking: #dfa88f;
+    --grep: #9fc9a2;
+    --read: #9fbbe0;
+    --edit: #c0a8dd;
+    --text-primary: #26251e;
+    --text-secondary: rgba(38, 37, 30, 0.55);
+    --text-tertiary: rgba(38, 37, 30, 0.4);
+    --border-default: rgba(38, 37, 30, 0.1);
+    --border-medium: rgba(38, 37, 30, 0.2);
+    --border-strong: rgba(38, 37, 30, 0.55);
+    --shadow-card: rgba(0,0,0,0.14) 0px 28px 70px 0px, rgba(0,0,0,0.1) 0px 14px 32px 0px, rgba(38,37,30,0.1) 0px 0px 0px 1px;
+    --shadow-ambient: rgba(0,0,0,0.02) 0px 0px 16px 0px, rgba(0,0,0,0.008) 0px 0px 8px 0px;
+    --font-gothic: system-ui, -apple-system, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --font-serif: 'Source Serif 4', 'Iowan Old Style', 'Palatino Linotype', Georgia, Cambria, 'Times New Roman', Times, serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+    --font-ui: system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cursor-cream);
+    color: var(--text-primary);
+    font-family: var(--font-gothic);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.50;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* ── NAV ── */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+    height: 52px;
+    background: rgba(242, 241, 237, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-default);
+  }
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+  }
+  .nav-brand-logo {
+    width: 20px;
+    height: 20px;
+    background: var(--cursor-dark);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .nav-brand-logo svg {
+    display: block;
+  }
+  .nav-brand-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: -0.3px;
+  }
+  .nav-divider {
+    width: 1px;
+    height: 18px;
+    background: var(--border-default);
+  }
+  .nav-section-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-tertiary);
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+  .nav-links a:hover { color: var(--text-primary); }
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .nav-archive {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text-secondary);
+    text-decoration: none;
+    padding: 5px 10px;
+    border-radius: 6px;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .nav-archive:hover {
+    background: var(--surface-300);
+    color: var(--text-primary);
+  }
+  .nav-cta {
+    display: inline-flex;
+    align-items: center;
+    background: var(--cursor-dark);
+    color: var(--cursor-cream);
+    padding: 7px 14px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: opacity 0.15s ease;
+    letter-spacing: -0.1px;
+  }
+  .nav-cta:hover { opacity: 0.82; }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 72px 32px 64px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .hero-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+  .hero-issue {
+    display: inline-flex;
+    align-items: center;
+    background: var(--surface-300);
+    color: rgba(38, 37, 30, 0.6);
+    padding: 3px 10px;
+    border-radius: 9999px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+  }
+  .hero-meta-dot {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--text-tertiary);
+    flex-shrink: 0;
+  }
+  .hero-date {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--text-tertiary);
+    letter-spacing: 0.2px;
+  }
+  .hero-headline {
+    font-size: 64px;
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -2px;
+    color: var(--text-primary);
+    max-width: 820px;
+    margin-bottom: 24px;
+  }
+  .hero-intro {
+    font-family: var(--font-serif);
+    font-size: 19.2px;
+    font-weight: 400;
+    line-height: 1.60;
+    color: var(--text-secondary);
+    max-width: 620px;
+    margin-bottom: 36px;
+  }
+  .hero-intro em {
+    font-style: italic;
+    color: rgba(38, 37, 30, 0.72);
+  }
+
+  /* ── HERO IMAGE PLACEHOLDER ── */
+  .hero-image-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 880px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border-default);
+    box-shadow: var(--shadow-card);
+    background: var(--surface-300);
+  }
+  .hero-image-placeholder {
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(155deg, #ebeae5 0%, #e6e5e0 45%, #e1e0db 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-image-placeholder::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 31px,
+        rgba(38, 37, 30, 0.04) 31px,
+        rgba(38, 37, 30, 0.04) 32px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 31px,
+        rgba(38, 37, 30, 0.04) 31px,
+        rgba(38, 37, 30, 0.04) 32px
+      );
+  }
+  /* decorative code blocks inside placeholder */
+  .hero-image-placeholder::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 320px;
+    height: 120px;
+    background: rgba(38, 37, 30, 0.04);
+    border: 1px solid rgba(38, 37, 30, 0.08);
+    border-radius: 6px;
+  }
+  .placeholder-label {
+    position: relative;
+    z-index: 1;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-tertiary);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    text-align: center;
+  }
+  .placeholder-sub {
+    position: relative;
+    z-index: 1;
+    margin-top: 6px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: rgba(38, 37, 30, 0.25);
+    letter-spacing: 0.3px;
+  }
+  /* decorative status bar on image */
+  .hero-image-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 16px;
+    border-top: 1px solid var(--border-default);
+    background: var(--surface-400);
+  }
+  .hero-image-bar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-image-bar-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    letter-spacing: 0.1px;
+  }
+  .tag-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .hero-image-bar-right {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--text-tertiary);
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border-default);
+    margin: 0;
+  }
+
+  /* ── CONTENT WRAPPER ── */
+  .content-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ── SECTION ── */
+  .section {
+    padding: 56px 0;
+  }
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 32px;
+  }
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 6px;
+  }
+  .section-title {
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1.20;
+    letter-spacing: -0.56px;
+    color: var(--text-primary);
+  }
+  .section-view-all {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--accent);
+    text-decoration: none;
+    flex-shrink: 0;
+    transition: opacity 0.15s;
+  }
+  .section-view-all:hover { opacity: 0.75; }
+
+  /* ── UPDATES GRID ── */
+  .updates-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .update-card {
+    background: var(--white);
+    border: 1px solid var(--border-default);
+    border-radius: 8px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    transition: box-shadow 0.2s ease;
+    cursor: default;
+  }
+  .update-card:hover {
+    box-shadow: var(--shadow-card);
+  }
+  .update-card-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px;
+    border-radius: 9999px;
+    font-size: 11px;
+    font-weight: 500;
+    margin-bottom: 14px;
+    width: fit-content;
+    letter-spacing: 0.1px;
+  }
+  .tag-feature {
+    background: rgba(245, 78, 0, 0.10);
+    color: var(--accent);
+  }
+  .tag-model {
+    background: rgba(159, 187, 224, 0.22);
+    color: #4a7ab5;
+  }
+  .tag-devtools {
+    background: rgba(159, 201, 162, 0.25);
+    color: #2e7d4a;
+  }
+  .update-card-title {
+    font-size: 19px;
+    font-weight: 400;
+    line-height: 1.28;
+    letter-spacing: -0.19px;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+  }
+  .update-card-body {
+    font-family: var(--font-serif);
+    font-size: 15.5px;
+    font-weight: 400;
+    line-height: 1.55;
+    color: var(--text-secondary);
+    flex: 1;
+    margin-bottom: 20px;
+  }
+  .update-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-default);
+    margin-top: auto;
+  }
+  .update-card-date {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--text-tertiary);
+  }
+  .update-card-link {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--accent);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: opacity 0.15s;
+  }
+  .update-card-link:hover { opacity: 0.75; }
+  .update-card-link svg {
+    flex-shrink: 0;
+    transition: transform 0.15s;
+  }
+  .update-card-link:hover svg { transform: translateX(2px); }
+
+  /* ── QUICK LINKS ── */
+  .quick-links-section {
+    padding: 56px 0;
+    background: var(--surface-300);
+    margin: 0 -32px;
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+  .quick-links-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .quick-links-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .quick-link-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border-default);
+    gap: 24px;
+    text-decoration: none;
+    transition: background 0.15s ease;
+  }
+  .quick-link-item:first-child {
+    border-top: 1px solid var(--border-default);
+  }
+  .quick-link-item:hover .quick-link-title {
+    color: var(--accent);
+  }
+  .quick-link-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    min-width: 0;
+    flex: 1;
+  }
+  .quick-link-index {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-tertiary);
+    margin-top: 3px;
+    flex-shrink: 0;
+    width: 20px;
+  }
+  .quick-link-content { min-width: 0; }
+  .quick-link-title {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text-primary);
+    letter-spacing: -0.16px;
+    margin-bottom: 3px;
+    transition: color 0.15s ease;
+  }
+  .quick-link-desc {
+    font-family: var(--font-serif);
+    font-size: 14.5px;
+    font-weight: 400;
+    color: var(--text-secondary);
+    line-height: 1.45;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .quick-link-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .quick-link-badge {
+    display: inline-flex;
+    align-items: center;
+    background: var(--surface-400);
+    color: rgba(38, 37, 30, 0.55);
+    padding: 3px 8px;
+    border-radius: 9999px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .quick-link-arrow {
+    color: var(--text-tertiary);
+    flex-shrink: 0;
+    transition: transform 0.15s ease, color 0.15s ease;
+  }
+  .quick-link-item:hover .quick-link-arrow {
+    transform: translateX(3px);
+    color: var(--accent);
+  }
+
+  /* ── SUBSCRIBE ── */
+  .subscribe-section {
+    padding: 72px 0;
+  }
+  .subscribe-card {
+    background: var(--cursor-dark);
+    border-radius: 12px;
+    padding: 56px 64px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  /* subtle decorative gradient */
+  .subscribe-card::before {
+    content: '';
+    position: absolute;
+    top: -80px;
+    right: -80px;
+    width: 360px;
+    height: 360px;
+    background: radial-gradient(circle, rgba(245, 78, 0, 0.12) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .subscribe-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    color: rgba(242, 241, 237, 0.4);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 14px;
+  }
+  .subscribe-headline {
+    font-size: 36px;
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.72px;
+    color: var(--cursor-cream);
+    margin-bottom: 16px;
+  }
+  .subscribe-body {
+    font-family: var(--font-serif);
+    font-size: 16.5px;
+    font-weight: 400;
+    line-height: 1.60;
+    color: rgba(242, 241, 237, 0.55);
+  }
+  .subscribe-social {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 24px;
+  }
+  .subscribe-social-label {
+    font-size: 12px;
+    font-weight: 400;
+    color: rgba(242, 241, 237, 0.35);
+    letter-spacing: 0.1px;
+  }
+  .subscribe-social-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(242, 241, 237, 0.08);
+    color: rgba(242, 241, 237, 0.55);
+    padding: 3px 9px;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 400;
+    text-decoration: none;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .subscribe-social-pill:hover {
+    background: rgba(242, 241, 237, 0.14);
+    color: rgba(242, 241, 237, 0.85);
+  }
+  .subscribe-form {
+    position: relative;
+    z-index: 1;
+  }
+  .subscribe-form-group {
+    margin-bottom: 12px;
+  }
+  .subscribe-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 400;
+    color: rgba(242, 241, 237, 0.5);
+    margin-bottom: 7px;
+    letter-spacing: 0.1px;
+  }
+  .subscribe-input-row {
+    display: flex;
+    gap: 8px;
+  }
+  .subscribe-input {
+    flex: 1;
+    background: rgba(242, 241, 237, 0.08);
+    border: 1px solid rgba(242, 241, 237, 0.12);
+    color: var(--cursor-cream);
+    padding: 10px 14px;
+    border-radius: 7px;
+    font-family: var(--font-gothic);
+    font-size: 14px;
+    font-weight: 400;
+    outline: none;
+    transition: border-color 0.15s ease, background 0.15s ease;
+    min-width: 0;
+  }
+  .subscribe-input::placeholder {
+    color: rgba(242, 241, 237, 0.28);
+  }
+  .subscribe-input:focus {
+    border-color: rgba(245, 78, 0, 0.55);
+    background: rgba(242, 241, 237, 0.10);
+  }
+  .subscribe-btn {
+    background: var(--accent);
+    color: var(--white);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 7px;
+    font-family: var(--font-gothic);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: opacity 0.15s ease;
+    flex-shrink: 0;
+    letter-spacing: -0.1px;
+  }
+  .subscribe-btn:hover { opacity: 0.88; }
+  .subscribe-disclaimer {
+    font-size: 11px;
+    font-weight: 400;
+    color: rgba(242, 241, 237, 0.28);
+    line-height: 1.5;
+    margin-top: 12px;
+  }
+  .subscribe-stats {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(242, 241, 237, 0.08);
+  }
+  .subscribe-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .subscribe-stat-value {
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--cursor-cream);
+    letter-spacing: -0.4px;
+    line-height: 1.2;
+  }
+  .subscribe-stat-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 400;
+    color: rgba(242, 241, 237, 0.35);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .subscribe-stat-divider {
+    width: 1px;
+    height: 32px;
+    background: rgba(242, 241, 237, 0.08);
+    flex-shrink: 0;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    border-top: 1px solid var(--border-default);
+    padding: 40px 32px 32px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .footer-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 32px;
+    margin-bottom: 36px;
+  }
+  .footer-brand-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: -0.28px;
+    margin-bottom: 6px;
+  }
+  .footer-brand-desc {
+    font-family: var(--font-serif);
+    font-size: 13.5px;
+    font-weight: 400;
+    line-height: 1.55;
+    color: var(--text-secondary);
+    max-width: 240px;
+  }
+  .footer-col-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: 0.1px;
+    text-transform: uppercase;
+    font-family: var(--font-mono);
+    margin-bottom: 12px;
+  }
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .footer-links a {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+  .footer-links a:hover { color: var(--accent); }
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-default);
+  }
+  .footer-copy {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--text-tertiary);
+  }
+  .footer-issue {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--text-tertiary);
+  }
+  .footer-issue-num {
+    display: inline-flex;
+    align-items: center;
+    background: var(--surface-300);
+    color: rgba(38, 37, 30, 0.5);
+    padding: 2px 7px;
+    border-radius: 9999px;
+    font-size: 10px;
+    font-weight: 500;
+  }
+  .footer-unsubscribe {
+    font-size: 11px;
+    color: var(--text-tertiary);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  .footer-unsubscribe:hover { color: var(--error); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero-headline { font-size: 44px; letter-spacing: -1.2px; }
+    .updates-grid { grid-template-columns: 1fr; }
+    .subscribe-card { grid-template-columns: 1fr; padding: 40px 32px; gap: 32px; }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    .nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hero { padding: 48px 20px 40px; }
+    .hero-headline { font-size: 32px; letter-spacing: -0.8px; }
+    .hero-intro { font-size: 16px; }
+    .content-wrap { padding: 0 20px; }
+    .quick-links-section { padding-left: 20px; padding-right: 20px; }
+    .subscribe-card { padding: 32px 24px; }
+    .subscribe-input-row { flex-direction: column; }
+    .footer { padding: 32px 20px 24px; }
+    .footer-inner { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ── -->
+<nav class="nav">
+  <div class="nav-left">
+    <a class="nav-brand" href="#">
+      <div class="nav-brand-logo">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="2" width="3.5" height="3.5" rx="0.5" fill="#f2f1ed"/>
+          <rect x="6.5" y="2" width="3.5" height="3.5" rx="0.5" fill="#f2f1ed" opacity="0.5"/>
+          <rect x="2" y="6.5" width="3.5" height="3.5" rx="0.5" fill="#f2f1ed" opacity="0.5"/>
+          <rect x="6.5" y="6.5" width="3.5" height="3.5" rx="0.5" fill="#f2f1ed" opacity="0.25"/>
+        </svg>
+      </div>
+      <span class="nav-brand-name">Cursor</span>
+    </a>
+    <div class="nav-divider"></div>
+    <span class="nav-section-label">Newsletter</span>
+    <ul class="nav-links">
+      <li><a href="#">Features</a></li>
+      <li><a href="#">Changelog</a></li>
+      <li><a href="#">Docs</a></li>
+      <li><a href="#">Pricing</a></li>
+    </ul>
+  </div>
+  <div class="nav-right">
+    <a class="nav-archive" href="#">Archive</a>
+    <a class="nav-cta" href="#">Download Cursor</a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-meta">
+    <span class="hero-issue">Issue #24</span>
+    <span class="hero-meta-dot"></span>
+    <span class="hero-date">April 17, 2026</span>
+  </div>
+  <h1 class="hero-headline">The State of Design<br>Systems in 2026</h1>
+  <p class="hero-intro">
+    A year ago, design systems were tools for consistency. Today they are <em>living codebases</em> — versioned, AI-augmented, and deeply integrated into how product teams ship. This issue surveys where the field has arrived, what's changed, and what comes next.
+  </p>
+
+  <!-- Image placeholder -->
+  <div class="hero-image-wrap">
+    <div class="hero-image-placeholder">
+      <span class="placeholder-label">Cover Illustration</span>
+      <span class="placeholder-sub">1200 × 525 · replace with asset</span>
+    </div>
+    <div class="hero-image-bar">
+      <div class="hero-image-bar-left">
+        <span class="hero-image-bar-tag">
+          <span class="tag-dot" style="background:#dfa88f;"></span>
+          Design Systems
+        </span>
+        <span class="hero-image-bar-tag">
+          <span class="tag-dot" style="background:#9fbbe0;"></span>
+          2026 State of the Industry
+        </span>
+        <span class="hero-image-bar-tag">
+          <span class="tag-dot" style="background:#c0a8dd;"></span>
+          AI-Augmented Tooling
+        </span>
+      </div>
+      <span class="hero-image-bar-right">Issue #24 · Apr 2026</span>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ── RECENT UPDATES ── -->
+<div class="content-wrap">
+  <section class="section">
+    <div class="section-header">
+      <div>
+        <div class="section-label">Recent Updates</div>
+        <h2 class="section-title">What shipped this month</h2>
+      </div>
+      <a class="section-view-all" href="#">View changelog →</a>
+    </div>
+
+    <div class="updates-grid">
+
+      <!-- Card 1 -->
+      <div class="update-card">
+        <span class="update-card-tag tag-feature">New Feature</span>
+        <h3 class="update-card-title">Background Agent — now generally available</h3>
+        <p class="update-card-body">
+          Cursor's Background Agent can now run autonomously on long-horizon tasks: planning, implementing, testing, and opening a pull request — entirely without your attention. Triggered via chat or the new Quick Launch shortcut.
+        </p>
+        <div class="update-card-footer">
+          <span class="update-card-date">Apr 8, 2026</span>
+          <a class="update-card-link" href="#">
+            Read more
+            <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M2.5 6.5H10.5M10.5 6.5L7.5 3.5M10.5 6.5L7.5 9.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="update-card">
+        <span class="update-card-tag tag-model">Model</span>
+        <h3 class="update-card-title">claude-sonnet-4 is now the default model</h3>
+        <p class="update-card-body">
+          After extensive A/B testing across code generation, explanation, and refactoring tasks, claude-sonnet-4 outperformed alternatives on edit accuracy and instruction-following. It ships as the new default for all plans starting today.
+        </p>
+        <div class="update-card-footer">
+          <span class="update-card-date">Apr 3, 2026</span>
+          <a class="update-card-link" href="#">
+            Read more
+            <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M2.5 6.5H10.5M10.5 6.5L7.5 3.5M10.5 6.5L7.5 9.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="update-card">
+        <span class="update-card-tag tag-devtools">DevTools</span>
+        <h3 class="update-card-title">Inline diffs redesigned for large changesets</h3>
+        <p class="update-card-body">
+          Reviewing a 200-line AI edit was painful. The new diff renderer groups changes by semantic block, collapses unchanged regions, and highlights logical boundaries — so you spend less time scanning and more time deciding.
+        </p>
+        <div class="update-card-footer">
+          <span class="update-card-date">Mar 28, 2026</span>
+          <a class="update-card-link" href="#">
+            Read more
+            <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M2.5 6.5H10.5M10.5 6.5L7.5 3.5M10.5 6.5L7.5 9.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<hr class="divider">
+
+<!-- ── QUICK LINKS ── -->
+<div style="background: var(--surface-300);">
+  <div class="content-wrap">
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-label">Quick Links</div>
+          <h2 class="section-title">Worth reading this week</h2>
+        </div>
+      </div>
+
+      <nav class="quick-links-list" aria-label="Quick links">
+
+        <a class="quick-link-item" href="#">
+          <div class="quick-link-left">
+            <span class="quick-link-index">01</span>
+            <div class="quick-link-content">
+              <div class="quick-link-title">How Vercel rebuilt their design system with AI-assisted token generation</div>
+              <div class="quick-link-desc">A deep dive into the tooling, decisions, and tradeoffs behind a full-scale token migration for a team of 80+ engineers.</div>
+            </div>
+          </div>
+          <div class="quick-link-right">
+            <span class="quick-link-badge">vercel.com</span>
+            <svg class="quick-link-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </a>
+
+        <a class="quick-link-item" href="#">
+          <div class="quick-link-left">
+            <span class="quick-link-index">02</span>
+            <div class="quick-link-content">
+              <div class="quick-link-title">The component-driven organization: how Figma structures its design system team</div>
+              <div class="quick-link-desc">Process, ownership models, and the cadence that keeps 300+ components healthy and well-documented.</div>
+            </div>
+          </div>
+          <div class="quick-link-right">
+            <span class="quick-link-badge">figma.com</span>
+            <svg class="quick-link-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </a>
+
+        <a class="quick-link-item" href="#">
+          <div class="quick-link-left">
+            <span class="quick-link-index">03</span>
+            <div class="quick-link-content">
+              <div class="quick-link-title">semantic-tokens 2.0: a new spec proposal for cross-platform design token exchange</div>
+              <div class="quick-link-desc">The W3C Design Tokens Community Group publishes a draft standard aiming to replace ad-hoc JSON formats with a common interchange schema.</div>
+            </div>
+          </div>
+          <div class="quick-link-right">
+            <span class="quick-link-badge">w3.org</span>
+            <svg class="quick-link-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </a>
+
+        <a class="quick-link-item" href="#">
+          <div class="quick-link-left">
+            <span class="quick-link-index">04</span>
+            <div class="quick-link-content">
+              <div class="quick-link-title">Headless UI v4: zero-runtime styles, full composition control</div>
+              <div class="quick-link-desc">Tailwind Labs ships a ground-up rewrite with a leaner API surface, better TypeScript ergonomics, and support for React Server Components.</div>
+            </div>
+          </div>
+          <div class="quick-link-right">
+            <span class="quick-link-badge">headlessui.com</span>
+            <svg class="quick-link-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </a>
+
+        <a class="quick-link-item" href="#">
+          <div class="quick-link-left">
+            <span class="quick-link-index">05</span>
+            <div class="quick-link-content">
+              <div class="quick-link-title">Beyond Storybook: documentation strategies that actually get read</div>
+              <div class="quick-link-desc">Practical patterns for writing component documentation that engineers reach for — from decision logs to interactive playgrounds to generated API tables.</div>
+            </div>
+          </div>
+          <div class="quick-link-right">
+            <span class="quick-link-badge">smashingmagazine.com</span>
+            <svg class="quick-link-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </a>
+
+      </nav>
+    </section>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ── SUBSCRIBE ── -->
+<div class="content-wrap">
+  <section class="subscribe-section">
+    <div class="subscribe-card">
+      <!-- Left -->
+      <div>
+        <div class="subscribe-eyebrow">Cursor Newsletter</div>
+        <h2 class="subscribe-headline">Stay ahead of the<br>AI-coding curve</h2>
+        <p class="subscribe-body">
+          Every two weeks: deep-dives on new releases, design system thinking, and the engineering decisions that shape how software gets built.
+        </p>
+        <div class="subscribe-social">
+          <span class="subscribe-social-label">Also available on</span>
+          <a class="subscribe-social-pill" href="#">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="6" cy="6" r="5" stroke="currentColor" stroke-width="1.2"/>
+              <path d="M6 2v4l2.5 1.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            RSS
+          </a>
+          <a class="subscribe-social-pill" href="#">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="1.5" y="1.5" width="9" height="9" rx="2.5" stroke="currentColor" stroke-width="1.2"/>
+              <circle cx="6" cy="6" r="2" stroke="currentColor" stroke-width="1.2"/>
+              <circle cx="9" cy="3" r="0.75" fill="currentColor"/>
+            </svg>
+            Instagram
+          </a>
+        </div>
+        <div class="subscribe-stats">
+          <div class="subscribe-stat">
+            <span class="subscribe-stat-value">48k</span>
+            <span class="subscribe-stat-label">Subscribers</span>
+          </div>
+          <div class="subscribe-stat-divider"></div>
+          <div class="subscribe-stat">
+            <span class="subscribe-stat-value">24</span>
+            <span class="subscribe-stat-label">Issues</span>
+          </div>
+          <div class="subscribe-stat-divider"></div>
+          <div class="subscribe-stat">
+            <span class="subscribe-stat-value">2×</span>
+            <span class="subscribe-stat-label">Per Month</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Form -->
+      <div class="subscribe-form">
+        <div class="subscribe-form-group">
+          <label class="subscribe-label" for="nl-name">Your name</label>
+          <input class="subscribe-input" id="nl-name" type="text" placeholder="Jane Smith" autocomplete="name">
+        </div>
+        <div class="subscribe-form-group">
+          <label class="subscribe-label" for="nl-email">Work email</label>
+          <div class="subscribe-input-row">
+            <input class="subscribe-input" id="nl-email" type="email" placeholder="jane@company.com" autocomplete="email">
+            <button class="subscribe-btn" type="button">Subscribe</button>
+          </div>
+        </div>
+        <p class="subscribe-disclaimer">
+          No spam, ever. Unsubscribe in one click at any time. By subscribing you agree to our Privacy Policy.
+        </p>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer style="background: var(--surface-300);">
+  <div class="footer">
+    <div class="footer-inner">
+
+      <div>
+        <div class="footer-brand-name">Cursor</div>
+        <p class="footer-brand-desc">
+          The AI-first code editor. Built for engineers who want to move faster without thinking less.
+        </p>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Product</div>
+        <ul class="footer-links">
+          <li><a href="#">Features</a></li>
+          <li><a href="#">Pricing</a></li>
+          <li><a href="#">Changelog</a></li>
+          <li><a href="#">Roadmap</a></li>
+          <li><a href="#">Download</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Resources</div>
+        <ul class="footer-links">
+          <li><a href="#">Documentation</a></li>
+          <li><a href="#">Newsletter Archive</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Community Forum</a></li>
+          <li><a href="#">Status</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2026 Anysphere, Inc. — cursor.com</span>
+      <div class="footer-issue">
+        <span class="footer-issue-num">Issue #24</span>
+        April 17, 2026
+      </div>
+      <a class="footer-unsubscribe" href="#">Unsubscribe</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

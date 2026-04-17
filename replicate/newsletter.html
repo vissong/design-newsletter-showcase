@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Replicate Newsletter — Issue #24</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --replicate-dark: #202020;
+    --replicate-red: #ea2804;
+    --secondary-red: #dd4425;
+    --status-green: #2b9a66;
+    --github-dark: #24292e;
+    --white: #ffffff;
+    --near-white: #fcfcfc;
+    --medium-gray: #646464;
+    --warm-gray: #4e4e4e;
+    --mid-silver: #8d8d8d;
+    --light-silver: #bbbbbb;
+    --black: #000000;
+    --font-display: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-body: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--white);
+    color: var(--replicate-dark);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  /* NAV */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--replicate-dark);
+  }
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+    color: var(--replicate-dark);
+  }
+  .brand-mark {
+    width: 24px;
+    height: 24px;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, #ea2804 0%, #c41858 60%, #e0407a 100%);
+    flex-shrink: 0;
+  }
+  .brand-sub {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--medium-gray);
+    text-transform: lowercase;
+    letter-spacing: 0.3px;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    border: 1px solid var(--light-silver);
+    margin-left: 4px;
+  }
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    align-items: center;
+  }
+  .nav-links a {
+    color: var(--replicate-dark);
+    text-decoration: underline dotted var(--light-silver);
+    text-underline-offset: 5px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--replicate-red); }
+  .nav-cta {
+    background: var(--replicate-dark);
+    color: var(--near-white);
+    padding: 8px 22px;
+    border: none;
+    border-radius: 9999px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    outline: 4px solid var(--replicate-dark);
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    padding: 96px 40px 120px;
+    background: linear-gradient(135deg, #ea2804 0%, #d42020 22%, #c41858 48%, #e0407a 74%, #f06090 100%);
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    top: -120px;
+    right: -140px;
+    width: 520px;
+    height: 520px;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.35), rgba(255,255,255,0) 60%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    bottom: -180px;
+    left: -160px;
+    width: 600px;
+    height: 600px;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 50% 50%, rgba(234,40,4,0.55), rgba(234,40,4,0) 65%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 18px 6px 14px;
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.45);
+    border-radius: 9999px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--white);
+    backdrop-filter: blur(8px);
+    margin-bottom: 28px;
+  }
+  .kicker-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background: var(--status-green);
+    box-shadow: 0 0 0 3px rgba(43,154,102,0.35);
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: 72px;
+    font-weight: 700;
+    line-height: 1.0;
+    letter-spacing: -1.8px;
+    color: var(--white);
+    margin-bottom: 28px;
+  }
+  .hero-lede {
+    font-size: 20px;
+    line-height: 1.45;
+    color: rgba(255,255,255,0.9);
+    max-width: 560px;
+    margin-bottom: 36px;
+  }
+  .hero-ctas {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .btn-dark {
+    background: var(--replicate-dark);
+    color: var(--near-white);
+    padding: 12px 28px;
+    border: none;
+    border-radius: 9999px;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    outline: 4px solid var(--replicate-dark);
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-ghost {
+    background: rgba(255,255,255,0.15);
+    color: var(--white);
+    padding: 12px 28px;
+    border: 1px solid rgba(255,255,255,0.55);
+    border-radius: 9999px;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  /* HERO ART */
+  .hero-art {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    max-width: 440px;
+    margin-left: auto;
+  }
+  .blob {
+    position: absolute;
+    border-radius: 9999px;
+    mix-blend-mode: screen;
+  }
+  .blob-a {
+    width: 72%;
+    height: 72%;
+    top: 4%;
+    right: 2%;
+    background: radial-gradient(circle at 35% 35%, #ffd58a, #ea2804 60%, #c41858 100%);
+    box-shadow: 0 0 80px rgba(255,180,90,0.35);
+  }
+  .blob-b {
+    width: 58%;
+    height: 58%;
+    bottom: 6%;
+    left: 4%;
+    background: radial-gradient(circle at 40% 40%, #ffb0d0, #e0407a 55%, #8b1644 100%);
+  }
+  .blob-c {
+    width: 36%;
+    height: 36%;
+    top: 38%;
+    left: 30%;
+    background: radial-gradient(circle at 50% 50%, #fff3f0, #ff7a50 70%, #ea2804 100%);
+    border: 1px solid rgba(255,255,255,0.4);
+  }
+  .issue-chip {
+    position: absolute;
+    bottom: -14px;
+    right: 8px;
+    background: var(--replicate-dark);
+    color: var(--near-white);
+    padding: 10px 22px;
+    border-radius: 9999px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.2px;
+    outline: 4px solid var(--replicate-dark);
+    z-index: 2;
+  }
+
+  /* SECTION */
+  .section {
+    padding: 96px 40px;
+  }
+  .section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+    margin-bottom: 48px;
+    flex-wrap: wrap;
+  }
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--replicate-red);
+    text-transform: lowercase;
+    letter-spacing: 0.3px;
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.0;
+    letter-spacing: -0.8px;
+    color: var(--replicate-dark);
+  }
+  .section-desc {
+    max-width: 440px;
+    color: var(--medium-gray);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  /* UPDATES */
+  .updates {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .update-card {
+    position: relative;
+    padding: 32px;
+    border: 1px solid var(--replicate-dark);
+    border-radius: 9999px;
+    background: var(--white);
+    display: flex;
+    flex-direction: column;
+    min-height: 380px;
+    overflow: hidden;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+  }
+  .update-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--replicate-red);
+  }
+  .update-card.featured {
+    border-color: var(--replicate-red);
+  }
+  .update-visual {
+    height: 120px;
+    border-radius: 9999px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .update-visual.v1 {
+    background: linear-gradient(135deg, #ea2804 0%, #ff7a50 50%, #ffd58a 100%);
+  }
+  .update-visual.v2 {
+    background: linear-gradient(135deg, #202020 0%, #4e4e4e 50%, #24292e 100%);
+  }
+  .update-visual.v3 {
+    background: linear-gradient(135deg, #e0407a 0%, #c41858 50%, #202020 100%);
+  }
+  .update-visual::after {
+    content: "";
+    position: absolute;
+    top: -30%;
+    right: -10%;
+    width: 70%;
+    height: 160%;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 30% 40%, rgba(255,255,255,0.5), rgba(255,255,255,0) 60%);
+    pointer-events: none;
+  }
+  .badge-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: lowercase;
+    letter-spacing: 0.2px;
+    margin-bottom: 14px;
+    align-self: flex-start;
+  }
+  .badge-product {
+    background: var(--replicate-dark);
+    color: var(--near-white);
+  }
+  .badge-engineering {
+    background: var(--white);
+    color: var(--replicate-dark);
+    border: 1px solid var(--replicate-dark);
+  }
+  .badge-community {
+    background: rgba(43,154,102,0.12);
+    color: var(--status-green);
+    border: 1px solid var(--status-green);
+  }
+  .update-card h3 {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.3px;
+    color: var(--replicate-dark);
+    margin-bottom: 12px;
+  }
+  .update-card p {
+    color: var(--medium-gray);
+    font-size: 15px;
+    line-height: 1.5;
+    margin-bottom: 20px;
+    flex: 1;
+  }
+  .update-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--mid-silver);
+  }
+  .update-link {
+    color: var(--replicate-dark);
+    text-decoration: underline dotted var(--light-silver);
+    text-underline-offset: 4px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .update-link:hover { color: var(--replicate-red); }
+
+  /* QUICK LINKS */
+  .quick-wrap {
+    background: var(--replicate-dark);
+    color: var(--near-white);
+    padding: 80px 40px;
+    border-radius: 9999px;
+    margin: 0 40px;
+  }
+  .quick-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 64px;
+    align-items: center;
+  }
+  .quick-head .section-label { color: #ff9a7a; }
+  .quick-head h2 {
+    font-family: var(--font-display);
+    font-size: 44px;
+    font-weight: 700;
+    line-height: 1.0;
+    letter-spacing: -0.8px;
+    color: var(--white);
+    margin-bottom: 14px;
+  }
+  .quick-head p {
+    color: rgba(255,255,255,0.72);
+    font-size: 16px;
+    line-height: 1.5;
+    max-width: 360px;
+  }
+  .quick-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .quick-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 24px;
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 9999px;
+    color: var(--white);
+    text-decoration: none;
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 500;
+    transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+  }
+  .quick-link:hover {
+    background: rgba(255,255,255,0.08);
+    border-color: var(--replicate-red);
+    transform: translateX(4px);
+  }
+  .quick-link .arrow {
+    font-family: var(--font-mono);
+    color: #ff9a7a;
+    transition: transform 0.25s ease;
+  }
+  .quick-link:hover .arrow { transform: translateX(4px); }
+  .quick-link .kind {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+    text-transform: lowercase;
+    letter-spacing: 0.3px;
+    margin-right: 12px;
+  }
+  .quick-link-main {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  /* SUBSCRIBE */
+  .subscribe-section {
+    padding: 120px 40px;
+  }
+  .subscribe {
+    position: relative;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 80px 64px;
+    border: 1px solid var(--replicate-dark);
+    border-radius: 9999px;
+    background: var(--white);
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+  .subscribe::before {
+    content: "";
+    position: absolute;
+    top: -60%;
+    right: -10%;
+    width: 520px;
+    height: 520px;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 40% 40%, rgba(234,40,4,0.18), rgba(234,40,4,0) 60%);
+    pointer-events: none;
+  }
+  .subscribe-copy { position: relative; }
+  .subscribe h2 {
+    font-family: var(--font-display);
+    font-size: 44px;
+    font-weight: 700;
+    line-height: 1.0;
+    letter-spacing: -0.8px;
+    color: var(--replicate-dark);
+    margin-bottom: 16px;
+  }
+  .subscribe p {
+    color: var(--medium-gray);
+    font-size: 17px;
+    line-height: 1.5;
+    max-width: 400px;
+  }
+  .subscribe-form {
+    position: relative;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    background: var(--white);
+    padding: 6px;
+    border: 1px solid var(--replicate-dark);
+    border-radius: 9999px;
+  }
+  .subscribe-form input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 12px 20px;
+    font-family: var(--font-body);
+    font-size: 15px;
+    color: var(--replicate-dark);
+  }
+  .subscribe-form input::placeholder { color: var(--mid-silver); }
+  .subscribe-form button {
+    background: var(--replicate-dark);
+    color: var(--near-white);
+    padding: 12px 28px;
+    border: none;
+    border-radius: 9999px;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    outline: 4px solid var(--replicate-dark);
+    white-space: nowrap;
+  }
+  .subscribe-meta {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 20px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--mid-silver);
+  }
+  .subscribe-meta .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--status-green);
+    color: var(--white);
+    padding: 4px 12px;
+    border-radius: 9999px;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: lowercase;
+  }
+  .subscribe-meta .status-pill::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: var(--white);
+  }
+  .subscribe-side {
+    position: relative;
+    aspect-ratio: 1 / 0.85;
+  }
+  .subscribe-blob {
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, #ea2804 0%, #c41858 50%, #e0407a 100%);
+  }
+  .subscribe-blob::after {
+    content: "";
+    position: absolute;
+    inset: 12%;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, rgba(255,245,230,0.65), rgba(255,180,130,0.1));
+    mix-blend-mode: screen;
+  }
+  .subscribe-quote {
+    position: absolute;
+    bottom: -22px;
+    left: -10px;
+    background: var(--replicate-dark);
+    color: var(--near-white);
+    padding: 16px 24px 14px;
+    border-radius: 9999px;
+    max-width: 260px;
+    outline: 4px solid var(--replicate-dark);
+    z-index: 3;
+  }
+  .subscribe-quote .q {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: 4px;
+  }
+  .subscribe-quote .src {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--light-silver);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--replicate-dark);
+    color: var(--near-white);
+    padding: 80px 40px 48px;
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 48px;
+    align-items: center;
+    padding-bottom: 48px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+  }
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+  }
+  .footer-brand .brand-mark {
+    width: 32px;
+    height: 32px;
+  }
+  .footer-tagline {
+    color: rgba(255,255,255,0.65);
+    font-size: 15px;
+    margin-top: 14px;
+    max-width: 420px;
+    line-height: 1.5;
+  }
+  .footer-socials {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+  .social {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 9999px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--white);
+    text-decoration: none;
+    transition: border-color 0.25s ease, background 0.25s ease;
+  }
+  .social:hover {
+    border-color: var(--replicate-red);
+    background: rgba(234,40,4,0.12);
+  }
+  .social svg { width: 14px; height: 14px; }
+  .footer-bottom {
+    padding-top: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: rgba(255,255,255,0.55);
+  }
+  .footer-bottom-links { display: flex; gap: 22px; }
+  .footer-bottom-links a {
+    color: rgba(255,255,255,0.65);
+    text-decoration: underline dotted rgba(255,255,255,0.3);
+    text-underline-offset: 4px;
+  }
+  .footer-bottom-links a:hover { color: var(--replicate-red); }
+
+  /* RESPONSIVE */
+  @media (max-width: 960px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+    .hero-art { margin: 0 auto; max-width: 360px; }
+    .updates { grid-template-columns: 1fr; }
+    .quick-inner { grid-template-columns: 1fr; gap: 40px; }
+    .quick-grid { grid-template-columns: 1fr; }
+    .subscribe { grid-template-columns: 1fr; padding: 56px 40px; }
+    .subscribe-side { display: none; }
+    .footer-top { grid-template-columns: 1fr; }
+    .footer-socials { justify-content: flex-start; }
+  }
+  @media (max-width: 640px) {
+    .nav-inner { padding: 12px 20px; }
+    .nav-links { gap: 14px; }
+    .nav-links a:not(.nav-cta) { display: none; }
+    .hero { padding: 64px 24px 88px; }
+    .hero h1 { font-size: 44px; letter-spacing: -1px; }
+    .section { padding: 72px 24px; }
+    .section-title { font-size: 36px; }
+    .quick-wrap { margin: 0 20px; padding: 56px 28px; }
+    .quick-head h2 { font-size: 32px; }
+    .subscribe-section { padding: 72px 20px; }
+    .subscribe { padding: 48px 28px; }
+    .subscribe h2 { font-size: 32px; }
+    .subscribe-form { flex-direction: column; padding: 10px; }
+    .subscribe-form input { width: 100%; padding: 14px 16px; }
+    .subscribe-form button { width: 100%; }
+    footer { padding: 56px 24px 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-brand">
+      <div class="brand-mark"></div>
+      Replicate
+      <span class="brand-sub">newsletter</span>
+    </div>
+    <div class="nav-links">
+      <a href="#updates">Archive</a>
+      <a href="#quick-links">Browse</a>
+      <a href="#subscribe" class="nav-cta">Subscribe</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <div class="kicker">
+        <span class="kicker-dot"></span>
+        Issue #24 &middot; April 17, 2026
+      </div>
+      <h1>The State of Design<br>Systems in 2026.</h1>
+      <p class="hero-lede">
+        A field report from the teams shipping tokens, primitives, and AI-assisted components at scale. Inside: the tooling that stuck, the conventions that broke, and where the community is pointing next.
+      </p>
+      <div class="hero-ctas">
+        <a href="#subscribe" class="btn-dark">Subscribe for free</a>
+        <a href="#updates" class="btn-ghost">Read this issue</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="blob blob-a"></div>
+      <div class="blob blob-b"></div>
+      <div class="blob blob-c"></div>
+      <div class="issue-chip">issue_024.md</div>
+    </div>
+  </div>
+</section>
+
+<!-- RECENT UPDATES -->
+<section class="section" id="updates">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-label">recent updates</div>
+        <h2 class="section-title">Three stories<br>worth your time.</h2>
+      </div>
+      <p class="section-desc">
+        Every Friday we curate what the Replicate team is building, what we learned the hard way, and where the community met up this week.
+      </p>
+    </div>
+
+    <div class="updates">
+      <article class="update-card featured">
+        <div class="update-visual v1"></div>
+        <span class="badge-pill badge-product">product launch</span>
+        <h3>Shipping token studio v2</h3>
+        <p>A ground-up rewrite of our token pipeline — themed primitives, live previews, and one-click sync to Figma and code. Built for the way design systems actually ship in 2026.</p>
+        <div class="update-meta">
+          <span>6 min read</span>
+          <a href="#" class="update-link">Read post &rarr;</a>
+        </div>
+      </article>
+
+      <article class="update-card">
+        <div class="update-visual v2"></div>
+        <span class="badge-pill badge-engineering">engineering</span>
+        <h3>Inside our new rendering pipeline</h3>
+        <p>How we cut p95 render times by 64% across the model gallery. A deep dive into hydration boundaries, streaming, and why we stopped fighting the framework.</p>
+        <div class="update-meta">
+          <span>11 min read</span>
+          <a href="#" class="update-link">Read post &rarr;</a>
+        </div>
+      </article>
+
+      <article class="update-card">
+        <div class="update-visual v3"></div>
+        <span class="badge-pill badge-community">community</span>
+        <h3>Voices from our monthly meetup</h3>
+        <p>Notes, demos, and favourite quotes from April's community call. 340 builders, 12 lightning talks, and one very surprising take on design tokens from a hardware engineer.</p>
+        <div class="update-meta">
+          <span>4 min read</span>
+          <a href="#" class="update-link">Read post &rarr;</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- QUICK LINKS -->
+<section class="section" id="quick-links" style="padding-top: 0;">
+  <div class="quick-wrap">
+    <div class="quick-inner">
+      <div class="quick-head">
+        <div class="section-label">quick links</div>
+        <h2>Jump straight to<br>the good stuff.</h2>
+        <p>Five one-tap shortcuts into the corners of Replicate our readers open most.</p>
+      </div>
+      <div class="quick-grid">
+        <a href="#" class="quick-link">
+          <span class="quick-link-main">
+            <span class="kind">01</span>
+            Documentation
+          </span>
+          <span class="arrow">&rarr;</span>
+        </a>
+        <a href="#" class="quick-link">
+          <span class="quick-link-main">
+            <span class="kind">02</span>
+            Changelog
+          </span>
+          <span class="arrow">&rarr;</span>
+        </a>
+        <a href="#" class="quick-link">
+          <span class="quick-link-main">
+            <span class="kind">03</span>
+            Events
+          </span>
+          <span class="arrow">&rarr;</span>
+        </a>
+        <a href="#" class="quick-link">
+          <span class="quick-link-main">
+            <span class="kind">04</span>
+            Careers
+          </span>
+          <span class="arrow">&rarr;</span>
+        </a>
+        <a href="#" class="quick-link" style="grid-column: span 2;">
+          <span class="quick-link-main">
+            <span class="kind">05</span>
+            RSS feed &mdash; subscribe in your reader of choice
+          </span>
+          <span class="arrow">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUBSCRIBE -->
+<section class="subscribe-section" id="subscribe">
+  <div class="subscribe">
+    <div class="subscribe-copy">
+      <div class="section-label">stay in the loop</div>
+      <h2>Get weekly insights delivered to your inbox.</h2>
+      <p>One email every Friday. Product launches, engineering essays, and community signal &mdash; no filler, no spam.</p>
+      <form class="subscribe-form" onsubmit="event.preventDefault();" style="margin-top: 28px;">
+        <input type="email" placeholder="you@studio.com" aria-label="Email address" required>
+        <button type="submit">Subscribe</button>
+      </form>
+      <div class="subscribe-meta">
+        <span class="status-pill">live</span>
+        <span>24,812 designers &amp; builders already subscribed</span>
+      </div>
+    </div>
+    <div class="subscribe-side" aria-hidden="true">
+      <div class="subscribe-blob"></div>
+      <div class="subscribe-quote">
+        <div class="q">&ldquo;The only dev newsletter I actually open on Fridays.&rdquo;</div>
+        <div class="src">— reader, issue #22</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">
+          <div class="brand-mark"></div>
+          Replicate
+        </div>
+        <p class="footer-tagline">A weekly dispatch from the team building the home of open-source AI models. Written by builders, for builders.</p>
+      </div>
+      <div class="footer-socials">
+        <a href="#" class="social" aria-label="Twitter">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2H21l-6.52 7.45L22 22h-6.41l-4.77-6.24L5.33 22H2.57l6.98-7.98L2 2h6.56l4.31 5.7L18.244 2Zm-1.12 18h1.68L7.02 4H5.22l11.9 16Z"/></svg>
+          Twitter
+        </a>
+        <a href="#" class="social" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.63 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.7.08-.7 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.73 1.27 3.4.97.1-.76.4-1.27.73-1.56-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.3-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a10.97 10.97 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.27 5.69.41.35.78 1.04.78 2.1v3.11c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          GitHub
+        </a>
+        <a href="#" class="social" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.05-1.86-3.05-1.87 0-2.15 1.45-2.15 2.95v5.67H9.31V9h3.42v1.56h.05c.48-.91 1.65-1.86 3.39-1.86 3.63 0 4.3 2.39 4.3 5.5v6.25ZM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13Zm1.78 13.02H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .78 0 1.73v20.54C0 23.22.79 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.73V1.73C24 .78 23.2 0 22.22 0Z"/></svg>
+          LinkedIn
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>&copy; 2026 Replicate, Inc. &middot; All rights reserved</div>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Imagine what you can build</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

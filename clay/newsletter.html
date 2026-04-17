@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clay Newsletter — Issue #24 · April 17, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #faf9f7;
+    --black: #000000;
+    --white: #ffffff;
+    --oat: #dad4c8;
+    --oat-light: #eee9df;
+    --silver: #9f9b93;
+    --charcoal: #55534e;
+    --dark-charcoal: #333333;
+    --matcha-300: #84e7a5;
+    --matcha-600: #078a52;
+    --matcha-800: #02492a;
+    --slushie-500: #3bd3fd;
+    --slushie-800: #0089ad;
+    --lemon-400: #f8cc65;
+    --lemon-500: #fbbd41;
+    --lemon-700: #d08a11;
+    --ube-300: #c1b0ff;
+    --ube-800: #43089f;
+    --ube-900: #32037d;
+    --pomegranate-400: #fc7981;
+    --blueberry-800: #01418d;
+    --badge-bg: #f0f8ff;
+    --badge-text: #3859f9;
+    --focus: rgb(20,110,245);
+    --clay-shadow: rgba(0,0,0,0.1) 0px 1px 1px, rgba(0,0,0,0.04) 0px -1px 1px inset, rgba(0,0,0,0.05) 0px -0.5px 1px;
+    --font-sans: 'DM Sans', Arial, sans-serif;
+    --font-mono: 'Space Mono', monospace;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    color: var(--black);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.50;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* ── NAV ── */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 40px;
+    background: rgba(250,249,247,0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--oat);
+  }
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .nav-logo {
+    width: 32px;
+    height: 32px;
+    background: var(--black);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .nav-logo-inner {
+    width: 14px;
+    height: 14px;
+    background: var(--lemon-500);
+    border-radius: 3px;
+  }
+  .nav-wordmark {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--black);
+    letter-spacing: -0.2px;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--charcoal);
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+  .nav-links a:hover { color: var(--black); }
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .nav-issue-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--silver);
+    letter-spacing: 0.5px;
+  }
+  .nav-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--black);
+    color: var(--white);
+    padding: 8px 18px;
+    border-radius: 1584px;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    letter-spacing: -0.14px;
+    transition: all 0.25s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .nav-cta:hover {
+    transform: translateY(-3px) rotateZ(-3deg);
+    box-shadow: rgb(0,0,0) -5px 5px;
+    background: var(--ube-800);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 72px 40px 64px;
+  }
+  .hero-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .hero-issue-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--black);
+    color: var(--white);
+    padding: 4px 10px;
+    border-radius: 1584px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    font-family: var(--font-mono);
+  }
+  .hero-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--oat);
+  }
+  .hero-date {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--silver);
+    letter-spacing: 0.3px;
+  }
+  .hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: start;
+  }
+  .hero-left {}
+  .hero-title {
+    font-size: 72px;
+    font-weight: 600;
+    line-height: 1.00;
+    letter-spacing: -3.2px;
+    color: var(--black);
+    margin-bottom: 24px;
+  }
+  .hero-intro {
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.60;
+    letter-spacing: -0.36px;
+    color: var(--charcoal);
+    max-width: 480px;
+    margin-bottom: 36px;
+  }
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .btn-solid {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--black);
+    color: var(--white);
+    padding: 10px 22px;
+    border-radius: 12px;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: -0.16px;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: all 0.25s ease;
+  }
+  .btn-solid:hover {
+    transform: translateY(-3px) rotateZ(-4deg);
+    box-shadow: rgb(0,0,0) -5px 5px;
+    background: var(--matcha-800);
+  }
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    color: var(--black);
+    padding: 10px 22px;
+    border-radius: 4px;
+    border: 1px solid #717989;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: -0.16px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+  .btn-outline:hover {
+    background: var(--ube-800);
+    color: var(--white);
+    border-color: var(--ube-800);
+    transform: translateY(-3px) rotateZ(-4deg);
+    box-shadow: rgb(0,0,0) -5px 5px;
+  }
+  .hero-right {}
+  .hero-image-placeholder {
+    width: 100%;
+    aspect-ratio: 4/3;
+    background: var(--white);
+    border: 1px solid var(--oat);
+    border-radius: 24px;
+    box-shadow: var(--clay-shadow);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .hero-img-header {
+    background: var(--lemon-500);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .hero-img-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.2);
+  }
+  .hero-img-title {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: rgba(0,0,0,0.6);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    flex: 1;
+    text-align: center;
+    margin-left: -50px;
+  }
+  .hero-img-body {
+    flex: 1;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .hero-img-stat-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+  }
+  .hero-img-stat {
+    background: var(--cream);
+    border: 1px solid var(--oat-light);
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+  }
+  .hero-img-stat-num {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -1px;
+    line-height: 1.0;
+    margin-bottom: 4px;
+  }
+  .hero-img-stat-label {
+    font-size: 10px;
+    color: var(--silver);
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .hero-img-bar-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .hero-img-bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero-img-bar-label {
+    font-size: 11px;
+    color: var(--charcoal);
+    width: 90px;
+    flex-shrink: 0;
+    font-weight: 500;
+  }
+  .hero-img-bar-track {
+    flex: 1;
+    height: 8px;
+    background: var(--oat-light);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .hero-img-bar-fill {
+    height: 100%;
+    border-radius: 99px;
+  }
+  .hero-img-bar-pct {
+    font-size: 11px;
+    color: var(--silver);
+    width: 30px;
+    text-align: right;
+    font-family: var(--font-mono);
+  }
+  .hero-img-footer-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-top: 4px;
+    border-top: 1px dashed var(--oat);
+  }
+  .hero-img-footer-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 8px;
+    border-radius: 1584px;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-family: var(--font-mono);
+  }
+
+  /* ── DIVIDERS ── */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--oat);
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .divider-dashed {
+    border: none;
+    border-top: 1px dashed var(--oat);
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* ── RECENT UPDATES ── */
+  .section-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 64px 40px;
+  }
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 32px;
+  }
+  .section-header-left {}
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.08px;
+    color: var(--silver);
+    margin-bottom: 6px;
+  }
+  .section-title {
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 1.10;
+    letter-spacing: -0.64px;
+    color: var(--black);
+  }
+  .section-view-all {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--charcoal);
+    text-decoration: none;
+    border-bottom: 1px solid var(--oat);
+    padding-bottom: 1px;
+    transition: all 0.15s ease;
+  }
+  .section-view-all:hover {
+    color: var(--black);
+    border-color: var(--black);
+  }
+
+  .updates-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .update-card {
+    background: var(--white);
+    border: 1px solid var(--oat);
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: var(--clay-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+  }
+  .update-card:hover {
+    box-shadow: rgb(0,0,0) -4px 4px;
+    transform: translateY(-2px);
+  }
+  .update-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .update-category-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 1584px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    font-family: var(--font-mono);
+    flex-shrink: 0;
+  }
+  .badge-matcha {
+    background: rgba(7,138,82,0.1);
+    color: var(--matcha-600);
+  }
+  .badge-ube {
+    background: rgba(67,8,159,0.1);
+    color: var(--ube-800);
+  }
+  .badge-slushie {
+    background: rgba(59,211,253,0.15);
+    color: var(--slushie-800);
+  }
+  .badge-lemon {
+    background: rgba(251,189,65,0.2);
+    color: var(--lemon-700);
+  }
+  .update-date {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--silver);
+    white-space: nowrap;
+  }
+  .update-card-content {}
+  .update-card-title {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.20;
+    letter-spacing: -0.4px;
+    color: var(--black);
+    margin-bottom: 10px;
+  }
+  .update-card-body {
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.60;
+    color: var(--charcoal);
+  }
+  .update-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 16px;
+    border-top: 1px dashed var(--oat);
+    margin-top: auto;
+  }
+  .update-author {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .update-author-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--white);
+    flex-shrink: 0;
+  }
+  .update-author-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--dark-charcoal);
+  }
+  .update-read-link {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--matcha-600);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.15s ease;
+  }
+  .update-read-link:hover {
+    color: var(--matcha-800);
+    gap: 8px;
+  }
+  .update-read-link svg {
+    transition: transform 0.15s ease;
+  }
+  .update-read-link:hover svg {
+    transform: translateX(2px);
+  }
+
+  /* ── FEATURED BANNER (colored section) ── */
+  .featured-banner-outer {
+    padding: 0 40px;
+    max-width: 1200px;
+    margin: 0 auto 0;
+  }
+  .featured-banner {
+    background: var(--ube-800);
+    border-radius: 40px;
+    padding: 52px 56px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 48px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .featured-banner-deco {
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: rgba(193,176,255,0.12);
+    pointer-events: none;
+  }
+  .featured-banner-deco2 {
+    position: absolute;
+    bottom: -40px;
+    left: 30%;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: rgba(193,176,255,0.08);
+    pointer-events: none;
+  }
+  .featured-banner-label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.08px;
+    color: var(--ube-300);
+    margin-bottom: 12px;
+    opacity: 0.9;
+  }
+  .featured-banner-title {
+    font-size: 44px;
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -1.32px;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+  .featured-banner-body {
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.55;
+    letter-spacing: -0.36px;
+    color: rgba(255,255,255,0.72);
+    max-width: 520px;
+  }
+  .featured-banner-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+    flex-shrink: 0;
+    z-index: 1;
+  }
+  .btn-banner-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--white);
+    color: var(--black);
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: -0.16px;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    white-space: nowrap;
+    transition: all 0.25s ease;
+  }
+  .btn-banner-primary:hover {
+    transform: translateY(-3px) rotateZ(-4deg);
+    box-shadow: rgb(0,0,0) -5px 5px;
+    background: var(--lemon-400);
+  }
+  .btn-banner-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: rgba(255,255,255,0.8);
+    padding: 12px 24px;
+    border-radius: 4px;
+    border: 1px solid rgba(255,255,255,0.3);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: -0.16px;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.25s ease;
+  }
+  .btn-banner-ghost:hover {
+    background: rgba(255,255,255,0.1);
+    color: var(--white);
+    border-color: rgba(255,255,255,0.5);
+    transform: translateY(-2px);
+  }
+
+  /* ── QUICK LINKS ── */
+  .quick-links-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 64px 40px;
+  }
+  .quick-links-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+  }
+  .quick-link-card {
+    background: var(--white);
+    border: 1px solid var(--oat);
+    border-radius: 16px;
+    padding: 20px 18px;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: all 0.2s ease;
+    box-shadow: var(--clay-shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  .quick-link-card:hover {
+    transform: translateY(-3px) rotateZ(-1deg);
+    box-shadow: rgb(0,0,0) -4px 4px;
+  }
+  .quick-link-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .quick-link-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+  .quick-link-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--black);
+    line-height: 1.30;
+    letter-spacing: -0.2px;
+  }
+  .quick-link-desc {
+    font-size: 12px;
+    color: var(--silver);
+    line-height: 1.50;
+    margin-top: auto;
+  }
+
+  /* ── SUBSCRIBE MODULE ── */
+  .subscribe-outer {
+    padding: 0 40px 64px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .subscribe-block {
+    background: var(--matcha-800);
+    border-radius: 40px;
+    padding: 56px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .subscribe-deco {
+    position: absolute;
+    top: -80px;
+    right: 15%;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: rgba(132,231,165,0.10);
+    pointer-events: none;
+  }
+  .subscribe-label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.08px;
+    color: var(--matcha-300);
+    margin-bottom: 14px;
+    opacity: 0.85;
+  }
+  .subscribe-title {
+    font-size: 44px;
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -1.32px;
+    color: var(--white);
+    margin-bottom: 14px;
+  }
+  .subscribe-body {
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.60;
+    letter-spacing: -0.34px;
+    color: rgba(255,255,255,0.65);
+  }
+  .subscribe-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    z-index: 1;
+  }
+  .subscribe-form-row {
+    display: flex;
+    gap: 10px;
+  }
+  .subscribe-input {
+    flex: 1;
+    background: rgba(255,255,255,0.12);
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 12px 16px;
+    border-radius: 4px;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 400;
+    outline: none;
+    transition: border-color 0.15s, background 0.15s;
+    min-width: 0;
+  }
+  .subscribe-input::placeholder {
+    color: rgba(255,255,255,0.45);
+  }
+  .subscribe-input:focus {
+    border-color: var(--matcha-300);
+    background: rgba(255,255,255,0.16);
+    outline: 2px solid rgba(132,231,165,0.4);
+    outline-offset: 2px;
+  }
+  .btn-subscribe {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--lemon-500);
+    color: var(--black);
+    padding: 12px 22px;
+    border-radius: 12px;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.15px;
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: all 0.25s ease;
+  }
+  .btn-subscribe:hover {
+    transform: translateY(-3px) rotateZ(-4deg);
+    box-shadow: rgb(0,0,0) -5px 5px;
+    background: var(--lemon-400);
+  }
+  .subscribe-meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .subscribe-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.50);
+  }
+  .subscribe-meta-item svg {
+    opacity: 0.7;
+  }
+  .subscribe-stat {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    background: rgba(255,255,255,0.08);
+    border: 1px dashed rgba(255,255,255,0.2);
+    border-radius: 12px;
+  }
+  .subscribe-stat-num {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: -0.5px;
+  }
+  .subscribe-stat-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.3;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px 48px;
+  }
+  .footer-inner {
+    background: var(--white);
+    border: 1px solid var(--oat);
+    border-radius: 40px;
+    padding: 40px 48px;
+    box-shadow: var(--clay-shadow);
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 32px;
+    align-items: start;
+    margin-bottom: 32px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--oat-light);
+  }
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .footer-logo {
+    width: 28px;
+    height: 28px;
+    background: var(--black);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .footer-logo-inner {
+    width: 12px;
+    height: 12px;
+    background: var(--lemon-500);
+    border-radius: 2px;
+  }
+  .footer-wordmark {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--black);
+  }
+  .footer-tagline {
+    font-size: 13px;
+    color: var(--silver);
+    line-height: 1.55;
+    max-width: 320px;
+  }
+  .footer-nav {
+    display: flex;
+    gap: 40px;
+  }
+  .footer-nav-col {}
+  .footer-nav-heading {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.08px;
+    color: var(--charcoal);
+    margin-bottom: 14px;
+    font-family: var(--font-mono);
+  }
+  .footer-nav-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .footer-nav-list a {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--silver);
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+  .footer-nav-list a:hover {
+    color: var(--black);
+  }
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .footer-copy {
+    font-size: 13px;
+    color: var(--silver);
+    font-family: var(--font-mono);
+  }
+  .footer-copy a {
+    color: var(--matcha-600);
+    text-decoration: none;
+  }
+  .footer-copy a:hover {
+    text-decoration: underline;
+  }
+  .footer-social {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .footer-social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid var(--oat);
+    background: var(--cream);
+    color: var(--charcoal);
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+  .footer-social-link:hover {
+    background: var(--black);
+    color: var(--white);
+    border-color: var(--black);
+    transform: translateY(-2px) rotateZ(-5deg);
+    box-shadow: rgb(0,0,0) -3px 3px;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 991px) {
+    .hero-content { grid-template-columns: 1fr; gap: 40px; }
+    .hero-title { font-size: 52px; letter-spacing: -2.4px; }
+    .updates-grid { grid-template-columns: 1fr 1fr; }
+    .quick-links-grid { grid-template-columns: repeat(3, 1fr); }
+    .featured-banner { grid-template-columns: 1fr; gap: 32px; }
+    .subscribe-block { grid-template-columns: 1fr; gap: 36px; }
+    .footer-top { grid-template-columns: 1fr; }
+    .footer-nav { flex-wrap: wrap; gap: 24px; }
+  }
+  @media (max-width: 767px) {
+    .nav { padding: 12px 20px; }
+    .nav-links { display: none; }
+    .hero { padding: 48px 20px 40px; }
+    .hero-title { font-size: 40px; letter-spacing: -1.5px; }
+    .section-wrap { padding: 48px 20px; }
+    .updates-grid { grid-template-columns: 1fr; }
+    .quick-links-grid { grid-template-columns: 1fr 1fr; }
+    .featured-banner-outer { padding: 0 20px; }
+    .featured-banner { padding: 36px 28px; border-radius: 24px; }
+    .featured-banner-title { font-size: 32px; letter-spacing: -0.64px; }
+    .subscribe-outer { padding: 0 20px 48px; }
+    .subscribe-block { padding: 36px 28px; border-radius: 24px; }
+    .subscribe-title { font-size: 32px; letter-spacing: -0.64px; }
+    .subscribe-form-row { flex-direction: column; }
+    footer { padding: 0 20px 32px; }
+    .footer-inner { padding: 28px 24px; border-radius: 24px; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .quick-links-section { padding: 48px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ── -->
+<nav class="nav">
+  <a class="nav-brand" href="#">
+    <div class="nav-logo"><div class="nav-logo-inner"></div></div>
+    <span class="nav-wordmark">Clay</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#updates">Updates</a></li>
+    <li><a href="#links">Quick Links</a></li>
+    <li><a href="#subscribe">Subscribe</a></li>
+    <li><a href="#">Archive</a></li>
+  </ul>
+  <div class="nav-right">
+    <span class="nav-issue-label">Issue #24</span>
+    <a class="nav-cta" href="#subscribe">Subscribe
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+        <path d="M2.5 6h7M6.5 3l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-meta">
+    <span class="hero-issue-badge">Issue #24</span>
+    <span class="hero-dot"></span>
+    <span class="hero-date">April 17, 2026</span>
+  </div>
+  <div class="hero-content">
+    <div class="hero-left">
+      <h1 class="hero-title">The State of<br>Design Systems<br>in 2026</h1>
+      <p class="hero-intro">Design systems have evolved from style guides into living infrastructures. This issue explores how teams at scale are rethinking tokens, governance, and AI-assisted componentization — and what it means to ship design at speed without losing coherence.</p>
+      <div class="hero-actions">
+        <a class="btn-solid" href="#">Read Full Issue</a>
+        <a class="btn-outline" href="#subscribe">Get in Your Inbox</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <!-- CSS Placeholder Image: Design Systems Dashboard -->
+      <div class="hero-image-placeholder">
+        <div class="hero-img-header">
+          <div class="hero-img-dot"></div>
+          <div class="hero-img-dot"></div>
+          <div class="hero-img-dot"></div>
+          <span class="hero-img-title">Design System Health · 2026</span>
+        </div>
+        <div class="hero-img-body">
+          <div class="hero-img-stat-row">
+            <div class="hero-img-stat">
+              <div class="hero-img-stat-num" style="color:var(--matcha-600);">84%</div>
+              <div class="hero-img-stat-label">Adoption</div>
+            </div>
+            <div class="hero-img-stat">
+              <div class="hero-img-stat-num" style="color:var(--ube-800);">2.3k</div>
+              <div class="hero-img-stat-label">Components</div>
+            </div>
+            <div class="hero-img-stat">
+              <div class="hero-img-stat-num" style="color:var(--slushie-800);">91%</div>
+              <div class="hero-img-stat-label">Token Sync</div>
+            </div>
+          </div>
+          <div class="hero-img-bar-section">
+            <div style="font-size:11px; font-weight:600; color:var(--charcoal); letter-spacing:0.5px; text-transform:uppercase; font-family:var(--font-mono); margin-bottom:4px;">Team Adoption Rate</div>
+            <div class="hero-img-bar-row">
+              <span class="hero-img-bar-label">Product</span>
+              <div class="hero-img-bar-track"><div class="hero-img-bar-fill" style="width:92%; background:var(--matcha-600);"></div></div>
+              <span class="hero-img-bar-pct">92%</span>
+            </div>
+            <div class="hero-img-bar-row">
+              <span class="hero-img-bar-label">Marketing</span>
+              <div class="hero-img-bar-track"><div class="hero-img-bar-fill" style="width:78%; background:var(--ube-800);"></div></div>
+              <span class="hero-img-bar-pct">78%</span>
+            </div>
+            <div class="hero-img-bar-row">
+              <span class="hero-img-bar-label">Mobile</span>
+              <div class="hero-img-bar-track"><div class="hero-img-bar-fill" style="width:65%; background:var(--slushie-500);"></div></div>
+              <span class="hero-img-bar-pct">65%</span>
+            </div>
+            <div class="hero-img-bar-row">
+              <span class="hero-img-bar-label">Platform</span>
+              <div class="hero-img-bar-track"><div class="hero-img-bar-fill" style="width:88%; background:var(--lemon-500);"></div></div>
+              <span class="hero-img-bar-pct">88%</span>
+            </div>
+          </div>
+          <div class="hero-img-footer-row">
+            <span class="hero-img-footer-tag" style="background:rgba(7,138,82,0.12); color:var(--matcha-600);">Tokens</span>
+            <span class="hero-img-footer-tag" style="background:rgba(67,8,159,0.10); color:var(--ube-800);">Governance</span>
+            <span class="hero-img-footer-tag" style="background:rgba(59,211,253,0.15); color:var(--slushie-800);">AI-Assist</span>
+            <span style="flex:1;"></span>
+            <span style="font-family:var(--font-mono); font-size:10px; color:var(--silver);">Updated now</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ── RECENT UPDATES ── -->
+<section class="section-wrap" id="updates">
+  <div class="section-header">
+    <div class="section-header-left">
+      <div class="section-label">Recent Updates</div>
+      <h2 class="section-title">What's New This Week</h2>
+    </div>
+    <a class="section-view-all" href="#">View all updates →</a>
+  </div>
+
+  <div class="updates-grid">
+    <!-- Update 1 -->
+    <div class="update-card">
+      <div class="update-card-top">
+        <span class="update-category-badge badge-matcha">Tokens</span>
+        <span class="update-date">Apr 14</span>
+      </div>
+      <div class="update-card-content">
+        <h3 class="update-card-title">Semantic Token Naming Gets a Major Overhaul</h3>
+        <p class="update-card-body">The industry is converging on a three-tier token model — primitives, semantics, and components. We break down the new naming conventions adopted by Figma, Radix, and Shadcn, and what your team should migrate toward.</p>
+      </div>
+      <div class="update-card-footer">
+        <div class="update-author">
+          <div class="update-author-avatar" style="background:var(--matcha-600);">JL</div>
+          <span class="update-author-name">Jamie Lin</span>
+        </div>
+        <a class="update-read-link" href="#">
+          Read
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Update 2 -->
+    <div class="update-card">
+      <div class="update-card-top">
+        <span class="update-category-badge badge-ube">AI & Systems</span>
+        <span class="update-date">Apr 11</span>
+      </div>
+      <div class="update-card-content">
+        <h3 class="update-card-title">How AI Code Assistants Are Reshaping Component APIs</h3>
+        <p class="update-card-body">When LLMs start generating components at scale, prop naming and variant structure become a form of communication between humans and machines. Five teams share how they've redesigned APIs for AI legibility without sacrificing developer experience.</p>
+      </div>
+      <div class="update-card-footer">
+        <div class="update-author">
+          <div class="update-author-avatar" style="background:var(--ube-800);">MR</div>
+          <span class="update-author-name">Maya Rao</span>
+        </div>
+        <a class="update-read-link" href="#">
+          Read
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Update 3 -->
+    <div class="update-card">
+      <div class="update-card-top">
+        <span class="update-category-badge badge-slushie">Governance</span>
+        <span class="update-date">Apr 9</span>
+      </div>
+      <div class="update-card-content">
+        <h3 class="update-card-title">The Case Against a Single Source of Truth</h3>
+        <p class="update-card-body">Federated design systems are gaining momentum — and for good reason. This piece examines how large orgs like Stripe, Atlassian, and Linear maintain consistency across divergent teams without the bottleneck of a central design systems team controlling every pixel.</p>
+      </div>
+      <div class="update-card-footer">
+        <div class="update-author">
+          <div class="update-author-avatar" style="background:var(--slushie-800);">TK</div>
+          <span class="update-author-name">Theo Kim</span>
+        </div>
+        <a class="update-read-link" href="#">
+          Read
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider-dashed">
+
+<!-- ── FEATURED BANNER ── -->
+<div class="featured-banner-outer">
+  <div class="featured-banner">
+    <div class="featured-banner-deco"></div>
+    <div class="featured-banner-deco2"></div>
+    <div>
+      <div class="featured-banner-label">Deep Dive · Issue #24</div>
+      <h2 class="featured-banner-title">Tokens as the New<br>Design Contract</h2>
+      <p class="featured-banner-body">Design tokens have outgrown their origins as simple color variables. In 2026, they encode intent — accessibility commitments, motion semantics, and cross-platform meaning. This deep dive traces how tokens became the handshake between design and engineering.</p>
+    </div>
+    <div class="featured-banner-actions">
+      <a class="btn-banner-primary" href="#">Read Deep Dive</a>
+      <a class="btn-banner-ghost" href="#">Share Article</a>
+    </div>
+  </div>
+</div>
+
+<hr class="divider" style="margin-top:64px;">
+
+<!-- ── QUICK LINKS ── -->
+<section class="quick-links-section" id="links">
+  <div class="section-header">
+    <div class="section-header-left">
+      <div class="section-label">Around the Web</div>
+      <h2 class="section-title">Quick Links</h2>
+    </div>
+  </div>
+
+  <div class="quick-links-grid">
+    <!-- Link 1 -->
+    <a class="quick-link-card" href="#">
+      <div class="quick-link-icon" style="background:rgba(7,138,82,0.1);">
+        <svg viewBox="0 0 18 18" fill="none">
+          <rect x="2" y="2" width="6" height="6" rx="1.5" fill="var(--matcha-600)"/>
+          <rect x="10" y="2" width="6" height="6" rx="1.5" fill="var(--matcha-300)"/>
+          <rect x="2" y="10" width="6" height="6" rx="1.5" fill="var(--matcha-300)"/>
+          <rect x="10" y="10" width="6" height="6" rx="1.5" fill="var(--matcha-600)"/>
+        </svg>
+      </div>
+      <div class="quick-link-title">Figma Variables 2.0: What's Actually New</div>
+      <div class="quick-link-desc">figma.com · 5 min read</div>
+    </a>
+
+    <!-- Link 2 -->
+    <a class="quick-link-card" href="#">
+      <div class="quick-link-icon" style="background:rgba(67,8,159,0.08);">
+        <svg viewBox="0 0 18 18" fill="none">
+          <circle cx="9" cy="9" r="5" stroke="var(--ube-800)" stroke-width="1.5"/>
+          <path d="M9 6v3l2 2" stroke="var(--ube-800)" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="quick-link-title">Speed Without Debt: Component Versioning Strategies</div>
+      <div class="quick-link-desc">smashingmagazine.com · 8 min</div>
+    </a>
+
+    <!-- Link 3 -->
+    <a class="quick-link-card" href="#">
+      <div class="quick-link-icon" style="background:rgba(59,211,253,0.12);">
+        <svg viewBox="0 0 18 18" fill="none">
+          <path d="M3 14L9 4l6 10H3z" stroke="var(--slushie-800)" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M6.5 10h5" stroke="var(--slushie-800)" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="quick-link-title">Accessibility Tokens: Encoding WCAG Into Your System</div>
+      <div class="quick-link-desc">alistapart.com · 12 min</div>
+    </a>
+
+    <!-- Link 4 -->
+    <a class="quick-link-card" href="#">
+      <div class="quick-link-icon" style="background:rgba(251,189,65,0.18);">
+        <svg viewBox="0 0 18 18" fill="none">
+          <rect x="2" y="5" width="14" height="9" rx="2" stroke="var(--lemon-700)" stroke-width="1.5"/>
+          <path d="M6 5V4a1 1 0 011-1h4a1 1 0 011 1v1" stroke="var(--lemon-700)" stroke-width="1.5"/>
+          <path d="M9 9v2m-2-1h4" stroke="var(--lemon-700)" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="quick-link-title">Open Props v4 Released: 320 Custom Properties</div>
+      <div class="quick-link-desc">open-props.style · 3 min</div>
+    </a>
+
+    <!-- Link 5 -->
+    <a class="quick-link-card" href="#">
+      <div class="quick-link-icon" style="background:rgba(252,121,129,0.12);">
+        <svg viewBox="0 0 18 18" fill="none">
+          <path d="M9 3C5.68 3 3 5.68 3 9s2.68 6 6 6 6-2.68 6-6-2.68-6-6-6z" stroke="var(--pomegranate-400)" stroke-width="1.5"/>
+          <path d="M7 9l1.5 1.5L11 7" stroke="var(--pomegranate-400)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="quick-link-title">Why Tailwind 4's Approach to Theming Changes Everything</div>
+      <div class="quick-link-desc">tailwindcss.com · 6 min</div>
+    </a>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ── SUBSCRIBE MODULE ── -->
+<section class="subscribe-outer" id="subscribe">
+  <div class="subscribe-block">
+    <div class="subscribe-deco"></div>
+    <div>
+      <div class="subscribe-label">Stay in the Loop</div>
+      <h2 class="subscribe-title">Design systems,<br>delivered weekly.</h2>
+      <p class="subscribe-body">Every Thursday — curated updates, deep dives, and the links worth bookmarking. Join 18,400 designers and engineers who read Clay Newsletter.</p>
+      <div style="display:flex; gap:16px; margin-top:28px; flex-wrap:wrap;">
+        <div class="subscribe-stat">
+          <div>
+            <div class="subscribe-stat-num">18.4k</div>
+            <div class="subscribe-stat-label">Subscribers</div>
+          </div>
+        </div>
+        <div class="subscribe-stat">
+          <div>
+            <div class="subscribe-stat-num">62%</div>
+            <div class="subscribe-stat-label">Open rate</div>
+          </div>
+        </div>
+        <div class="subscribe-stat">
+          <div>
+            <div class="subscribe-stat-num">24</div>
+            <div class="subscribe-stat-label">Issues</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="subscribe-form">
+      <div>
+        <div style="font-size:14px; font-weight:500; color:rgba(255,255,255,0.7); margin-bottom:14px; letter-spacing:-0.1px;">Get the next issue in your inbox</div>
+        <div class="subscribe-form-row">
+          <input class="subscribe-input" type="email" placeholder="your@email.com" />
+          <button class="btn-subscribe" type="submit">Subscribe</button>
+        </div>
+      </div>
+      <div class="subscribe-meta">
+        <span class="subscribe-meta-item">
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+            <path d="M6.5 1.5C3.74 1.5 1.5 3.74 1.5 6.5S3.74 11.5 6.5 11.5 11.5 9.26 11.5 6.5 9.26 1.5 6.5 1.5z" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M4.5 6.5l1.5 1.5 2.5-2.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Free forever
+        </span>
+        <span class="subscribe-meta-item">
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+            <path d="M6.5 1.5C3.74 1.5 1.5 3.74 1.5 6.5S3.74 11.5 6.5 11.5 11.5 9.26 11.5 6.5 9.26 1.5 6.5 1.5z" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M4.5 6.5l1.5 1.5 2.5-2.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          No spam, ever
+        </span>
+        <span class="subscribe-meta-item">
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+            <path d="M6.5 1.5C3.74 1.5 1.5 3.74 1.5 6.5S3.74 11.5 6.5 11.5 11.5 9.26 11.5 6.5 9.26 1.5 6.5 1.5z" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M4.5 6.5l1.5 1.5 2.5-2.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Unsubscribe anytime
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">
+          <div class="footer-logo"><div class="footer-logo-inner"></div></div>
+          <span class="footer-wordmark">Clay Newsletter</span>
+        </div>
+        <p class="footer-tagline">Weekly design systems intelligence — tokens, components, governance, and the craft of building at scale.</p>
+      </div>
+      <nav class="footer-nav">
+        <div class="footer-nav-col">
+          <div class="footer-nav-heading">Newsletter</div>
+          <ul class="footer-nav-list">
+            <li><a href="#">Archive</a></li>
+            <li><a href="#">Subscribe</a></li>
+            <li><a href="#">Sponsor</a></li>
+            <li><a href="#">RSS Feed</a></li>
+          </ul>
+        </div>
+        <div class="footer-nav-col">
+          <div class="footer-nav-heading">Resources</div>
+          <ul class="footer-nav-list">
+            <li><a href="#">Design System Index</a></li>
+            <li><a href="#">Token Reference</a></li>
+            <li><a href="#">Community</a></li>
+            <li><a href="#">Jobs Board</a></li>
+          </ul>
+        </div>
+        <div class="footer-nav-col">
+          <div class="footer-nav-heading">Company</div>
+          <ul class="footer-nav-list">
+            <li><a href="#">About</a></li>
+            <li><a href="#">Privacy</a></li>
+            <li><a href="#">Terms</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">
+        &copy; 2026 Clay Newsletter &middot; <a href="#">clay.com</a>
+        &nbsp;&middot;&nbsp; awesome-design-md
+      </span>
+      <div class="footer-social">
+        <!-- Twitter/X -->
+        <a class="footer-social-link" href="#" title="Twitter">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M2 2.5l4 4.5-4 4.5h1.5l3.25-3.5 2.75 3.5H12L8 6.5l4-4H10.5L7.5 5.5 5 2.5H2z" fill="currentColor"/>
+          </svg>
+        </a>
+        <!-- LinkedIn -->
+        <a class="footer-social-link" href="#" title="LinkedIn">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <rect x="2" y="5" width="2.5" height="7" rx="0.5" fill="currentColor"/>
+            <circle cx="3.25" cy="3" r="1.25" fill="currentColor"/>
+            <path d="M6.5 5v7M6.5 7c0-1.1.9-2 2-2h.5a2 2 0 012 2v3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+        </a>
+        <!-- GitHub -->
+        <a class="footer-social-link" href="#" title="GitHub">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M7 1.5a5.5 5.5 0 00-1.74 10.72c.28.05.38-.12.38-.26v-.94c-1.53.33-1.85-.74-1.85-.74-.25-.64-.61-.81-.61-.81-.5-.34.04-.33.04-.33.55.04.84.57.84.57.49.83 1.28.59 1.59.45.05-.35.19-.59.35-.72-1.22-.14-2.5-.61-2.5-2.72 0-.6.21-1.09.57-1.48-.06-.14-.25-.7.05-1.46 0 0 .47-.15 1.53.57a5.3 5.3 0 012.78 0c1.06-.72 1.53-.57 1.53-.57.3.76.11 1.32.05 1.46.36.39.57.88.57 1.48 0 2.12-1.29 2.58-2.52 2.72.2.17.37.51.37 1.03v1.52c0 .15.1.32.38.27A5.5 5.5 0 007 1.5z" fill="currentColor"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

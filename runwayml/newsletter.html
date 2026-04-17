@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Runway Newsletter — Issue #24</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --color-black: #000000;
+    --color-deep-black: #030303;
+    --color-dark-surface: #1a1a1a;
+    --color-white: #ffffff;
+    --color-cool-cloud: #e9ecf2;
+    --color-charcoal: #404040;
+    --color-cool-slate: #767d88;
+    --color-mid-slate: #7d848e;
+    --color-muted-gray: #a7a7a7;
+    --color-cool-silver: #c9ccd1;
+    --color-footer-gray: #999999;
+    --color-border-dark: #27272a;
+    --font-primary: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    background: var(--color-black);
+    color: var(--color-white);
+    font-family: var(--font-primary);
+    font-size: 16px;
+    line-height: 1.3;
+    letter-spacing: -0.16px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  /* NAV */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--color-border-dark);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: -0.3px;
+    color: var(--color-white);
+  }
+  .nav-brand-mark {
+    width: 22px;
+    height: 22px;
+    border-radius: 4px;
+    background: var(--color-white);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-black);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+  }
+  .nav-brand-sub {
+    color: var(--color-cool-slate);
+    font-size: 11px;
+    font-weight: 450;
+    text-transform: uppercase;
+    letter-spacing: 0.35px;
+    margin-left: 14px;
+    padding-left: 14px;
+    border-left: 1px solid var(--color-border-dark);
+  }
+  .nav-links { display: flex; gap: 32px; align-items: center; }
+  .nav-links a {
+    color: var(--color-cool-slate);
+    font-size: 14px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.35px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--color-white); }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    padding: 96px 0 80px;
+    border-bottom: 1px solid var(--color-border-dark);
+    overflow: hidden;
+  }
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 64px;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+  .hero-kicker {
+    font-size: 11px;
+    font-weight: 450;
+    text-transform: uppercase;
+    letter-spacing: 0.35px;
+    color: var(--color-cool-slate);
+    margin-bottom: 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero-kicker::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    background: var(--color-white);
+    border-radius: 1px;
+  }
+  .hero h1 {
+    font-size: 72px;
+    font-weight: 400;
+    line-height: 1.0;
+    letter-spacing: -1.2px;
+    margin-bottom: 28px;
+    color: var(--color-white);
+  }
+  .hero-lede {
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: -0.16px;
+    color: var(--color-cool-slate);
+    max-width: 520px;
+    margin-bottom: 40px;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--color-border-dark);
+  }
+  .hero-meta-item .label {
+    display: block;
+    font-size: 11px;
+    font-weight: 450;
+    text-transform: uppercase;
+    letter-spacing: 0.35px;
+    color: var(--color-mid-slate);
+    margin-bottom: 6px;
+  }
+  .hero-meta-item .value {
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: -0.16px;
+    color: var(--color-white);
+  }
+
+  /* Hero artwork — pure CSS cinematic composition */
+  .hero-art {
+    position: relative;
+    aspect-ratio: 5 / 6;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #050505;
+    border: 1px solid var(--color-border-dark);
+  }
+  .hero-art::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(120% 60% at 30% 10%, rgba(255,255,255,0.22), transparent 60%),
+      radial-gradient(90% 70% at 80% 90%, rgba(118,125,136,0.35), transparent 55%),
+      linear-gradient(180deg, #0a0a0a 0%, #000000 60%, #050505 100%);
+  }
+  .hero-art::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(180deg, rgba(255,255,255,0.015) 0 1px, transparent 1px 3px),
+      radial-gradient(circle at 70% 30%, rgba(255,255,255,0.08), transparent 40%);
+    mix-blend-mode: screen;
+  }
+  .hero-art-orb {
+    position: absolute;
+    left: 50%;
+    top: 52%;
+    transform: translate(-50%, -50%);
+    width: 58%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 35% 30%, #ffffff 0%, #d0d4d4 12%, #7d848e 40%, #1a1a1a 75%, #000000 100%);
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.04);
+  }
+  .hero-art-ring {
+    position: absolute;
+    left: 50%;
+    top: 52%;
+    transform: translate(-50%, -50%) rotate(-18deg);
+    width: 92%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.12);
+    pointer-events: none;
+  }
+  .hero-art-ring.r2 {
+    width: 74%;
+    border-color: rgba(255,255,255,0.08);
+  }
+  .hero-art-grid {
+    position: absolute;
+    inset: 24px;
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 4px;
+    pointer-events: none;
+  }
+  .hero-art-tag {
+    position: absolute;
+    left: 24px;
+    bottom: 24px;
+    font-size: 11px;
+    font-weight: 450;
+    text-transform: uppercase;
+    letter-spacing: 0.35px;
+    color: var(--color-muted-gray);
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .hero-art-tag .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 8px rgba(255,255,255,0.6);
+  }
+  .hero-art-corner {
+    position: absolute;
+    top: 24px; right: 24px;
+    font-size: 11px;
+    font-weight: 450;
+    color: var(--color-muted-gray);
+    letter-spacing: 0.35px;
+    text-transform: uppercase;
+  }
+
+  /* SECTION SHARED */
+  .section { padding: 78px 0; border-bottom: 1px solid var(--color-border-dark); }
+  .section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 48px;
+    gap: 32px;
+  }
+  .section-label {
+    font-size: 11px;
+    font-weight: 450;
+    text-transform: uppercase;
+    letter-spacing: 0.35px;
+    color: var(--color-cool-slate);
+    margin-bottom: 12px;
+  }
+  .section-heading {
+    font-size: 40px;
+    font-weight: 400;
+    line-height: 1.0;
+    letter-spacing: -1px;
+    color: var(--color-white);
+  }
+  .section-meta {
+    font-size: 13px;
+    color: var(--color-cool-slate);
+    letter-spacing: -0.16px;
+    text-transform: uppercase;
+    letter-spacing: 0.35px;
+  }
+
+  /* UPDATES */
+  .updates-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .update-card {
+    background: transparent;
+    border: 1px solid var(--color-border-dark);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.2s;
+  }
+  .update-card:hover { border-color: #3a3a3f; }
+  .update-thumb {
+    aspect-ratio: 16 / 10;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--color-border-dark);
+  }
+  .thumb-launch {
+    background:
+      radial-gradient(120% 80% at 20% 20%, rgba(255,255,255,0.15), transparent 55%),
+      linear-gradient(135deg, #1a1a1a 0%, #000 100%);
+  }
+  .thumb-launch::after {
+    content: "";
+    position: absolute;
+    inset: 18% 22%;
+    border-radius: 6px;
+    background:
+      linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02)),
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.04) 0 8px, transparent 8px 16px);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .thumb-engineering {
+    background: #050505;
+  }
+  .thumb-engineering::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.06) 0 1px, transparent 1px 14px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.06) 0 1px, transparent 1px 14px),
+      radial-gradient(circle at 70% 40%, rgba(208,212,212,0.35), transparent 45%);
+  }
+  .thumb-community {
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 1px;
+    padding: 1px;
+  }
+  .thumb-community span {
+    background: radial-gradient(circle at 50% 40%, #c9ccd1 0%, #767d88 45%, #1a1a1a 100%);
+  }
+  .thumb-community span:nth-child(3n) { background: radial-gradient(circle at 50% 40%, #ffffff 0%, #7d848e 50%, #000 100%); }
+  .thumb-community span:nth-child(5n) { background: radial-gradient(circle at 50% 40%, #a7a7a7 0%, #404040 50%, #000 100%); }
+  .thumb-community span:nth-child(7n) { background: radial-gradient(circle at 50% 40%, #d0d4d4 0%, #27272a 60%, #000 100%); }
+
+  .update-tag {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    font-size: 11px;
+    font-weight: 450;
+    text-transform: uppercase;
+    letter-spacing: 0.35px;
+    color: var(--color-white);
+    padding: 6px 10px;
+    background: rgba(0,0,0,0.6);
+    border: 1px solid var(--color-border-dark);
+    border-radius: 4px;
+    backdrop-filter: blur(6px);
+  }
+
+  .update-body { padding: 24px 24px 28px; flex: 1; display: flex; flex-direction: column; }
+  .update-kicker {
+    font-size: 11px;
+    font-weight: 450;
+    text-transform: uppercase;
+    letter-spacing: 0.35px;
+    color: var(--color-mid-slate);
+    margin-bottom: 14px;
+  }
+  .update-title {
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.0;
+    letter-spacing: -0.3px;
+    color: var(--color-white);
+    margin-bottom: 14px;
+  }
+  .update-desc {
+    font-size: 14px;
+    line-height: 1.5;
+    letter-spacing: -0.16px;
+    color: var(--color-cool-slate);
+    margin-bottom: 28px;
+  }
+  .update-link {
+    margin-top: auto;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: -0.16px;
+    color: var(--color-white);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .update-link::after {
+    content: "→";
+    transition: transform 0.2s;
+  }
+  .update-link:hover::after { transform: translateX(4px); }
+
+  /* QUICK LINKS */
+  .quicklinks {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--color-border-dark);
+    border-bottom: 1px solid var(--color-border-dark);
+  }
+  .quicklink {
+    padding: 32px 24px;
+    border-right: 1px solid var(--color-border-dark);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 140px;
+    transition: background 0.2s;
+  }
+  .quicklink:last-child { border-right: none; }
+  .quicklink:hover { background: #080808; }
+  .quicklink-num {
+    font-size: 11px;
+    font-weight: 450;
+    text-transform: uppercase;
+    letter-spacing: 0.35px;
+    color: var(--color-mid-slate);
+  }
+  .quicklink-title {
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.0;
+    letter-spacing: -0.3px;
+    color: var(--color-white);
+  }
+  .quicklink-arrow {
+    font-size: 14px;
+    color: var(--color-cool-slate);
+    align-self: flex-end;
+  }
+
+  /* SUBSCRIBE */
+  .subscribe {
+    padding: 100px 0;
+    border-bottom: 1px solid var(--color-border-dark);
+    position: relative;
+    overflow: hidden;
+  }
+  .subscribe::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(60% 80% at 50% 20%, rgba(255,255,255,0.06), transparent 60%),
+      radial-gradient(80% 60% at 50% 100%, rgba(118,125,136,0.18), transparent 70%);
+    pointer-events: none;
+  }
+  .subscribe-inner {
+    position: relative;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 40px;
+    text-align: center;
+  }
+  .subscribe-label {
+    font-size: 11px;
+    font-weight: 450;
+    text-transform: uppercase;
+    letter-spacing: 0.35px;
+    color: var(--color-cool-slate);
+    margin-bottom: 20px;
+  }
+  .subscribe h2 {
+    font-size: 48px;
+    font-weight: 400;
+    line-height: 1.0;
+    letter-spacing: -1.2px;
+    color: var(--color-white);
+    margin-bottom: 20px;
+  }
+  .subscribe p {
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: -0.16px;
+    color: var(--color-cool-slate);
+    margin-bottom: 40px;
+  }
+  .subscribe-form {
+    display: flex;
+    gap: 8px;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+  .subscribe-input {
+    flex: 1;
+    padding: 14px 18px;
+    background: var(--color-dark-surface);
+    border: 1px solid var(--color-border-dark);
+    border-radius: 4px;
+    color: var(--color-white);
+    font-family: var(--font-primary);
+    font-size: 14px;
+    letter-spacing: -0.16px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .subscribe-input::placeholder { color: var(--color-mid-slate); }
+  .subscribe-input:focus { border-color: var(--color-cool-slate); }
+  .subscribe-btn {
+    padding: 14px 24px;
+    background: var(--color-white);
+    color: var(--color-black);
+    border: none;
+    border-radius: 4px;
+    font-family: var(--font-primary);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.16px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .subscribe-btn:hover { background: var(--color-cool-silver); }
+  .subscribe-note {
+    margin-top: 20px;
+    font-size: 11px;
+    font-weight: 450;
+    text-transform: uppercase;
+    letter-spacing: 0.35px;
+    color: var(--color-mid-slate);
+  }
+
+  /* FOOTER */
+  .footer {
+    padding: 64px 0 48px;
+    background: var(--color-black);
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+  .footer-brand .brand-line {
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.0;
+    letter-spacing: -0.3px;
+    color: var(--color-white);
+    margin-bottom: 16px;
+  }
+  .footer-brand .brand-desc {
+    font-size: 13px;
+    line-height: 1.5;
+    letter-spacing: -0.16px;
+    color: var(--color-cool-slate);
+    max-width: 340px;
+  }
+  .footer-col h4 {
+    font-size: 11px;
+    font-weight: 450;
+    text-transform: uppercase;
+    letter-spacing: 0.35px;
+    color: var(--color-mid-slate);
+    margin-bottom: 20px;
+  }
+  .footer-col a {
+    display: block;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: -0.16px;
+    color: var(--color-white);
+    margin-bottom: 12px;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--color-cool-slate); }
+
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 64px auto 0;
+    padding: 24px 40px 0;
+    border-top: 1px solid var(--color-border-dark);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 450;
+    text-transform: uppercase;
+    letter-spacing: 0.35px;
+    color: var(--color-footer-gray);
+  }
+  .footer-bottom .socials { display: flex; gap: 24px; }
+  .footer-bottom .socials a { color: var(--color-footer-gray); transition: color 0.2s; }
+  .footer-bottom .socials a:hover { color: var(--color-white); }
+
+  /* RESPONSIVE */
+  @media (max-width: 960px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+    .hero h1 { font-size: 52px; }
+    .updates-grid { grid-template-columns: 1fr; }
+    .quicklinks { grid-template-columns: repeat(2, 1fr); }
+    .quicklink { border-bottom: 1px solid var(--color-border-dark); }
+    .quicklink:nth-child(2n) { border-right: none; }
+    .footer-inner { grid-template-columns: 1fr; gap: 32px; }
+    .subscribe h2 { font-size: 36px; }
+    .section-heading { font-size: 28px; }
+  }
+  @media (max-width: 640px) {
+    .container, .hero-inner, .footer-inner, .subscribe-inner, .nav-inner { padding-left: 20px; padding-right: 20px; }
+    .nav-links { gap: 16px; }
+    .nav-brand-sub { display: none; }
+    .hero { padding: 64px 0 56px; }
+    .hero h1 { font-size: 40px; }
+    .section { padding: 56px 0; }
+    .subscribe { padding: 64px 0; }
+    .subscribe-form { flex-direction: column; }
+    .quicklinks { grid-template-columns: 1fr; }
+    .quicklink { border-right: none; }
+    .footer-bottom { flex-direction: column; gap: 16px; align-items: flex-start; padding-left: 20px; padding-right: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-brand">
+      <span class="nav-brand-mark">R</span>
+      <span>Runway</span>
+      <span class="nav-brand-sub">Dispatch</span>
+    </div>
+    <div class="nav-links">
+      <a href="#archive">Archive</a>
+      <a href="#about">About</a>
+      <a href="#subscribe">Subscribe</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-kicker">Issue #24 · April 17, 2026</div>
+      <h1>The State of<br>Design Systems<br>in 2026</h1>
+      <p class="hero-lede">A quarterly dispatch from the frame of creative infrastructure. This issue looks at the tools, teams, and decisions shaping how design systems are built, shipped, and lived with at scale.</p>
+      <div class="hero-meta">
+        <div class="hero-meta-item">
+          <span class="label">Reading Time</span>
+          <span class="value">9 min</span>
+        </div>
+        <div class="hero-meta-item">
+          <span class="label">Edition</span>
+          <span class="value">Spring Quarterly</span>
+        </div>
+        <div class="hero-meta-item">
+          <span class="label">Authors</span>
+          <span class="value">Runway Editorial</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="hero-art-grid"></div>
+      <div class="hero-art-ring"></div>
+      <div class="hero-art-ring r2"></div>
+      <div class="hero-art-orb"></div>
+      <div class="hero-art-corner">Frame 024 / 2026</div>
+      <div class="hero-art-tag"><span class="dot"></span> Cinematic Preview</div>
+    </div>
+  </div>
+</section>
+
+<!-- RECENT UPDATES -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-label">01 — Recent Updates</div>
+        <h2 class="section-heading">In this dispatch</h2>
+      </div>
+      <div class="section-meta">Three new stories</div>
+    </div>
+
+    <div class="updates-grid">
+      <article class="update-card">
+        <div class="update-thumb thumb-launch">
+          <span class="update-tag">Product Launch</span>
+        </div>
+        <div class="update-body">
+          <div class="update-kicker">April 14 · 5 min read</div>
+          <h3 class="update-title">Shipping token studio v2</h3>
+          <p class="update-desc">A ground-up rebuild of our token workflow — multi-theme, multi-brand, multi-platform, all from a single source of truth.</p>
+          <a href="#" class="update-link">Read the release notes</a>
+        </div>
+      </article>
+
+      <article class="update-card">
+        <div class="update-thumb thumb-engineering">
+          <span class="update-tag">Engineering</span>
+        </div>
+        <div class="update-body">
+          <div class="update-kicker">April 10 · 12 min read</div>
+          <h3 class="update-title">Inside our new rendering pipeline</h3>
+          <p class="update-desc">How we rebuilt the preview engine from the compositor up to deliver cinematic frame accuracy at any zoom level without breaking a sweat.</p>
+          <a href="#" class="update-link">Open the deep dive</a>
+        </div>
+      </article>
+
+      <article class="update-card">
+        <div class="update-thumb thumb-community">
+          <span class="update-tag">Community</span>
+          <span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="update-body">
+          <div class="update-kicker">April 06 · 4 min read</div>
+          <h3 class="update-title">Voices from our monthly meetup</h3>
+          <p class="update-desc">Seven designers, four time zones, one theme: the quiet craft of maintaining a design system as the teams around it double in size.</p>
+          <a href="#" class="update-link">Meet the speakers</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- QUICK LINKS -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-label">02 — Quick Links</div>
+        <h2 class="section-heading">Elsewhere in the archive</h2>
+      </div>
+      <div class="section-meta">Five destinations</div>
+    </div>
+
+    <div class="quicklinks">
+      <a href="#" class="quicklink">
+        <span class="quicklink-num">01</span>
+        <span class="quicklink-title">Documentation</span>
+        <span class="quicklink-arrow">→</span>
+      </a>
+      <a href="#" class="quicklink">
+        <span class="quicklink-num">02</span>
+        <span class="quicklink-title">Changelog</span>
+        <span class="quicklink-arrow">→</span>
+      </a>
+      <a href="#" class="quicklink">
+        <span class="quicklink-num">03</span>
+        <span class="quicklink-title">Events</span>
+        <span class="quicklink-arrow">→</span>
+      </a>
+      <a href="#" class="quicklink">
+        <span class="quicklink-num">04</span>
+        <span class="quicklink-title">Careers</span>
+        <span class="quicklink-arrow">→</span>
+      </a>
+      <a href="#" class="quicklink">
+        <span class="quicklink-num">05</span>
+        <span class="quicklink-title">RSS</span>
+        <span class="quicklink-arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- SUBSCRIBE -->
+<section class="subscribe" id="subscribe">
+  <div class="subscribe-inner">
+    <div class="subscribe-label">The Newsletter</div>
+    <h2>Get weekly insights delivered to your inbox</h2>
+    <p>One letter a week from the Runway editorial team. New features, engineering notes, community stories, and the occasional behind-the-scenes look at what we're making next.</p>
+    <form class="subscribe-form" onsubmit="event.preventDefault();">
+      <input type="email" class="subscribe-input" placeholder="you@studio.com" aria-label="Email address">
+      <button type="submit" class="subscribe-btn">Subscribe</button>
+    </form>
+    <div class="subscribe-note">No spam · Unsubscribe anytime</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="brand-line">Runway</div>
+      <p class="brand-desc">Building the tools for a new kind of storytelling — software that feels like a camera, an editor, and a studio, all at once.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Newsletter</h4>
+      <a href="#">Archive</a>
+      <a href="#">Subscribe</a>
+      <a href="#">RSS feed</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">About</a>
+      <a href="#">Careers</a>
+      <a href="#">Press</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>Runway © 2026 · All rights reserved</div>
+    <div class="socials">
+      <a href="#">Twitter</a>
+      <a href="#">GitHub</a>
+      <a href="#">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

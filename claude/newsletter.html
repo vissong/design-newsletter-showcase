@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Newsletter — Issue #24</title>
+<style>
+  :root {
+    --color-near-black: #141413;
+    --color-terracotta: #c96442;
+    --color-coral: #d97757;
+    --color-parchment: #f5f4ed;
+    --color-ivory: #faf9f5;
+    --color-white: #ffffff;
+    --color-warm-sand: #e8e6dc;
+    --color-dark-surface: #30302e;
+    --color-charcoal-warm: #4d4c48;
+    --color-olive-gray: #5e5d59;
+    --color-stone-gray: #87867f;
+    --color-dark-warm: #3d3d3a;
+    --color-warm-silver: #b0aea5;
+    --color-border-cream: #f0eee6;
+    --color-border-warm: #e8e6dc;
+    --color-ring-warm: #d1cfc5;
+    --color-ring-deep: #c2c0b6;
+
+    --font-serif: Georgia, 'Times New Roman', Times, serif;
+    --font-sans: Arial, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: SFMono-Regular, Menlo, Monaco, Consolas, 'Courier New', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    background: var(--color-parchment);
+    color: var(--color-near-black);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.60;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  /* NAV */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(245,244,237,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--color-border-cream);
+  }
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-brand {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--color-near-black);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    background: var(--color-terracotta);
+    border-radius: 8px;
+    color: var(--color-ivory);
+    font-family: var(--font-serif);
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .nav-wordmark-sub {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    color: var(--color-stone-gray);
+    letter-spacing: 0.12px;
+    padding-left: 10px;
+    margin-left: 4px;
+    border-left: 1px solid var(--color-border-warm);
+  }
+  .nav-links { display: flex; gap: 28px; align-items: center; }
+  .nav-links a {
+    color: var(--color-olive-gray);
+    font-size: 15px;
+    font-family: var(--font-sans);
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--color-near-black); }
+  .nav-cta {
+    background: var(--color-terracotta);
+    color: var(--color-ivory);
+    padding: 8px 18px;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: #c96442 0px 0px 0px 0px, #c96442 0px 0px 0px 1px;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    padding: 96px 0 88px;
+    overflow: hidden;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--color-terracotta);
+    margin-bottom: 20px;
+  }
+  .kicker::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: var(--color-terracotta);
+  }
+  .hero h1 {
+    font-family: var(--font-serif);
+    font-size: 64px;
+    font-weight: 500;
+    line-height: 1.10;
+    color: var(--color-near-black);
+    margin-bottom: 24px;
+    letter-spacing: -0.5px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--color-terracotta);
+  }
+  .hero-sub {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    line-height: 1.60;
+    color: var(--color-olive-gray);
+    margin-bottom: 32px;
+    max-width: 540px;
+  }
+  .hero-meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    color: var(--color-stone-gray);
+  }
+  .hero-meta .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--color-stone-gray); }
+
+  /* HERO FIGURE */
+  .hero-figure {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    background: var(--color-ivory);
+    border: 1px solid var(--color-border-cream);
+    border-radius: 32px;
+    overflow: hidden;
+    box-shadow: rgba(0,0,0,0.05) 0px 4px 24px;
+  }
+  .hero-figure svg { width: 100%; height: 100%; display: block; }
+
+  /* SECTION LAYOUT */
+  .section {
+    padding: 88px 0;
+  }
+  .section-eyebrow {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--color-terracotta);
+    margin-bottom: 12px;
+  }
+  .section-heading {
+    font-family: var(--font-serif);
+    font-size: 36px;
+    font-weight: 500;
+    line-height: 1.30;
+    color: var(--color-near-black);
+    margin-bottom: 12px;
+    letter-spacing: -0.2px;
+  }
+  .section-lede {
+    font-family: var(--font-serif);
+    font-size: 17px;
+    line-height: 1.60;
+    color: var(--color-olive-gray);
+    max-width: 560px;
+    margin-bottom: 48px;
+  }
+
+  /* RECENT UPDATES — editorial list */
+  .updates-list {
+    border-top: 1px solid var(--color-border-warm);
+  }
+  .update-item {
+    display: grid;
+    grid-template-columns: 180px 1fr 140px;
+    gap: 32px;
+    align-items: center;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--color-border-cream);
+    transition: padding-left 0.25s ease;
+  }
+  .update-item:hover { padding-left: 12px; }
+  .update-category {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--color-terracotta);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .update-category .cat-mark {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--color-terracotta);
+  }
+  .update-title {
+    font-family: var(--font-serif);
+    font-size: 25px;
+    font-weight: 500;
+    line-height: 1.30;
+    color: var(--color-near-black);
+  }
+  .update-meta {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    color: var(--color-stone-gray);
+    text-align: right;
+  }
+  .update-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    color: var(--color-dark-warm);
+    font-weight: 500;
+  }
+
+  /* QUICK LINKS */
+  .quicklinks-section {
+    background: var(--color-ivory);
+    border-top: 1px solid var(--color-border-cream);
+    border-bottom: 1px solid var(--color-border-cream);
+  }
+  .quicklinks-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+  .quicklinks-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 8px;
+  }
+  .ql-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px 8px 10px;
+    background: var(--color-warm-sand);
+    color: var(--color-charcoal-warm);
+    border-radius: 24px;
+    font-size: 15px;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    box-shadow: #e8e6dc 0px 0px 0px 0px, #d1cfc5 0px 0px 0px 1px;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .ql-chip:hover {
+    box-shadow: #e8e6dc 0px 0px 0px 0px, #c2c0b6 0px 0px 0px 1px;
+    transform: translateY(-1px);
+  }
+  .ql-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--color-terracotta);
+  }
+
+  /* SUBSCRIBE — dark chapter */
+  .subscribe {
+    background: var(--color-near-black);
+    color: var(--color-ivory);
+    padding: 96px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .subscribe-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+  .subscribe h2 {
+    font-family: var(--font-serif);
+    font-size: 52px;
+    font-weight: 500;
+    line-height: 1.10;
+    color: var(--color-ivory);
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+  }
+  .subscribe p {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    line-height: 1.60;
+    color: var(--color-warm-silver);
+    max-width: 460px;
+  }
+  .subscribe-form {
+    background: var(--color-dark-surface);
+    border: 1px solid #3d3d3a;
+    border-radius: 16px;
+    padding: 24px;
+  }
+  .subscribe-label {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--color-coral);
+    margin-bottom: 12px;
+  }
+  .subscribe-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    background: var(--color-near-black);
+    border: 1px solid #3d3d3a;
+    border-radius: 12px;
+    padding: 6px 6px 6px 14px;
+    transition: border-color 0.2s;
+  }
+  .subscribe-row:focus-within {
+    border-color: var(--color-coral);
+  }
+  .subscribe-row input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--color-ivory);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    padding: 8px 4px;
+  }
+  .subscribe-row input::placeholder {
+    color: var(--color-warm-silver);
+  }
+  .subscribe-btn {
+    background: var(--color-terracotta);
+    color: var(--color-ivory);
+    border: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: #c96442 0px 0px 0px 0px, #c96442 0px 0px 0px 1px;
+    transition: transform 0.15s;
+  }
+  .subscribe-btn:hover { transform: translateY(-1px); }
+  .subscribe-fine {
+    margin-top: 16px;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    color: var(--color-warm-silver);
+    line-height: 1.60;
+  }
+  .subscribe::before {
+    content: '';
+    position: absolute;
+    top: -40%;
+    right: -10%;
+    width: 640px;
+    height: 640px;
+    background: radial-gradient(circle, rgba(201,100,66,0.18) 0%, rgba(217,119,87,0.06) 40%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* FOOTER */
+  .footer {
+    background: var(--color-parchment);
+    border-top: 1px solid var(--color-border-warm);
+    padding: 56px 0 40px;
+  }
+  .footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--color-border-cream);
+  }
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-weight: 500;
+  }
+  .footer-desc {
+    font-family: var(--font-serif);
+    font-size: 16px;
+    color: var(--color-olive-gray);
+    max-width: 360px;
+    margin-top: 12px;
+    line-height: 1.60;
+  }
+  .footer-socials {
+    display: flex;
+    gap: 10px;
+  }
+  .social-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background: var(--color-warm-sand);
+    color: var(--color-charcoal-warm);
+    box-shadow: #e8e6dc 0px 0px 0px 0px, #d1cfc5 0px 0px 0px 1px;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .social-btn:hover { background: var(--color-border-warm); transform: translateY(-1px); }
+  .social-btn svg { width: 16px; height: 16px; }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 24px;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    color: var(--color-stone-gray);
+  }
+  .footer-bottom a { color: var(--color-olive-gray); margin-left: 18px; }
+  .footer-bottom a:hover { color: var(--color-near-black); }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .container, .nav-inner { padding: 0 24px; }
+    .nav-inner { padding: 14px 24px; }
+    .nav-links a:not(.nav-cta) { display: none; }
+    .hero { padding: 60px 0; }
+    .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+    .hero h1 { font-size: 40px; }
+    .section { padding: 60px 0; }
+    .section-heading { font-size: 28px; }
+    .update-item { grid-template-columns: 1fr; gap: 8px; padding: 20px 0; }
+    .update-meta { text-align: left; }
+    .quicklinks-grid { grid-template-columns: 1fr; gap: 32px; }
+    .subscribe { padding: 60px 0; }
+    .subscribe-inner { grid-template-columns: 1fr; gap: 32px; }
+    .subscribe h2 { font-size: 36px; }
+    .subscribe-row { flex-direction: column; align-items: stretch; padding: 10px; }
+    .subscribe-btn { width: 100%; padding: 12px; }
+    .footer-top { flex-direction: column; }
+    .footer-bottom { flex-direction: column; gap: 12px; align-items: flex-start; }
+    .footer-bottom a { margin-left: 0; margin-right: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="#">
+      <span class="logo-mark">C</span>
+      Claude
+      <span class="nav-wordmark-sub">Newsletter</span>
+    </a>
+    <div class="nav-links">
+      <a href="#updates">Archive</a>
+      <a href="#links">About</a>
+      <a class="nav-cta" href="#subscribe">Subscribe</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-text">
+        <div class="kicker">Issue #24 &nbsp;·&nbsp; April 17, 2026</div>
+        <h1>The State of <em>Design Systems</em> in 2026.</h1>
+        <p class="hero-sub">
+          An unhurried dispatch on craft, tokens, and the quiet revolutions inside
+          product teams. This week we read past the dashboards to find the tools
+          that feel more like tended gardens than factories.
+        </p>
+        <div class="hero-meta">
+          <span>8 min read</span>
+          <span class="dot"></span>
+          <span>Essays · Reviews · Interviews</span>
+        </div>
+      </div>
+
+      <!-- Hero illustration (pure SVG, organic forms) -->
+      <div class="hero-figure" aria-hidden="true">
+        <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="warmGlow" cx="50%" cy="40%" r="60%">
+              <stop offset="0%" stop-color="#f5e3d8"/>
+              <stop offset="100%" stop-color="#faf9f5"/>
+            </radialGradient>
+          </defs>
+          <rect width="400" height="500" fill="url(#warmGlow)"/>
+          <!-- Large sun/circle -->
+          <circle cx="260" cy="170" r="92" fill="#c96442"/>
+          <!-- Horizon band -->
+          <path d="M0,340 Q200,300 400,340 L400,500 L0,500 Z" fill="#30302e"/>
+          <!-- Foreground warm hill -->
+          <path d="M0,380 Q160,340 260,370 Q340,392 400,380 L400,500 L0,500 Z" fill="#d97757" opacity="0.85"/>
+          <!-- Small moon/dot -->
+          <circle cx="90" cy="110" r="14" fill="#141413"/>
+          <!-- Thin arc over sun -->
+          <path d="M160,170 Q260,60 360,170" fill="none" stroke="#141413" stroke-width="1.4"/>
+          <!-- Organic leaf shapes -->
+          <path d="M60,300 Q90,260 130,280 Q110,310 60,300 Z" fill="#5b6a4a" opacity="0.9"/>
+          <path d="M310,340 Q340,310 370,330 Q350,360 310,340 Z" fill="#5b6a4a" opacity="0.85"/>
+          <!-- Hand-drawn underline -->
+          <path d="M80,450 Q200,438 320,452" fill="none" stroke="#141413" stroke-width="1.2" stroke-linecap="round"/>
+          <!-- Script mark -->
+          <text x="70" y="70" font-family="Georgia, serif" font-size="18" fill="#141413" font-style="italic">vol. iv</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RECENT UPDATES -->
+<section class="section" id="updates">
+  <div class="container">
+    <div class="section-eyebrow">Recent Updates</div>
+    <h2 class="section-heading">Dispatches from the past week.</h2>
+    <p class="section-lede">
+      Three stories worth your attention — from what we shipped, to what we
+      rebuilt, to the voices we heard from in our meetup room.
+    </p>
+
+    <div class="updates-list">
+      <a class="update-item" href="#">
+        <div class="update-category"><span class="cat-mark"></span>Product launch</div>
+        <div class="update-title">Shipping token studio v2.</div>
+        <div class="update-meta">Apr 15 · 6 min</div>
+      </a>
+      <a class="update-item" href="#">
+        <div class="update-category"><span class="cat-mark" style="background:#d97757"></span>Engineering</div>
+        <div class="update-title">Inside our new rendering pipeline.</div>
+        <div class="update-meta">Apr 12 · 9 min</div>
+      </a>
+      <a class="update-item" href="#">
+        <div class="update-category"><span class="cat-mark" style="background:#5b6a4a"></span>Community</div>
+        <div class="update-title">Voices from our monthly meetup.</div>
+        <div class="update-meta">Apr 10 · 5 min</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- QUICK LINKS -->
+<section class="section quicklinks-section" id="links">
+  <div class="container">
+    <div class="quicklinks-grid">
+      <div>
+        <div class="section-eyebrow">Quick Links</div>
+        <h2 class="section-heading">A few shortcuts<br>for the curious.</h2>
+        <p class="section-lede" style="margin-bottom:0;">
+          The places we tend most often — bookmark what speaks to you.
+        </p>
+      </div>
+      <div class="quicklinks-list">
+        <a class="ql-chip" href="#"><span class="ql-dot"></span>Documentation</a>
+        <a class="ql-chip" href="#"><span class="ql-dot"></span>Changelog</a>
+        <a class="ql-chip" href="#"><span class="ql-dot"></span>Events</a>
+        <a class="ql-chip" href="#"><span class="ql-dot"></span>Careers</a>
+        <a class="ql-chip" href="#"><span class="ql-dot"></span>RSS</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUBSCRIBE -->
+<section class="subscribe" id="subscribe">
+  <div class="container">
+    <div class="subscribe-inner">
+      <div>
+        <h2>Get weekly insights<br>delivered to your inbox.</h2>
+        <p>
+          One considered letter each Friday. No tracking pixels, no noise —
+          just the essays, tools, and conversations we think are worth
+          your attention.
+        </p>
+      </div>
+      <form class="subscribe-form" onsubmit="event.preventDefault();">
+        <div class="subscribe-label">Join 42,000 readers</div>
+        <div class="subscribe-row">
+          <input type="email" placeholder="you@studio.com" aria-label="Email address" required>
+          <button type="submit" class="subscribe-btn">Subscribe</button>
+        </div>
+        <div class="subscribe-fine">
+          Delivered Fridays. Unsubscribe any time — we read every reply.
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">
+          <span class="logo-mark">C</span>
+          Claude
+        </div>
+        <p class="footer-desc">
+          A literary salon reimagined as a product page — thoughtful tools
+          for people who care how things are made.
+        </p>
+      </div>
+      <div class="footer-socials" aria-label="Social links">
+        <a class="social-btn" href="#" aria-label="Twitter">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2H21l-6.52 7.45L22 22h-6.766l-4.73-6.19L4.8 22H2l7.01-8.01L2 2h6.91l4.28 5.66L18.244 2Zm-2.37 18h1.56L7.23 4h-1.7l10.34 16Z"/></svg>
+        </a>
+        <a class="social-btn" href="#" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.73 5.5.73 11.77c0 4.99 3.23 9.22 7.71 10.72.56.1.77-.24.77-.54v-1.9c-3.14.68-3.8-1.51-3.8-1.51-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.08-.69.08-.69 1.12.08 1.71 1.16 1.71 1.16 1 1.71 2.62 1.22 3.26.93.1-.73.39-1.22.71-1.5-2.51-.29-5.15-1.26-5.15-5.59 0-1.24.44-2.25 1.17-3.04-.12-.29-.51-1.45.11-3.02 0 0 .95-.31 3.12 1.16a10.8 10.8 0 0 1 5.68 0c2.17-1.47 3.12-1.16 3.12-1.16.62 1.57.23 2.73.11 3.02.73.79 1.17 1.8 1.17 3.04 0 4.34-2.65 5.3-5.17 5.58.4.35.76 1.03.76 2.08v3.09c0 .3.2.65.78.54 4.48-1.5 7.7-5.73 7.7-10.72C23.27 5.5 18.27.5 12 .5Z"/></svg>
+        </a>
+        <a class="social-btn" href="#" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.44-2.13 2.94v5.67H9.38V9h3.41v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12Zm1.78 13.02H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>&copy; 2026 Claude &nbsp;·&nbsp; All dispatches composed with care.</div>
+      <div>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

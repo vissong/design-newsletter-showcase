@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mintlify Newsletter — Issue #24</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0d0d0d;
+    --white: #ffffff;
+    --gray-50: #fafafa;
+    --gray-100: #f5f5f5;
+    --gray-200: #e5e5e5;
+    --gray-400: #888888;
+    --gray-500: #666666;
+    --gray-700: #333333;
+    --brand: #18E299;
+    --brand-light: #d4fae8;
+    --brand-deep: #0fa76e;
+    --info-blue: #3772cf;
+    --warn: #c37d0d;
+    --border-subtle: rgba(0,0,0,0.05);
+    --border-medium: rgba(0,0,0,0.08);
+    --shadow-ambient: rgba(0,0,0,0.03) 0px 2px 4px;
+    --shadow-button: rgba(0,0,0,0.06) 0px 1px 2px;
+    --font-sans: 'Inter', 'Inter Fallback', system-ui, -apple-system, sans-serif;
+    --font-mono: 'Geist Mono', 'Geist Mono Fallback', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--white);
+    color: var(--black);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.50;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  /* NAV */
+  .nav {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 32px;
+    background: rgba(255,255,255,0.86);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .nav-inner {
+    max-width: 1200px; width: 100%; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-brand {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 16px; font-weight: 600; color: var(--black);
+    letter-spacing: -0.32px;
+  }
+  .nav-logo {
+    width: 26px; height: 26px; border-radius: 8px;
+    background:
+      radial-gradient(circle at 30% 30%, #d4fae8 0%, transparent 50%),
+      linear-gradient(135deg, #18E299 0%, #0fa76e 100%);
+    position: relative;
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06);
+  }
+  .nav-logo::after {
+    content: ""; position: absolute; inset: 6px;
+    border-radius: 4px;
+    background: radial-gradient(circle at 70% 70%, rgba(255,255,255,0.6), transparent 60%);
+  }
+  .nav-links {
+    display: flex; gap: 28px; list-style: none; align-items: center;
+  }
+  .nav-links a {
+    font-size: 14px; font-weight: 500; color: var(--gray-700);
+    transition: color 0.15s ease;
+  }
+  .nav-links a:hover { color: var(--brand-deep); }
+  .nav-cta {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--black); color: var(--white);
+    padding: 8px 18px; border-radius: 9999px;
+    font-size: 14px; font-weight: 500;
+    box-shadow: var(--shadow-button);
+    transition: opacity 0.15s ease;
+  }
+  .nav-cta:hover { opacity: 0.9; }
+  .nav-cta svg { width: 12px; height: 12px; }
+
+  /* CONTAINER */
+  .container {
+    max-width: 1200px; margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative; overflow: hidden;
+    padding: 88px 32px 80px;
+    background:
+      radial-gradient(ellipse 70% 60% at 50% 0%, #e5fbf0 0%, rgba(240, 253, 246, 0.6) 40%, rgba(255,255,255,0) 80%),
+      linear-gradient(180deg, #f5fef9 0%, #ffffff 70%);
+  }
+  .hero-grid {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1.15fr 1fr;
+    gap: 56px; align-items: center;
+  }
+  .hero-kicker {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--white);
+    border: 1px solid var(--border-subtle);
+    padding: 6px 14px; border-radius: 9999px;
+    font-family: var(--font-mono);
+    font-size: 12px; font-weight: 500;
+    text-transform: uppercase; letter-spacing: 0.6px;
+    color: var(--gray-700);
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-ambient);
+  }
+  .hero-kicker .dot {
+    width: 7px; height: 7px; border-radius: 9999px;
+    background: var(--brand);
+    box-shadow: 0 0 0 3px var(--brand-light);
+  }
+  .hero h1 {
+    font-size: 60px; font-weight: 600;
+    line-height: 1.08; letter-spacing: -1.28px;
+    color: var(--black);
+    margin-bottom: 20px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    background: linear-gradient(120deg, var(--brand-deep) 0%, var(--brand) 70%);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+  }
+  .hero p {
+    font-size: 18px; font-weight: 400;
+    line-height: 1.55; color: var(--gray-500);
+    max-width: 520px; margin-bottom: 32px;
+  }
+  .hero-meta {
+    display: flex; align-items: center; gap: 16px;
+    font-family: var(--font-mono);
+    font-size: 12px; font-weight: 500;
+    text-transform: uppercase; letter-spacing: 0.6px;
+    color: var(--gray-400);
+  }
+  .hero-meta .sep { width: 3px; height: 3px; border-radius: 50%; background: var(--gray-400); }
+
+  /* HERO VISUAL */
+  .hero-visual {
+    position: relative;
+    aspect-ratio: 5 / 4.2;
+    border-radius: 24px;
+    border: 1px solid var(--border-subtle);
+    background: var(--white);
+    box-shadow: var(--shadow-ambient);
+    overflow: hidden;
+  }
+  .hero-visual-canvas {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 70% 20%, rgba(24, 226, 153, 0.35) 0%, transparent 60%),
+      radial-gradient(ellipse 70% 70% at 20% 80%, rgba(212, 250, 232, 0.9) 0%, transparent 60%),
+      linear-gradient(160deg, #ffffff 0%, #f5fef9 60%, #eafbf1 100%);
+  }
+  .hero-visual-canvas::before {
+    content: ""; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(0,0,0,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,0.04) 1px, transparent 1px);
+    background-size: 32px 32px;
+    mask-image: radial-gradient(ellipse 60% 70% at 50% 50%, black 40%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 60% 70% at 50% 50%, black 40%, transparent 100%);
+  }
+  .hero-blob {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(24px);
+    opacity: 0.8;
+  }
+  .hero-blob.b1 {
+    width: 220px; height: 220px; top: -40px; right: -40px;
+    background: radial-gradient(circle, #18E299 0%, transparent 65%);
+  }
+  .hero-blob.b2 {
+    width: 180px; height: 180px; bottom: -30px; left: -20px;
+    background: radial-gradient(circle, #d4fae8 0%, transparent 65%);
+  }
+  .hero-doc-card {
+    position: absolute;
+    background: var(--white);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    box-shadow: rgba(0,0,0,0.06) 0px 8px 24px;
+    padding: 14px 16px;
+    font-family: var(--font-sans);
+  }
+  .hero-doc-card.main {
+    top: 22%; left: 14%; right: 14%;
+    padding: 16px 18px;
+  }
+  .hero-doc-card .h-title {
+    font-size: 13px; font-weight: 600; letter-spacing: -0.13px;
+    color: var(--black); margin-bottom: 10px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .hero-doc-card .h-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--brand); box-shadow: 0 0 0 3px var(--brand-light);
+  }
+  .hero-doc-card .line {
+    height: 8px; border-radius: 4px;
+    background: var(--gray-100);
+    margin-bottom: 6px;
+  }
+  .hero-doc-card .line.w-90 { width: 90%; }
+  .hero-doc-card .line.w-70 { width: 70%; }
+  .hero-doc-card .line.w-55 { width: 55%; background: var(--brand-light); }
+  .hero-doc-card.sub {
+    bottom: 14%; right: 10%;
+    padding: 10px 14px;
+    display: flex; align-items: center; gap: 10px;
+    border-radius: 9999px;
+  }
+  .hero-doc-card.sub .avatar {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--brand) 0%, var(--brand-deep) 100%);
+  }
+  .hero-doc-card.sub .label {
+    font-size: 12px; font-weight: 500; color: var(--gray-700);
+    letter-spacing: -0.12px;
+  }
+  .hero-pill {
+    position: absolute;
+    top: 12%; right: 8%;
+    background: var(--black); color: var(--white);
+    padding: 6px 12px; border-radius: 9999px;
+    font-family: var(--font-mono); font-size: 10px; font-weight: 500;
+    text-transform: uppercase; letter-spacing: 0.6px;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .hero-pill::before {
+    content: ""; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--brand);
+  }
+
+  /* SECTION */
+  .section {
+    padding: 80px 32px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .section-head {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    margin-bottom: 36px; gap: 24px; flex-wrap: wrap;
+  }
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 12px; font-weight: 500;
+    color: var(--brand-deep);
+    text-transform: uppercase; letter-spacing: 0.6px;
+    margin-bottom: 10px;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .section-label::before {
+    content: ""; width: 18px; height: 1px; background: var(--brand-deep);
+  }
+  .section-title {
+    font-size: 38px; font-weight: 600;
+    line-height: 1.10; letter-spacing: -0.8px;
+    color: var(--black);
+    max-width: 620px;
+  }
+  .section-subtitle {
+    font-size: 15px; color: var(--gray-500);
+    max-width: 380px;
+  }
+  .section-divider {
+    border: none; border-top: 1px solid var(--border-subtle);
+    max-width: 1200px; margin: 0 auto;
+  }
+
+  /* UPDATES */
+  .updates-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .update-card {
+    background: var(--white);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: var(--shadow-ambient);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+    display: flex; flex-direction: column; gap: 14px;
+    position: relative;
+  }
+  .update-card:hover {
+    border-color: var(--border-medium);
+    transform: translateY(-1px);
+  }
+  .update-visual {
+    height: 150px; border-radius: 12px;
+    position: relative; overflow: hidden;
+    border: 1px solid var(--border-subtle);
+  }
+  .update-visual.v1 {
+    background:
+      radial-gradient(circle at 30% 40%, rgba(24, 226, 153, 0.35) 0%, transparent 60%),
+      linear-gradient(135deg, #ffffff 0%, #eafbf1 100%);
+  }
+  .update-visual.v1::after {
+    content: ""; position: absolute;
+    inset: 24% 30% 24% 30%;
+    border-radius: 10px;
+    background: var(--white);
+    border: 1px solid var(--border-subtle);
+    box-shadow: rgba(0,0,0,0.05) 0px 4px 16px;
+  }
+  .update-visual.v1::before {
+    content: ""; position: absolute;
+    top: 32%; left: 36%; right: 36%; bottom: 58%;
+    background: var(--brand-light);
+    border-radius: 9999px;
+  }
+  .update-visual.v2 {
+    background:
+      linear-gradient(180deg, #0d0d0d 0%, #141414 100%);
+    color: var(--white);
+  }
+  .update-visual.v2::before {
+    content: "";
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+  .update-visual.v2::after {
+    content: "";
+    position: absolute;
+    top: 30%; left: 15%; width: 70%; height: 3px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, transparent 0%, var(--brand) 50%, transparent 100%);
+    box-shadow: 0 0 16px rgba(24, 226, 153, 0.6);
+  }
+  .update-visual.v2 .code-dots {
+    position: absolute; bottom: 20%; left: 20%; right: 20%;
+    display: flex; gap: 6px; align-items: center;
+  }
+  .update-visual.v2 .code-dots span {
+    height: 6px; border-radius: 3px;
+    background: rgba(255,255,255,0.15);
+  }
+  .update-visual.v2 .code-dots span:nth-child(1) { flex: 2; background: var(--brand); }
+  .update-visual.v2 .code-dots span:nth-child(2) { flex: 4; }
+  .update-visual.v2 .code-dots span:nth-child(3) { flex: 3; background: rgba(255,255,255,0.3); }
+  .update-visual.v3 {
+    background:
+      radial-gradient(circle at 20% 30%, rgba(212, 250, 232, 0.8) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(24, 226, 153, 0.25) 0%, transparent 50%),
+      linear-gradient(135deg, #ffffff 0%, #f5fef9 100%);
+  }
+  .update-visual.v3 .av {
+    position: absolute;
+    width: 38px; height: 38px; border-radius: 50%;
+    border: 2px solid var(--white);
+    box-shadow: rgba(0,0,0,0.08) 0px 2px 6px;
+  }
+  .update-visual.v3 .av.a1 { top: 38%; left: 28%; background: linear-gradient(135deg, #18E299, #0fa76e); }
+  .update-visual.v3 .av.a2 { top: 30%; left: 45%; background: linear-gradient(135deg, #3772cf, #1e4a8a); }
+  .update-visual.v3 .av.a3 { top: 42%; left: 55%; background: linear-gradient(135deg, #c37d0d, #8a5709); }
+  .update-visual.v3 .av.a4 { top: 34%; left: 65%; background: linear-gradient(135deg, #d4fae8, #18E299); }
+
+  .update-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    align-self: flex-start;
+    font-family: var(--font-mono);
+    font-size: 11px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.6px;
+    padding: 4px 10px; border-radius: 9999px;
+  }
+  .update-badge.product {
+    background: var(--brand-light); color: var(--brand-deep);
+  }
+  .update-badge.engineering {
+    background: rgba(13, 13, 13, 0.06); color: var(--black);
+  }
+  .update-badge.community {
+    background: rgba(55, 114, 207, 0.10); color: var(--info-blue);
+  }
+  .update-card h3 {
+    font-size: 20px; font-weight: 600;
+    line-height: 1.28; letter-spacing: -0.2px;
+    color: var(--black);
+  }
+  .update-card p {
+    font-size: 14px; font-weight: 400; line-height: 1.55;
+    color: var(--gray-500);
+    flex: 1;
+  }
+  .update-foot {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 4px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-subtle);
+  }
+  .update-foot .meta {
+    font-family: var(--font-mono);
+    font-size: 11px; font-weight: 500;
+    text-transform: uppercase; letter-spacing: 0.6px;
+    color: var(--gray-400);
+  }
+  .update-link {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 13px; font-weight: 500;
+    color: var(--black);
+    transition: color 0.15s ease;
+  }
+  .update-link:hover { color: var(--brand-deep); }
+  .update-link svg { width: 10px; height: 10px; transition: transform 0.15s ease; }
+  .update-link:hover svg { transform: translateX(2px); }
+
+  /* QUICK LINKS */
+  .quicklinks {
+    background:
+      radial-gradient(ellipse 60% 100% at 0% 50%, #f5fef9 0%, transparent 60%),
+      var(--white);
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .quicklinks-inner {
+    max-width: 1200px; margin: 0 auto;
+    padding: 48px 32px;
+    display: grid; grid-template-columns: 280px 1fr;
+    gap: 48px; align-items: center;
+  }
+  .quicklinks-head .section-label { margin-bottom: 10px; }
+  .quicklinks-head h3 {
+    font-size: 24px; font-weight: 600;
+    line-height: 1.20; letter-spacing: -0.24px;
+    color: var(--black);
+  }
+  .quicklinks-list {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    border-left: 1px solid var(--border-subtle);
+  }
+  .quicklinks-list a {
+    display: flex; flex-direction: column;
+    gap: 8px; padding: 20px 20px;
+    border-right: 1px solid var(--border-subtle);
+    transition: background 0.15s ease;
+  }
+  .quicklinks-list a:hover {
+    background: var(--gray-50);
+  }
+  .quicklinks-list a:hover .ql-title { color: var(--brand-deep); }
+  .ql-num {
+    font-family: var(--font-mono);
+    font-size: 10px; font-weight: 500;
+    color: var(--gray-400);
+    text-transform: uppercase; letter-spacing: 0.6px;
+  }
+  .ql-title {
+    font-size: 15px; font-weight: 500;
+    color: var(--black);
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: color 0.15s ease;
+  }
+  .ql-title svg {
+    width: 10px; height: 10px; opacity: 0.5;
+  }
+
+  /* SUBSCRIBE */
+  .subscribe {
+    padding: 96px 32px;
+    background:
+      radial-gradient(ellipse 80% 100% at 50% 0%, #e5fbf0 0%, transparent 55%),
+      var(--white);
+  }
+  .subscribe-card {
+    max-width: 1200px; margin: 0 auto;
+    background: var(--white);
+    border: 1px solid var(--border-subtle);
+    border-radius: 24px;
+    padding: 56px 48px;
+    box-shadow: rgba(0,0,0,0.04) 0px 8px 32px;
+    display: grid; grid-template-columns: 1.1fr 1fr;
+    gap: 56px; align-items: center;
+    position: relative; overflow: hidden;
+  }
+  .subscribe-card::before {
+    content: ""; position: absolute;
+    width: 420px; height: 420px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(24, 226, 153, 0.20) 0%, transparent 60%);
+    top: -220px; right: -160px;
+    filter: blur(8px);
+  }
+  .subscribe-text { position: relative; z-index: 2; }
+  .subscribe-text h2 {
+    font-size: 40px; font-weight: 600;
+    line-height: 1.08; letter-spacing: -0.8px;
+    color: var(--black);
+    margin-bottom: 16px;
+  }
+  .subscribe-text p {
+    font-size: 16px; color: var(--gray-500);
+    line-height: 1.55; max-width: 440px;
+    margin-bottom: 22px;
+  }
+  .trust {
+    display: flex; align-items: center; gap: 12px;
+    margin-top: 8px;
+  }
+  .trust-avatars {
+    display: flex;
+  }
+  .trust-avatars span {
+    width: 26px; height: 26px; border-radius: 50%;
+    border: 2px solid var(--white);
+    margin-left: -6px;
+    box-shadow: rgba(0,0,0,0.05) 0px 1px 2px;
+  }
+  .trust-avatars span:first-child { margin-left: 0; }
+  .trust-avatars span:nth-child(1) { background: linear-gradient(135deg, #18E299, #0fa76e); }
+  .trust-avatars span:nth-child(2) { background: linear-gradient(135deg, #3772cf, #1e4a8a); }
+  .trust-avatars span:nth-child(3) { background: linear-gradient(135deg, #c37d0d, #8a5709); }
+  .trust-avatars span:nth-child(4) { background: linear-gradient(135deg, #d4fae8, #18E299); }
+  .trust-text {
+    font-family: var(--font-mono);
+    font-size: 12px; font-weight: 500;
+    color: var(--gray-500);
+    text-transform: uppercase; letter-spacing: 0.6px;
+  }
+
+  .subscribe-form {
+    position: relative; z-index: 2;
+    background: var(--white);
+    border: 1px solid var(--border-subtle);
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: var(--shadow-ambient);
+  }
+  .form-kicker {
+    font-family: var(--font-mono);
+    font-size: 12px; font-weight: 500;
+    text-transform: uppercase; letter-spacing: 0.6px;
+    color: var(--brand-deep);
+    margin-bottom: 12px;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .form-kicker .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--brand);
+    box-shadow: 0 0 0 3px var(--brand-light);
+  }
+  .form-title {
+    font-size: 20px; font-weight: 600;
+    letter-spacing: -0.2px; color: var(--black);
+    margin-bottom: 6px;
+  }
+  .form-hint {
+    font-size: 13px; color: var(--gray-500);
+    margin-bottom: 18px;
+  }
+  .form-group {
+    display: flex; gap: 8px; align-items: center;
+    background: var(--white);
+    border: 1px solid var(--border-medium);
+    border-radius: 9999px;
+    padding: 4px 4px 4px 18px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .form-group:focus-within {
+    border-color: var(--brand);
+    box-shadow: 0 0 0 3px var(--brand-light);
+  }
+  .form-group input {
+    flex: 1; border: none; outline: none;
+    background: transparent;
+    font-family: var(--font-sans);
+    font-size: 14px; font-weight: 400;
+    color: var(--black);
+    padding: 10px 0;
+  }
+  .form-group input::placeholder { color: var(--gray-400); }
+  .form-group button {
+    background: var(--black); color: var(--white);
+    border: none; cursor: pointer;
+    font-family: var(--font-sans);
+    font-size: 14px; font-weight: 500;
+    padding: 10px 22px;
+    border-radius: 9999px;
+    box-shadow: var(--shadow-button);
+    transition: opacity 0.15s ease;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .form-group button:hover { opacity: 0.9; }
+  .form-group button svg { width: 11px; height: 11px; }
+  .form-foot {
+    display: flex; align-items: center; gap: 8px;
+    margin-top: 14px;
+    font-size: 12px; color: var(--gray-500);
+  }
+  .form-foot svg { width: 12px; height: 12px; color: var(--brand-deep); flex-shrink: 0; }
+
+  /* FOOTER */
+  .footer {
+    border-top: 1px solid var(--border-subtle);
+    padding: 40px 32px 32px;
+    background: var(--white);
+  }
+  .footer-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 20px;
+  }
+  .footer-brand {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 14px; font-weight: 600;
+    letter-spacing: -0.14px;
+    color: var(--black);
+  }
+  .footer-brand .nav-logo { width: 22px; height: 22px; }
+  .footer-copy {
+    font-family: var(--font-mono);
+    font-size: 11px; font-weight: 500;
+    text-transform: uppercase; letter-spacing: 0.6px;
+    color: var(--gray-400);
+  }
+  .footer-social {
+    display: flex; gap: 8px; align-items: center;
+  }
+  .footer-social a {
+    width: 34px; height: 34px; border-radius: 9999px;
+    border: 1px solid var(--border-subtle);
+    display: inline-flex; align-items: center; justify-content: center;
+    color: var(--gray-700);
+    transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+  }
+  .footer-social a:hover {
+    border-color: var(--border-medium);
+    color: var(--brand-deep);
+    background: var(--gray-50);
+  }
+  .footer-social svg { width: 14px; height: 14px; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero { padding: 64px 24px 56px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+    .hero h1 { font-size: 44px; letter-spacing: -0.88px; }
+    .updates-grid { grid-template-columns: 1fr; }
+    .quicklinks-inner { grid-template-columns: 1fr; gap: 24px; }
+    .quicklinks-list { grid-template-columns: repeat(2, 1fr); border-left: none; border-top: 1px solid var(--border-subtle); }
+    .quicklinks-list a { border-bottom: 1px solid var(--border-subtle); }
+    .subscribe { padding: 64px 20px; }
+    .subscribe-card { grid-template-columns: 1fr; padding: 36px 28px; gap: 32px; }
+    .subscribe-text h2 { font-size: 32px; letter-spacing: -0.64px; }
+    .section { padding: 56px 24px; }
+    .section-title { font-size: 30px; letter-spacing: -0.6px; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="#">
+      <span class="nav-logo"></span>
+      Mintlify Dispatch
+    </a>
+    <ul class="nav-links">
+      <li><a href="#updates">Archive</a></li>
+      <li><a href="#subscribe">Subscribe</a></li>
+      <li><a href="#links">Explore</a></li>
+    </ul>
+    <a class="nav-cta" href="#subscribe">
+      Get the newsletter
+      <svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6h7M6 2.5L9.5 6 6 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-text">
+      <span class="hero-kicker">
+        <span class="dot"></span>
+        Issue #24 · April 17, 2026
+      </span>
+      <h1>The State of <em>Design Systems</em> in 2026</h1>
+      <p>A monthly dispatch from the documentation frontier — what shipped, what's next, and what the best teams are learning as design and engineering converge.</p>
+      <div class="hero-meta">
+        <span>6 min read</span>
+        <span class="sep"></span>
+        <span>Curated by the Mintlify team</span>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-visual-canvas"></div>
+      <div class="hero-blob b1"></div>
+      <div class="hero-blob b2"></div>
+      <div class="hero-pill">Live edition</div>
+      <div class="hero-doc-card main">
+        <div class="h-title"><span class="h-dot"></span>Design Systems — 2026</div>
+        <div class="line w-90"></div>
+        <div class="line w-70"></div>
+        <div class="line w-55"></div>
+        <div class="line w-70"></div>
+      </div>
+      <div class="hero-doc-card sub">
+        <span class="avatar"></span>
+        <span class="label">Fresh in your inbox</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="updates">
+  <div class="section-head">
+    <div>
+      <div class="section-label">Recent Updates</div>
+      <h2 class="section-title">This week in documentation, design, and developer tooling.</h2>
+    </div>
+    <p class="section-subtitle">Three short stories picked from the Mintlify team's notebook — shipping notes, engineering deep dives, and voices from the community.</p>
+  </div>
+
+  <div class="updates-grid">
+    <article class="update-card">
+      <div class="update-visual v1"></div>
+      <span class="update-badge product">Product launch</span>
+      <h3>Shipping token studio v2</h3>
+      <p>A redesigned workspace for managing design tokens — now with live previews, multi-theme diffing, and one-click publishing to your docs.</p>
+      <div class="update-foot">
+        <span class="meta">Apr 15 · 4 min</span>
+        <a class="update-link" href="#">
+          Read note
+          <svg viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </article>
+
+    <article class="update-card">
+      <div class="update-visual v2">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+      </div>
+      <span class="update-badge engineering">Engineering</span>
+      <h3>Inside our new rendering pipeline</h3>
+      <p>How we cut initial paint by 62% and built a content pipeline that stays fast as documentation grows into thousands of pages.</p>
+      <div class="update-foot">
+        <span class="meta">Apr 12 · 9 min</span>
+        <a class="update-link" href="#">
+          Read deep dive
+          <svg viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </article>
+
+    <article class="update-card">
+      <div class="update-visual v3">
+        <span class="av a1"></span>
+        <span class="av a2"></span>
+        <span class="av a3"></span>
+        <span class="av a4"></span>
+      </div>
+      <span class="update-badge community">Community</span>
+      <h3>Voices from our monthly meetup</h3>
+      <p>Highlights from April's community call — candid lessons from teams at Linear, Vercel, and Supabase on documentation at scale.</p>
+      <div class="update-foot">
+        <span class="meta">Apr 10 · 5 min</span>
+        <a class="update-link" href="#">
+          Watch recap
+          <svg viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="quicklinks" id="links">
+  <div class="quicklinks-inner">
+    <div class="quicklinks-head">
+      <div class="section-label">Quick Links</div>
+      <h3>Everywhere else Mintlify lives.</h3>
+    </div>
+    <div class="quicklinks-list">
+      <a href="#">
+        <span class="ql-num">01</span>
+        <span class="ql-title">Documentation <svg viewBox="0 0 10 10" fill="none"><path d="M3 3h4v4M3 7l4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+      </a>
+      <a href="#">
+        <span class="ql-num">02</span>
+        <span class="ql-title">Changelog <svg viewBox="0 0 10 10" fill="none"><path d="M3 3h4v4M3 7l4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+      </a>
+      <a href="#">
+        <span class="ql-num">03</span>
+        <span class="ql-title">Events <svg viewBox="0 0 10 10" fill="none"><path d="M3 3h4v4M3 7l4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+      </a>
+      <a href="#">
+        <span class="ql-num">04</span>
+        <span class="ql-title">Careers <svg viewBox="0 0 10 10" fill="none"><path d="M3 3h4v4M3 7l4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+      </a>
+      <a href="#">
+        <span class="ql-num">05</span>
+        <span class="ql-title">RSS feed <svg viewBox="0 0 10 10" fill="none"><path d="M3 3h4v4M3 7l4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="subscribe" id="subscribe">
+  <div class="subscribe-card">
+    <div class="subscribe-text">
+      <div class="section-label">The newsletter</div>
+      <h2>Get weekly insights delivered to your inbox.</h2>
+      <p>One email per Friday. A curated look at documentation craft, design system patterns, and engineering notes from the Mintlify team — written with developer experience in mind.</p>
+      <div class="trust">
+        <div class="trust-avatars">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <span class="trust-text">12,400+ readers subscribed</span>
+      </div>
+    </div>
+
+    <form class="subscribe-form" onsubmit="event.preventDefault();">
+      <div class="form-kicker"><span class="dot"></span>Join Issue #25</div>
+      <div class="form-title">Subscribe in one click.</div>
+      <div class="form-hint">Drop your email — we'll do the rest. Unsubscribe any time.</div>
+      <div class="form-group">
+        <input type="email" placeholder="you@company.com" aria-label="Email address">
+        <button type="submit">
+          Subscribe
+          <svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6h7M6 2.5L9.5 6 6 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <div class="form-foot">
+        <svg viewBox="0 0 12 12" fill="none"><path d="M3 6l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        No spam. Plain text when it matters. Read by teams at Linear, Vercel, and Supabase.
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="nav-logo"></span>
+      Mintlify Dispatch
+    </div>
+    <span class="footer-copy">© 2026 Mintlify · All rights reserved</span>
+    <div class="footer-social">
+      <a href="#" aria-label="Twitter">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </a>
+      <a href="#" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.27 5.67.42.35.78 1.05.78 2.11 0 1.53-.01 2.76-.01 3.14 0 .31.21.68.8.56C20.22 21.39 23.5 17.08 23.5 12 23.5 5.65 18.35.5 12 .5z"/></svg>
+      </a>
+      <a href="#" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.91 1.65-1.86 3.4-1.86 3.63 0 4.3 2.39 4.3 5.5v6.25zM5.34 7.43a2.07 2.07 0 110-4.14 2.07 2.07 0 010 4.14zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.72V1.72C24 .77 23.21 0 22.23 0z"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

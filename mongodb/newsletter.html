@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MongoDB Newsletter — Issue #24 · April 17, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600;700&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest:      #001e2b;
+    --green:       #00ed64;
+    --dark-green:  #00684a;
+    --blue:        #006cfa;
+    --hover-blue:  #3860be;
+    --teal:        #1c2d38;
+    --teal-active: #1eaedb;
+    --teal-gray:   #3d4f58;
+    --dark-slate:  #21313c;
+    --cool-gray:   #5c6c75;
+    --silver:      #b8c4c2;
+    --light-input: #e8edeb;
+    --white:       #ffffff;
+    --black:       #000000;
+    --shadow-forest: rgba(0,30,43,0.12) 0px 26px 44px, rgba(0,0,0,0.13) 0px 7px 13px;
+    --shadow-std:    rgba(0,0,0,0.15) 0px 3px 20px;
+    --shadow-subtle: rgba(0,0,0,0.1) 0px 2px 4px;
+    --font-serif: 'DM Serif Display', Georgia, Times, serif;
+    --font-sans:  'Inter', system-ui, Arial, sans-serif;
+    --font-mono:  'Source Code Pro', ui-monospace, monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--white);
+    color: var(--black);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.50;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* ─── NAV ─── */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 48px;
+    height: 64px;
+    background: var(--forest);
+    border-bottom: 1px solid var(--teal-gray);
+  }
+
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .nav-logo {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+  }
+
+  .nav-wordmark {
+    font-family: var(--font-sans);
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: -0.2px;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.65);
+    text-decoration: none;
+    letter-spacing: 0.16px;
+    transition: color 0.15s ease;
+  }
+
+  .nav-links a:hover { color: var(--white); }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .nav-link-btn {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.65);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  .nav-link-btn:hover { color: var(--white); }
+
+  .nav-cta {
+    display: inline-flex;
+    align-items: center;
+    background: var(--dark-green);
+    color: var(--white);
+    padding: 8px 20px;
+    border-radius: 100px;
+    border: 1px solid var(--dark-green);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    letter-spacing: 0.135px;
+    transition: transform 0.15s ease, background 0.15s;
+  }
+  .nav-cta:hover {
+    transform: scale(1.05);
+    background: #00a85a;
+    border-color: #00a85a;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: var(--forest);
+    padding: 88px 48px 96px;
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 50% 100%, rgba(0,237,100,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 480px;
+    gap: 64px;
+    align-items: center;
+  }
+
+  .hero-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .hero-issue-badge {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--green);
+    background: rgba(0,237,100,0.08);
+    border: 1px solid rgba(0,237,100,0.25);
+    border-radius: 100px;
+    padding: 4px 12px;
+  }
+
+  .hero-date {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--cool-gray);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+  }
+
+  .hero-divider-dot {
+    width: 3px;
+    height: 3px;
+    background: var(--teal-gray);
+    border-radius: 50%;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--green);
+    margin-bottom: 16px;
+  }
+
+  .hero-headline {
+    font-family: var(--font-serif);
+    font-size: 58px;
+    font-weight: 400;
+    line-height: 1.10;
+    color: var(--white);
+    margin-bottom: 24px;
+  }
+
+  .hero-headline .accent {
+    color: var(--green);
+  }
+
+  .hero-intro {
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 1.65;
+    color: rgba(255,255,255,0.65);
+    max-width: 520px;
+    margin-bottom: 36px;
+  }
+
+  .hero-intro strong {
+    color: var(--white);
+    font-weight: 500;
+  }
+
+  .hero-buttons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .btn-green-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--dark-green);
+    color: var(--white);
+    padding: 11px 24px;
+    border-radius: 100px;
+    border: 1px solid var(--dark-green);
+    font-family: var(--font-sans);
+    font-size: 14.5px;
+    font-weight: 600;
+    text-decoration: none;
+    letter-spacing: 0.2px;
+    transition: transform 0.15s, background 0.15s;
+  }
+  .btn-green-pill:hover {
+    transform: scale(1.05);
+    background: #00a85a;
+    border-color: #00a85a;
+  }
+
+  .btn-outline-light {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    color: rgba(255,255,255,0.75);
+    padding: 11px 24px;
+    border-radius: 100px;
+    border: 1px solid var(--teal-gray);
+    font-family: var(--font-sans);
+    font-size: 14.5px;
+    font-weight: 500;
+    text-decoration: none;
+    letter-spacing: 0.2px;
+    transition: border-color 0.15s, color 0.15s;
+  }
+  .btn-outline-light:hover {
+    border-color: var(--silver);
+    color: var(--white);
+  }
+
+  /* Hero image placeholder */
+  .hero-image-wrap {
+    position: relative;
+  }
+
+  .hero-image-placeholder {
+    width: 100%;
+    aspect-ratio: 4/3;
+    background: var(--teal);
+    border: 1px solid var(--teal-gray);
+    border-radius: 24px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    box-shadow: var(--shadow-forest);
+    position: relative;
+  }
+
+  .hero-image-placeholder::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+    box-shadow: inset 0 0 0 1px rgba(0,237,100,0.15);
+    pointer-events: none;
+  }
+
+  .placeholder-topbar {
+    background: var(--dark-slate);
+    height: 36px;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    gap: 6px;
+    border-bottom: 1px solid var(--teal-gray);
+    flex-shrink: 0;
+  }
+
+  .placeholder-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+  .placeholder-dot-r { background: #ff5f57; }
+  .placeholder-dot-y { background: #ffbd2e; }
+  .placeholder-dot-g { background: #28c840; }
+
+  .placeholder-body {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 0;
+    overflow: hidden;
+  }
+
+  .placeholder-sidebar {
+    background: rgba(0,0,0,0.2);
+    border-right: 1px solid var(--teal-gray);
+    padding: 16px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .placeholder-sidebar-item {
+    height: 10px;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.08);
+  }
+  .placeholder-sidebar-item.active {
+    background: rgba(0,237,100,0.3);
+    width: 80%;
+  }
+
+  .placeholder-content {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .placeholder-chart {
+    background: rgba(0,0,0,0.2);
+    border: 1px solid var(--teal-gray);
+    border-radius: 12px;
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+    padding: 16px;
+    gap: 8px;
+  }
+
+  .placeholder-bar {
+    flex: 1;
+    background: rgba(0,237,100,0.2);
+    border-radius: 4px 4px 0 0;
+    transition: background 0.2s;
+  }
+  .placeholder-bar:nth-child(2) { height: 55%; background: rgba(0,237,100,0.35); }
+  .placeholder-bar:nth-child(3) { height: 75%; }
+  .placeholder-bar:nth-child(4) { height: 90%; background: var(--dark-green); }
+  .placeholder-bar:nth-child(5) { height: 65%; background: rgba(0,237,100,0.3); }
+  .placeholder-bar:nth-child(6) { height: 80%; }
+  .placeholder-bar:nth-child(7) { height: 45%; background: rgba(0,237,100,0.25); }
+  .placeholder-bar:nth-child(1) { height: 40%; }
+
+  .placeholder-stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .placeholder-stat {
+    background: rgba(0,0,0,0.2);
+    border: 1px solid var(--teal-gray);
+    border-radius: 8px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .placeholder-stat-label {
+    height: 6px;
+    width: 60%;
+    background: rgba(255,255,255,0.12);
+    border-radius: 3px;
+  }
+
+  .placeholder-stat-value {
+    height: 14px;
+    width: 80%;
+    background: rgba(0,237,100,0.4);
+    border-radius: 3px;
+  }
+
+  .placeholder-caption {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--cool-gray);
+    white-space: nowrap;
+    background: rgba(0,30,43,0.7);
+    padding: 4px 10px;
+    border-radius: 100px;
+    border: 1px solid var(--teal-gray);
+    backdrop-filter: blur(4px);
+  }
+
+  /* ─── CONTENT WRAPPER ─── */
+  .content-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 48px;
+  }
+
+  /* ─── SECTION LABELS ─── */
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--dark-green);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-label::after {
+    content: '';
+    display: inline-block;
+    width: 24px;
+    height: 2px;
+    background: var(--green);
+    border-radius: 1px;
+  }
+
+  .section-label-dark {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--green);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-label-dark::after {
+    content: '';
+    display: inline-block;
+    width: 24px;
+    height: 2px;
+    background: rgba(0,237,100,0.4);
+    border-radius: 1px;
+  }
+
+  .section-title {
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--black);
+    margin-bottom: 32px;
+  }
+
+  .section-title-dark {
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--white);
+    margin-bottom: 32px;
+  }
+
+  /* ─── RECENT UPDATES ─── */
+  .recent-updates {
+    padding: 72px 0 64px;
+  }
+
+  .updates-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .update-card {
+    background: var(--white);
+    border: 1px solid var(--silver);
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: var(--shadow-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+  }
+
+  .update-card:hover {
+    box-shadow: var(--shadow-forest);
+    transform: translateY(-2px);
+  }
+
+  .update-card-tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--dark-green);
+    border-bottom: 2px solid var(--green);
+    display: inline-block;
+    padding-bottom: 3px;
+    margin-bottom: 14px;
+    align-self: flex-start;
+  }
+
+  .update-card-title {
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.30;
+    color: var(--black);
+    margin-bottom: 12px;
+  }
+
+  .update-card-body {
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.60;
+    color: var(--cool-gray);
+    margin-bottom: 20px;
+    flex: 1;
+  }
+
+  .update-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 16px;
+    border-top: 1px solid var(--silver);
+    margin-top: auto;
+  }
+
+  .update-card-meta {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--cool-gray);
+    letter-spacing: 0.5px;
+  }
+
+  .update-card-link {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--blue);
+    text-decoration: none;
+    letter-spacing: 0.2px;
+    transition: color 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .update-card-link:hover { color: var(--hover-blue); }
+
+  .update-card-link svg {
+    transition: transform 0.15s;
+  }
+  .update-card-link:hover svg {
+    transform: translateX(3px);
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--silver);
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* ─── QUICK LINKS ─── */
+  .quick-links-section {
+    background: var(--forest);
+    padding: 72px 48px 80px;
+    color: var(--white);
+  }
+
+  .quick-links-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .quick-links-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 36px;
+    gap: 32px;
+  }
+
+  .quick-links-header-left {
+    flex: 1;
+  }
+
+  .quick-links-desc {
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.55;
+    max-width: 320px;
+  }
+
+  .quick-links-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .quick-link-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--teal);
+    border: 1px solid var(--teal-gray);
+    border-radius: 12px;
+    padding: 18px 22px;
+    text-decoration: none;
+    transition: background 0.2s ease, border-color 0.2s, transform 0.2s;
+    group: true;
+  }
+
+  .quick-link-item:hover {
+    background: var(--teal-active);
+    border-color: var(--teal-active);
+    transform: translateX(5px);
+  }
+
+  .quick-link-num {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--green);
+    letter-spacing: 1px;
+    min-width: 24px;
+  }
+
+  .quick-link-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .quick-link-title {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--white);
+    line-height: 1.30;
+  }
+
+  .quick-link-sub {
+    font-size: 13px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.40;
+  }
+
+  .quick-link-arrow {
+    color: var(--cool-gray);
+    transition: color 0.2s;
+    flex-shrink: 0;
+  }
+  .quick-link-item:hover .quick-link-arrow { color: var(--white); }
+
+  /* ─── SUBSCRIBE ─── */
+  .subscribe-section {
+    padding: 80px 48px;
+    background: var(--white);
+  }
+
+  .subscribe-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .subscribe-left {
+    max-width: 480px;
+  }
+
+  .subscribe-headline {
+    font-family: var(--font-serif);
+    font-size: 42px;
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--black);
+    margin-bottom: 16px;
+  }
+
+  .subscribe-headline .accent {
+    color: var(--dark-green);
+  }
+
+  .subscribe-body {
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.65;
+    color: var(--cool-gray);
+    margin-bottom: 20px;
+  }
+
+  .subscribe-perks {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .subscribe-perk {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--cool-gray);
+    line-height: 1.50;
+  }
+
+  .subscribe-perk-check {
+    width: 18px;
+    height: 18px;
+    background: rgba(0,104,74,0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .subscribe-perk-check svg { color: var(--dark-green); }
+
+  .subscribe-right {
+    background: var(--forest);
+    border-radius: 24px;
+    padding: 40px;
+    border: 1px solid var(--teal-gray);
+    box-shadow: var(--shadow-forest);
+  }
+
+  .subscribe-form-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--green);
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .subscribe-form-title {
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 24px;
+    line-height: 1.30;
+  }
+
+  .form-group {
+    margin-bottom: 14px;
+  }
+
+  .form-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 6px;
+    letter-spacing: 0.2px;
+  }
+
+  .form-input {
+    width: 100%;
+    background: var(--teal);
+    color: var(--light-input);
+    border: 1px solid var(--teal-gray);
+    padding: 11px 14px;
+    border-radius: 6px;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 300;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+
+  .form-input::placeholder { color: rgba(184,196,194,0.35); }
+
+  .form-input:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(0,237,100,0.12);
+  }
+
+  .form-select {
+    width: 100%;
+    background: var(--teal);
+    color: var(--light-input);
+    border: 1px solid var(--teal-gray);
+    padding: 11px 14px;
+    border-radius: 6px;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 300;
+    outline: none;
+    appearance: none;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+
+  .form-select:focus { border-color: var(--green); }
+
+  .form-select option { background: var(--teal); color: var(--light-input); }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .subscribe-submit {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--dark-green);
+    color: var(--white);
+    padding: 13px 24px;
+    border-radius: 100px;
+    border: 1px solid var(--dark-green);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: transform 0.15s, background 0.15s;
+  }
+  .subscribe-submit:hover {
+    transform: scale(1.02);
+    background: #00a85a;
+    border-color: #00a85a;
+  }
+
+  .subscribe-disclaimer {
+    font-size: 11px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.3);
+    text-align: center;
+    margin-top: 12px;
+    line-height: 1.50;
+  }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    background: var(--forest);
+    border-top: 1px solid var(--teal-gray);
+    padding: 48px 48px 40px;
+    color: rgba(255,255,255,0.45);
+  }
+
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 280px 1fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--teal-gray);
+    margin-bottom: 32px;
+  }
+
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .footer-brand-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--white);
+  }
+
+  .footer-tagline {
+    font-size: 13px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.35);
+    line-height: 1.60;
+    max-width: 220px;
+  }
+
+  .footer-col-title {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 16px;
+  }
+
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer-links a {
+    font-size: 14px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.45);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  .footer-links a:hover { color: var(--white); }
+
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .footer-copy {
+    font-size: 12px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.3);
+    line-height: 1.50;
+  }
+
+  .footer-copy a {
+    color: var(--green);
+    text-decoration: none;
+  }
+  .footer-copy a:hover { text-decoration: underline; }
+
+  .footer-legal {
+    display: flex;
+    gap: 24px;
+  }
+
+  .footer-legal a {
+    font-size: 12px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.3);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  .footer-legal a:hover { color: rgba(255,255,255,0.6); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1024px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-image-wrap { max-width: 480px; }
+    .hero-headline { font-size: 48px; }
+    .updates-grid { grid-template-columns: 1fr; }
+    .subscribe-inner { grid-template-columns: 1fr; gap: 48px; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 768px) {
+    .nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 64px 24px 72px; }
+    .hero-headline { font-size: 40px; }
+    .content-wrap { padding: 0 24px; }
+    .quick-links-section { padding: 64px 24px; }
+    .subscribe-section { padding: 64px 24px; }
+    .footer { padding: 40px 24px; }
+    .footer-top { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .quick-links-header { flex-direction: column; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════ NAV ═══════════════════════════════ -->
+<nav class="nav">
+  <a class="nav-brand" href="#">
+    <svg class="nav-logo" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="MongoDB">
+      <rect width="32" height="32" rx="8" fill="#001e2b"/>
+      <path d="M16 4C16 4 10.5 10.5 10.5 17.5C10.5 20.98 12.91 23.85 16 24.5C19.09 23.85 21.5 20.98 21.5 17.5C21.5 10.5 16 4 16 4Z" fill="#00ed64"/>
+      <path d="M16 24.5V28" stroke="#00ed64" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    <span class="nav-wordmark">MongoDB</span>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#">Products</a></li>
+    <li><a href="#">Solutions</a></li>
+    <li><a href="#">Resources</a></li>
+    <li><a href="#">Docs</a></li>
+    <li><a href="#">Pricing</a></li>
+  </ul>
+
+  <div class="nav-actions">
+    <a class="nav-link-btn" href="#">Sign In</a>
+    <a class="nav-cta" href="#">Try Free</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════ HERO ═══════════════════════════════ -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-meta">
+        <span class="hero-issue-badge">Issue #24</span>
+        <span class="hero-divider-dot"></span>
+        <span class="hero-date">April 17, 2026</span>
+      </div>
+
+      <div class="hero-eyebrow">MongoDB Newsletter</div>
+
+      <h1 class="hero-headline">
+        The State of<br>
+        Design Systems<br>
+        in <span class="accent">2026</span>
+      </h1>
+
+      <p class="hero-intro">
+        How leading engineering teams are <strong>scaling their component libraries</strong>,
+        unifying design tokens across platforms, and embracing AI-assisted
+        documentation — a deep look at where design systems stand today.
+      </p>
+
+      <div class="hero-buttons">
+        <a class="btn-green-pill" href="#">
+          Read Full Issue
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn-outline-light" href="#">View Archive</a>
+      </div>
+    </div>
+
+    <div class="hero-image-wrap">
+      <div class="hero-image-placeholder">
+        <div class="placeholder-topbar">
+          <div class="placeholder-dot placeholder-dot-r"></div>
+          <div class="placeholder-dot placeholder-dot-y"></div>
+          <div class="placeholder-dot placeholder-dot-g"></div>
+        </div>
+        <div class="placeholder-body">
+          <div class="placeholder-sidebar">
+            <div class="placeholder-sidebar-item active"></div>
+            <div class="placeholder-sidebar-item" style="width:70%"></div>
+            <div class="placeholder-sidebar-item" style="width:55%"></div>
+            <div class="placeholder-sidebar-item" style="width:65%"></div>
+            <div class="placeholder-sidebar-item" style="width:50%"></div>
+            <div class="placeholder-sidebar-item" style="width:60%"></div>
+          </div>
+          <div class="placeholder-content">
+            <div class="placeholder-stat-row">
+              <div class="placeholder-stat">
+                <div class="placeholder-stat-label"></div>
+                <div class="placeholder-stat-value"></div>
+              </div>
+              <div class="placeholder-stat">
+                <div class="placeholder-stat-label"></div>
+                <div class="placeholder-stat-value" style="background: rgba(0,108,250,0.5)"></div>
+              </div>
+              <div class="placeholder-stat">
+                <div class="placeholder-stat-label"></div>
+                <div class="placeholder-stat-value" style="background: rgba(0,237,100,0.25)"></div>
+              </div>
+            </div>
+            <div class="placeholder-chart">
+              <div class="placeholder-bar"></div>
+              <div class="placeholder-bar"></div>
+              <div class="placeholder-bar"></div>
+              <div class="placeholder-bar"></div>
+              <div class="placeholder-bar"></div>
+              <div class="placeholder-bar"></div>
+              <div class="placeholder-bar"></div>
+            </div>
+          </div>
+        </div>
+        <div class="placeholder-caption">Design System Dashboard — Atlas</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ RECENT UPDATES ═══════════════════════════════ -->
+<div class="content-wrap">
+  <section class="recent-updates">
+    <div class="section-label">Recent Updates</div>
+    <h2 class="section-title">What's new this month</h2>
+
+    <div class="updates-grid">
+
+      <!-- Card 1 -->
+      <article class="update-card">
+        <span class="update-card-tag">Atlas</span>
+        <h3 class="update-card-title">Token Studio Integration for Design Systems at Scale</h3>
+        <p class="update-card-body">
+          MongoDB's LeafyGreen design system now ships a native Token Studio plugin that syncs
+          design tokens directly to your MongoDB Atlas cluster — enabling real-time collaboration
+          between design and engineering teams without a secondary source of truth.
+        </p>
+        <div class="update-card-footer">
+          <span class="update-card-meta">Apr 10, 2026 &nbsp;·&nbsp; 4 min read</span>
+          <a class="update-card-link" href="#">
+            Read more
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="update-card">
+        <span class="update-card-tag">LeafyGreen</span>
+        <h3 class="update-card-title">Component Versioning Strategy: A Year in Review</h3>
+        <p class="update-card-body">
+          Twelve months after shipping a breaking-change-free major release, the LeafyGreen
+          team reflects on their semantic versioning strategy, migration scripts, and the tooling
+          that allowed 140+ internal teams to adopt updates on their own schedule.
+        </p>
+        <div class="update-card-footer">
+          <span class="update-card-meta">Apr 3, 2026 &nbsp;·&nbsp; 7 min read</span>
+          <a class="update-card-link" href="#">
+            Read more
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="update-card">
+        <span class="update-card-tag" style="border-color: var(--blue); color: var(--blue);">AI Tooling</span>
+        <h3 class="update-card-title">AI-Generated Documentation: Lessons from 6 Months of Practice</h3>
+        <p class="update-card-body">
+          Using Claude and MongoDB Atlas Vector Search together, the docs team automated
+          component documentation coverage from 62% to 97% — and here's what they learned
+          about quality gates, human review loops, and hallucination mitigation.
+        </p>
+        <div class="update-card-footer">
+          <span class="update-card-meta">Mar 28, 2026 &nbsp;·&nbsp; 9 min read</span>
+          <a class="update-card-link" href="#">
+            Read more
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+</div>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════ QUICK LINKS ═══════════════════════════════ -->
+<section class="quick-links-section">
+  <div class="quick-links-inner">
+    <div class="quick-links-header">
+      <div class="quick-links-header-left">
+        <div class="section-label-dark">Quick Links</div>
+        <h2 class="section-title-dark">Explore further</h2>
+      </div>
+      <p class="quick-links-desc">
+        Hand-picked resources, docs, and community threads from the past two weeks —
+        curated by the MongoDB developer relations team.
+      </p>
+    </div>
+
+    <div class="quick-links-list">
+
+      <a class="quick-link-item" href="#">
+        <span class="quick-link-num">01</span>
+        <div class="quick-link-content">
+          <span class="quick-link-title">LeafyGreen Design System — Component Library Changelog v14.0</span>
+          <span class="quick-link-sub">docs.mongodb.com · Official documentation</span>
+        </div>
+        <svg class="quick-link-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+
+      <a class="quick-link-item" href="#">
+        <span class="quick-link-num">02</span>
+        <div class="quick-link-content">
+          <span class="quick-link-title">How Figma Variables Map to MongoDB Design Tokens (2026 Guide)</span>
+          <span class="quick-link-sub">community.mongodb.com · Design Engineering Blog</span>
+        </div>
+        <svg class="quick-link-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+
+      <a class="quick-link-item" href="#">
+        <span class="quick-link-num">03</span>
+        <div class="quick-link-content">
+          <span class="quick-link-title">MongoDB World 2026: Design Systems Summit — Session Recordings</span>
+          <span class="quick-link-sub">mongodb.com/events · Conference content now available</span>
+        </div>
+        <svg class="quick-link-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+
+      <a class="quick-link-item" href="#">
+        <span class="quick-link-num">04</span>
+        <div class="quick-link-content">
+          <span class="quick-link-title">Accessibility Audit Report: Making LeafyGreen WCAG 2.2 Compliant</span>
+          <span class="quick-link-sub">github.com/mongodb/leafygreen-ui · Open source update</span>
+        </div>
+        <svg class="quick-link-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+
+      <a class="quick-link-item" href="#">
+        <span class="quick-link-num">05</span>
+        <div class="quick-link-content">
+          <span class="quick-link-title">Storing and Querying Design Tokens with MongoDB Atlas — Tutorial</span>
+          <span class="quick-link-sub">mongodb.com/developer · Step-by-step walkthrough</span>
+        </div>
+        <svg class="quick-link-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ SUBSCRIBE ═══════════════════════════════ -->
+<section class="subscribe-section">
+  <div class="subscribe-inner">
+
+    <div class="subscribe-left">
+      <div class="section-label" style="margin-bottom: 16px;">Newsletter</div>
+      <h2 class="subscribe-headline">
+        Stay ahead of<br>
+        <span class="accent">design systems</span><br>
+        every two weeks
+      </h2>
+      <p class="subscribe-body">
+        Join 18,000+ engineers and designers getting the latest MongoDB developer insights,
+        component updates, and community highlights delivered directly to their inbox.
+      </p>
+
+      <ul class="subscribe-perks">
+        <li class="subscribe-perk">
+          <div class="subscribe-perk-check">
+            <svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          Biweekly deep-dives into MongoDB design patterns and updates
+        </li>
+        <li class="subscribe-perk">
+          <div class="subscribe-perk-check">
+            <svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          Early access to LeafyGreen component previews and RFCs
+        </li>
+        <li class="subscribe-perk">
+          <div class="subscribe-perk-check">
+            <svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          Curated community resources, talks, and case studies
+        </li>
+        <li class="subscribe-perk">
+          <div class="subscribe-perk-check">
+            <svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          Unsubscribe anytime — no spam, ever
+        </li>
+      </ul>
+    </div>
+
+    <div class="subscribe-right">
+      <span class="subscribe-form-label">Free Subscription</span>
+      <p class="subscribe-form-title">Get Issue #25 in your inbox on May 1st</p>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="sub-first">First name</label>
+          <input class="form-input" id="sub-first" type="text" placeholder="Ada">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="sub-last">Last name</label>
+          <input class="form-input" id="sub-last" type="text" placeholder="Lovelace">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="sub-email">Work email</label>
+        <input class="form-input" id="sub-email" type="email" placeholder="ada@company.com">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="sub-role">I'm primarily a…</label>
+        <select class="form-select" id="sub-role">
+          <option value="" disabled selected>Select your role</option>
+          <option>Frontend / UI Engineer</option>
+          <option>Backend Engineer</option>
+          <option>Full-Stack Engineer</option>
+          <option>Product Designer</option>
+          <option>Design System Lead</option>
+          <option>Engineering Manager</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <button class="subscribe-submit" type="button">
+        Subscribe — It's Free
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+      <p class="subscribe-disclaimer">
+        By subscribing you agree to the MongoDB <a href="#" style="color: rgba(0,237,100,0.7); text-decoration: underline;">Privacy Policy</a>.
+        No third-party sharing. Unsubscribe anytime.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ FOOTER ═══════════════════════════════ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+
+      <div>
+        <div class="footer-brand">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="32" height="32" rx="8" fill="#1c2d38"/>
+            <path d="M16 4C16 4 10.5 10.5 10.5 17.5C10.5 20.98 12.91 23.85 16 24.5C19.09 23.85 21.5 20.98 21.5 17.5C21.5 10.5 16 4 16 4Z" fill="#00ed64"/>
+            <path d="M16 24.5V28" stroke="#00ed64" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span class="footer-brand-name">MongoDB</span>
+        </div>
+        <p class="footer-tagline">
+          The developer data platform for modern applications. Build faster, at any scale.
+        </p>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Products</div>
+        <ul class="footer-links">
+          <li><a href="#">Atlas</a></li>
+          <li><a href="#">Enterprise Advanced</a></li>
+          <li><a href="#">Atlas Search</a></li>
+          <li><a href="#">Atlas Vector Search</a></li>
+          <li><a href="#">Atlas Stream Processing</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Resources</div>
+        <ul class="footer-links">
+          <li><a href="#">Documentation</a></li>
+          <li><a href="#">Developer Center</a></li>
+          <li><a href="#">MongoDB University</a></li>
+          <li><a href="#">Community Forums</a></li>
+          <li><a href="#">Newsletter Archive</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Design System</div>
+        <ul class="footer-links">
+          <li><a href="#">LeafyGreen UI</a></li>
+          <li><a href="#">Design Tokens</a></li>
+          <li><a href="#">Figma Library</a></li>
+          <li><a href="#">Contribution Guide</a></li>
+          <li><a href="#">GitHub Repo</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">
+        &copy; 2026 MongoDB, Inc. — Newsletter generated from
+        <a href="https://github.com/VoltAgent/awesome-design-md">awesome-design-md</a>.
+        MongoDB and the MongoDB leaf logo are registered trademarks.
+      </p>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Settings</a>
+        <a href="#">Unsubscribe</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>xAI Newsletter — Issue #24</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #1f2228;
+    --white: #ffffff;
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255,255,255,0.7);
+    --text-muted: rgba(255,255,255,0.5);
+    --text-disabled: rgba(255,255,255,0.3);
+    --border: rgba(255,255,255,0.1);
+    --border-strong: rgba(255,255,255,0.2);
+    --surface: rgba(255,255,255,0.03);
+    --surface-hover: rgba(255,255,255,0.08);
+    --ring-blue: rgb(59,130,246);
+    --font-display: 'Geist Mono', ui-monospace, SFMono-Regular, 'Roboto Mono', Menlo, Monaco, monospace;
+    --font-body: 'Inter', -apple-system, system-ui, sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: var(--bg); }
+  body {
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+  a { color: inherit; text-decoration: none; transition: color .15s, opacity .15s, border-color .2s; }
+
+  /* LAYOUT */
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+
+  /* NAV */
+  .nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(31,34,40,0.85);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 32px;
+  }
+  .brand {
+    display: flex; align-items: baseline; gap: 10px;
+    font-family: var(--font-display); font-weight: 400;
+    letter-spacing: 1.4px; text-transform: uppercase;
+    font-size: 14px; color: var(--white);
+  }
+  .brand-mark {
+    display: inline-block;
+    font-size: 18px; line-height: 1; font-weight: 300;
+  }
+  .brand-divider { color: var(--text-disabled); }
+  .brand-label { color: var(--text-secondary); letter-spacing: 1.4px; }
+  .nav-links { display: flex; gap: 28px; align-items: center; list-style: none; }
+  .nav-links a {
+    font-family: var(--font-display); font-size: 12px;
+    letter-spacing: 1.4px; text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+  .nav-links a:hover { color: var(--text-muted); }
+  .nav-cta {
+    display: inline-block; background: var(--white); color: var(--bg);
+    padding: 10px 18px; font-family: var(--font-display);
+    font-size: 12px; letter-spacing: 1.4px; text-transform: uppercase;
+  }
+  .nav-cta:hover { background: rgba(255,255,255,0.9); }
+
+  /* HERO */
+  .hero {
+    padding: 96px 0 80px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 64px;
+    align-items: center;
+  }
+  .kicker {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--font-display); font-size: 12px;
+    letter-spacing: 1.4px; text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 6px 10px;
+    border: 1px solid var(--border-strong);
+    margin-bottom: 32px;
+  }
+  .kicker-dot {
+    width: 6px; height: 6px; background: var(--white);
+    display: inline-block;
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: 84px;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    margin-bottom: 28px;
+  }
+  .hero h1 .accent { color: var(--text-muted); }
+  .hero p.lede {
+    font-family: var(--font-body);
+    font-size: 18px; line-height: 1.55;
+    color: var(--text-secondary);
+    max-width: 520px;
+    margin-bottom: 36px;
+  }
+  .hero-meta {
+    display: flex; gap: 32px; flex-wrap: wrap;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+  }
+  .hero-meta-item .k {
+    font-family: var(--font-display); font-size: 11px;
+    letter-spacing: 1.4px; text-transform: uppercase;
+    color: var(--text-muted); margin-bottom: 4px;
+  }
+  .hero-meta-item .v {
+    font-family: var(--font-display); font-size: 16px;
+    color: var(--white); font-weight: 400;
+  }
+
+  /* HERO VISUAL (CSS/SVG geometric placeholder) */
+  .hero-visual {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    border: 1px solid var(--border);
+    background:
+      radial-gradient(circle at 70% 30%, rgba(255,255,255,0.06), transparent 55%),
+      linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0));
+    overflow: hidden;
+  }
+  .hero-visual::before {
+    content: "";
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(circle at 60% 50%, black 40%, transparent 85%);
+  }
+  .hero-visual svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .visual-caption {
+    position: absolute; left: 20px; bottom: 20px;
+    font-family: var(--font-display); font-size: 11px;
+    letter-spacing: 1.4px; text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .visual-tag {
+    position: absolute; right: 20px; top: 20px;
+    font-family: var(--font-display); font-size: 11px;
+    letter-spacing: 1.4px; text-transform: uppercase;
+    color: var(--white);
+    border: 1px solid var(--border-strong);
+    padding: 4px 8px;
+  }
+
+  /* SECTION BASE */
+  .section { padding: 96px 0; border-bottom: 1px solid var(--border); }
+  .section-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    margin-bottom: 48px; gap: 24px; flex-wrap: wrap;
+  }
+  .section-label {
+    font-family: var(--font-display); font-size: 12px;
+    letter-spacing: 1.4px; text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .section-title {
+    font-family: var(--font-body); font-weight: 400;
+    font-size: 30px; line-height: 1.2; color: var(--white);
+  }
+  .section-more {
+    font-family: var(--font-display); font-size: 12px;
+    letter-spacing: 1.4px; text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+  .section-more:hover { color: var(--text-muted); }
+
+  /* UPDATES */
+  .updates {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--border);
+  }
+  .update {
+    padding: 32px 28px;
+    border-right: 1px solid var(--border);
+    background: transparent;
+    display: flex; flex-direction: column;
+    min-height: 320px;
+    transition: background .2s;
+  }
+  .update:last-child { border-right: none; }
+  .update:hover { background: var(--surface); }
+  .update-tag {
+    display: inline-block;
+    font-family: var(--font-display); font-size: 11px;
+    letter-spacing: 1.4px; text-transform: uppercase;
+    color: var(--white);
+    border: 1px solid var(--border-strong);
+    padding: 4px 8px;
+    margin-bottom: 24px;
+    align-self: flex-start;
+  }
+  .update h3 {
+    font-family: var(--font-body); font-weight: 400;
+    font-size: 22px; line-height: 1.3;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+  .update p {
+    font-size: 15px; line-height: 1.6;
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+  }
+  .update-footer {
+    margin-top: auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 16px; border-top: 1px solid var(--border);
+  }
+  .update-date {
+    font-family: var(--font-display); font-size: 11px;
+    letter-spacing: 1.4px; text-transform: uppercase;
+    color: var(--text-disabled);
+  }
+  .update-read {
+    font-family: var(--font-display); font-size: 11px;
+    letter-spacing: 1.4px; text-transform: uppercase;
+    color: var(--white);
+  }
+  .update-read:hover { color: var(--text-muted); }
+  .update-read .arrow { display: inline-block; margin-left: 6px; }
+
+  /* QUICK LINKS */
+  .quick-grid {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .quick-link {
+    padding: 36px 24px;
+    border-right: 1px solid var(--border);
+    display: flex; flex-direction: column; justify-content: space-between;
+    min-height: 160px;
+    color: var(--white);
+    position: relative;
+    transition: background .2s;
+  }
+  .quick-link:last-child { border-right: none; }
+  .quick-link:hover { background: var(--surface); }
+  .quick-link .num {
+    font-family: var(--font-display); font-size: 11px;
+    letter-spacing: 1.4px; color: var(--text-disabled);
+  }
+  .quick-link .name {
+    font-family: var(--font-display); font-size: 20px;
+    letter-spacing: 0.02em; text-transform: uppercase;
+    color: var(--white); font-weight: 400;
+  }
+  .quick-link .arrow {
+    position: absolute; right: 20px; top: 32px;
+    font-family: var(--font-display); font-size: 14px;
+    color: var(--text-muted); transition: color .15s, transform .2s;
+  }
+  .quick-link:hover .arrow { color: var(--white); transform: translate(2px, -2px); }
+
+  /* SUBSCRIBE */
+  .subscribe {
+    padding: 120px 0;
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+    background:
+      radial-gradient(circle at 50% 20%, rgba(255,255,255,0.04), transparent 60%);
+  }
+  .subscribe .kicker-center {
+    display: inline-flex; gap: 10px; align-items: center;
+    font-family: var(--font-display); font-size: 12px;
+    letter-spacing: 1.4px; text-transform: uppercase;
+    color: var(--text-muted);
+    border: 1px solid var(--border-strong);
+    padding: 6px 10px; margin-bottom: 32px;
+  }
+  .subscribe h2 {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: 56px; line-height: 1.1;
+    letter-spacing: -0.015em;
+    color: var(--white);
+    max-width: 900px; margin: 0 auto 20px;
+  }
+  .subscribe p {
+    font-size: 17px; line-height: 1.5;
+    color: var(--text-secondary);
+    max-width: 540px; margin: 0 auto 48px;
+  }
+  .sub-form {
+    display: flex;
+    max-width: 560px; margin: 0 auto;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+  }
+  .sub-form input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 15px;
+    padding: 16px 20px;
+    outline: none;
+  }
+  .sub-form input::placeholder { color: var(--text-disabled); }
+  .sub-form input:focus { box-shadow: inset 0 0 0 2px rgba(59,130,246,0.5); }
+  .sub-form button {
+    background: var(--white); color: var(--bg);
+    border: none;
+    padding: 0 28px;
+    font-family: var(--font-display); font-size: 13px;
+    letter-spacing: 1.4px; text-transform: uppercase;
+    cursor: pointer;
+    transition: background .15s;
+  }
+  .sub-form button:hover { background: rgba(255,255,255,0.88); }
+  .sub-note {
+    margin-top: 20px;
+    font-family: var(--font-display); font-size: 11px;
+    letter-spacing: 1.4px; text-transform: uppercase;
+    color: var(--text-disabled);
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 56px 0 40px;
+  }
+  .footer-inner {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 48px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--border);
+  }
+  .foot-brand {
+    font-family: var(--font-display); font-size: 14px;
+    letter-spacing: 1.4px; text-transform: uppercase;
+    color: var(--white); margin-bottom: 16px;
+  }
+  .foot-desc {
+    font-size: 14px; line-height: 1.6;
+    color: var(--text-secondary);
+    max-width: 320px;
+  }
+  .foot-col h5 {
+    font-family: var(--font-display); font-size: 11px;
+    letter-spacing: 1.4px; text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 18px; font-weight: 400;
+  }
+  .foot-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .foot-col a {
+    font-family: var(--font-body); font-size: 14px;
+    color: var(--white);
+  }
+  .foot-col a:hover { color: var(--text-muted); }
+  .foot-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 28px; flex-wrap: wrap; gap: 16px;
+  }
+  .foot-copy {
+    font-family: var(--font-display); font-size: 11px;
+    letter-spacing: 1.4px; text-transform: uppercase;
+    color: var(--text-disabled);
+  }
+  .foot-social { display: flex; gap: 8px; }
+  .soc {
+    width: 36px; height: 36px;
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 1px solid var(--border-strong);
+    color: var(--white);
+    transition: background .15s, border-color .2s;
+  }
+  .soc:hover { background: var(--surface-hover); border-color: rgba(255,255,255,0.35); }
+  .soc svg { width: 15px; height: 15px; fill: currentColor; }
+
+  /* RESPONSIVE */
+  @media (max-width: 980px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+    .hero h1 { font-size: 60px; }
+    .updates { grid-template-columns: 1fr; }
+    .update { border-right: none; border-bottom: 1px solid var(--border); }
+    .quick-grid { grid-template-columns: repeat(2, 1fr); }
+    .quick-link:nth-child(odd) { border-right: 1px solid var(--border); }
+    .quick-link:nth-child(even) { border-right: none; }
+    .quick-link { border-bottom: 1px solid var(--border); }
+    .footer-inner { grid-template-columns: 1fr; gap: 32px; }
+    .subscribe h2 { font-size: 38px; }
+  }
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    .hero { padding: 56px 0 48px; }
+    .hero h1 { font-size: 44px; }
+    .section { padding: 64px 0; }
+    .subscribe { padding: 72px 0; }
+    .sub-form { flex-direction: column; }
+    .sub-form button { padding: 16px; }
+    .quick-grid { grid-template-columns: 1fr; }
+    .quick-link { border-right: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#">
+      <span class="brand-mark">𝕏</span>
+      <span>xAI</span>
+      <span class="brand-divider">/</span>
+      <span class="brand-label">Newsletter</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#updates">Archive</a></li>
+      <li><a href="#links">Quick Links</a></li>
+      <li><a href="#subscribe">Subscribe</a></li>
+    </ul>
+    <a class="nav-cta" href="#subscribe">Subscribe</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <span class="kicker"><span class="kicker-dot"></span> Issue #24 &middot; April 17, 2026</span>
+        <h1>The State of<br>Design Systems<br><span class="accent">in 2026.</span></h1>
+        <p class="lede">A weekly dispatch from the engineering floor — models, tokens, rendering pipelines, and the quiet infrastructure that makes interfaces feel inevitable.</p>
+        <div class="hero-meta">
+          <div class="hero-meta-item">
+            <div class="k">Edition</div>
+            <div class="v">024 / 2026</div>
+          </div>
+          <div class="hero-meta-item">
+            <div class="k">Read time</div>
+            <div class="v">08:24</div>
+          </div>
+          <div class="hero-meta-item">
+            <div class="k">Subscribers</div>
+            <div class="v">47,812</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid meet">
+          <!-- concentric frames -->
+          <g fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1">
+            <rect x="40" y="40" width="320" height="320"/>
+            <rect x="80" y="80" width="240" height="240"/>
+            <rect x="120" y="120" width="160" height="160"/>
+            <rect x="160" y="160" width="80" height="80"/>
+          </g>
+          <!-- diagonals -->
+          <g stroke="rgba(255,255,255,0.08)" stroke-width="1">
+            <line x1="40" y1="40" x2="360" y2="360"/>
+            <line x1="360" y1="40" x2="40" y2="360"/>
+          </g>
+          <!-- circle -->
+          <circle cx="200" cy="200" r="110" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1"/>
+          <circle cx="200" cy="200" r="60" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="1"/>
+          <!-- ticks -->
+          <g fill="rgba(255,255,255,0.5)">
+            <rect x="198" y="30" width="4" height="12"/>
+            <rect x="198" y="358" width="4" height="12"/>
+            <rect x="30" y="198" width="12" height="4"/>
+            <rect x="358" y="198" width="12" height="4"/>
+          </g>
+          <!-- center dot -->
+          <circle cx="200" cy="200" r="3" fill="#ffffff"/>
+          <!-- coordinate labels -->
+          <g font-family="Geist Mono, monospace" font-size="9" fill="rgba(255,255,255,0.35)" letter-spacing="1">
+            <text x="44" y="55">0,0</text>
+            <text x="330" y="55">400,0</text>
+            <text x="44" y="355">0,400</text>
+            <text x="318" y="355">400,400</text>
+          </g>
+        </svg>
+        <span class="visual-tag">FIG. 001</span>
+        <span class="visual-caption">System Map / v2.4</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RECENT UPDATES -->
+<section class="section" id="updates">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-label">01 / Recent Updates</div>
+        <h2 class="section-title">What shipped this week.</h2>
+      </div>
+      <a class="section-more" href="#">View Archive &rarr;</a>
+    </div>
+
+    <div class="updates">
+      <article class="update">
+        <span class="update-tag">Product Launch</span>
+        <h3>Shipping token studio v2</h3>
+        <p>A rebuilt authoring surface for design tokens — multi-brand, multi-theme, fully typed, with a diff-first review workflow baked in.</p>
+        <div class="update-footer">
+          <span class="update-date">APR 15</span>
+          <a class="update-read" href="#">Read<span class="arrow">&rarr;</span></a>
+        </div>
+      </article>
+
+      <article class="update">
+        <span class="update-tag">Engineering</span>
+        <h3>Inside our new rendering pipeline</h3>
+        <p>How we cut first paint by 38% by moving layout resolution off the main thread and adopting a shader-driven compositor for dense data views.</p>
+        <div class="update-footer">
+          <span class="update-date">APR 12</span>
+          <a class="update-read" href="#">Read<span class="arrow">&rarr;</span></a>
+        </div>
+      </article>
+
+      <article class="update">
+        <span class="update-tag">Community</span>
+        <h3>Voices from our monthly meetup</h3>
+        <p>Ten teams, one room, one night. Highlights, takeaways, and a short reading list curated from what practitioners are actually building right now.</p>
+        <div class="update-footer">
+          <span class="update-date">APR 09</span>
+          <a class="update-read" href="#">Read<span class="arrow">&rarr;</span></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- QUICK LINKS -->
+<section class="section" id="links">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-label">02 / Quick Links</div>
+        <h2 class="section-title">Jump to what you need.</h2>
+      </div>
+    </div>
+
+    <div class="quick-grid">
+      <a class="quick-link" href="#">
+        <span class="num">001</span>
+        <span class="name">Documentation</span>
+        <span class="arrow">&#8599;</span>
+      </a>
+      <a class="quick-link" href="#">
+        <span class="num">002</span>
+        <span class="name">Changelog</span>
+        <span class="arrow">&#8599;</span>
+      </a>
+      <a class="quick-link" href="#">
+        <span class="num">003</span>
+        <span class="name">Events</span>
+        <span class="arrow">&#8599;</span>
+      </a>
+      <a class="quick-link" href="#">
+        <span class="num">004</span>
+        <span class="name">Careers</span>
+        <span class="arrow">&#8599;</span>
+      </a>
+      <a class="quick-link" href="#">
+        <span class="num">005</span>
+        <span class="name">RSS</span>
+        <span class="arrow">&#8599;</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- SUBSCRIBE -->
+<section class="subscribe" id="subscribe">
+  <div class="container">
+    <span class="kicker-center"><span class="kicker-dot"></span> Newsletter &middot; Weekly</span>
+    <h2>Get weekly insights<br>delivered to your inbox.</h2>
+    <p>Every Friday. One dispatch from the engineering floor. No filler, no tracking — just the work.</p>
+    <form class="sub-form" onsubmit="event.preventDefault()">
+      <input type="email" placeholder="you@domain.com" aria-label="Email address">
+      <button type="submit">Subscribe</button>
+    </form>
+    <div class="sub-note">47,812 engineers &amp; designers already subscribed</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="foot-brand">𝕏 &nbsp; xAI / Newsletter</div>
+        <p class="foot-desc">A weekly dispatch on infrastructure, interfaces, and the people building both. Published by xAI in San Francisco.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Newsletter</h5>
+        <ul>
+          <li><a href="#">Archive</a></li>
+          <li><a href="#">Subscribe</a></li>
+          <li><a href="#">RSS</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div class="foot-copy">&copy; 2026 xAI Corp. All rights reserved.</div>
+      <div class="foot-social">
+        <a class="soc" href="#" aria-label="Twitter">
+          <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a class="soc" href="#" aria-label="GitHub">
+          <svg viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.6.11.793-.26.793-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.333-1.755-1.333-1.755-1.089-.745.083-.729.083-.729 1.205.085 1.839 1.237 1.839 1.237 1.07 1.833 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.468-2.38 1.236-3.22-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.3 1.23.957-.266 1.983-.398 3.003-.403 1.02.005 2.047.137 3.006.403 2.29-1.552 3.295-1.23 3.295-1.23.655 1.652.243 2.873.12 3.176.77.84 1.233 1.91 1.233 3.22 0 4.61-2.807 5.625-5.48 5.92.43.37.814 1.102.814 2.222 0 1.606-.015 2.898-.015 3.293 0 .32.19.694.8.576C20.565 21.795 24 17.3 24 12 24 5.373 18.627 0 12 0z"/></svg>
+        </a>
+        <a class="soc" href="#" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.852 3.37-1.852 3.602 0 4.267 2.37 4.267 5.455v6.288zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.063 2.063 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

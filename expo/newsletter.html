@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Expo Newsletter — Issue #24 · April 17, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --color-expo-black: #000000;
+    --color-near-black: #1c2024;
+    --color-link-cobalt: #0d74ce;
+    --color-legal-blue: #476cff;
+    --color-preview-purple: #8145b5;
+    --color-cloud-gray: #f0f0f3;
+    --color-pure-white: #ffffff;
+    --color-slate-gray: #60646c;
+    --color-mid-slate: #555860;
+    --color-silver: #b0b4ba;
+    --color-border-lavender: #e0e1e6;
+    --color-input-border: #d9d9e0;
+    --font-body: 'Inter', -apple-system, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --bg-page: var(--color-cloud-gray);
+    --bg-card: var(--color-pure-white);
+    --bg-nav: rgba(240, 240, 243, 0.92);
+    --text-primary: var(--color-near-black);
+    --text-secondary: var(--color-slate-gray);
+    --text-muted: var(--color-silver);
+    --border-color: var(--color-border-lavender);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg-page);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* ─── NAV ─── */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 40px;
+    background: var(--bg-nav);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .nav-brand {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-expo-black);
+    text-decoration: none;
+  }
+
+  .nav-brand-icon {
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-pill-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--color-pure-white);
+    border: 1px solid var(--color-input-border);
+    border-radius: 9999px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-secondary);
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    align-items: center;
+  }
+
+  .nav-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.15s;
+  }
+
+  .nav-links a:hover {
+    color: var(--color-near-black);
+  }
+
+  .nav-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    background: var(--color-pure-white);
+    border: 1px solid var(--color-input-border);
+    border-radius: 9999px;
+    padding: 4px 12px 4px 8px;
+  }
+
+  .nav-status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22c55e;
+    flex-shrink: 0;
+  }
+
+  .nav-cta {
+    background: var(--color-expo-black);
+    color: var(--color-pure-white);
+    padding: 8px 20px;
+    border: none;
+    border-radius: 9999px;
+    font-size: 14px;
+    font-family: var(--font-body);
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: opacity 0.15s;
+  }
+
+  .nav-cta:hover {
+    opacity: 0.85;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 100px 40px 80px;
+  }
+
+  .hero-inner {
+    max-width: 760px;
+  }
+
+  .hero-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .hero-issue-badge {
+    background: var(--color-expo-black);
+    color: var(--color-pure-white);
+    font-size: 12px;
+    font-weight: 600;
+    font-family: var(--font-mono);
+    padding: 4px 12px;
+    border-radius: 9999px;
+    letter-spacing: 0.3px;
+  }
+
+  .hero-date {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+  }
+
+  .hero-separator {
+    width: 1px;
+    height: 14px;
+    background: var(--border-color);
+  }
+
+  .hero h1 {
+    font-size: 64px;
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -3px;
+    color: var(--color-expo-black);
+    margin-bottom: 28px;
+  }
+
+  .hero-intro {
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.55;
+    color: var(--text-secondary);
+    max-width: 640px;
+    margin-bottom: 48px;
+  }
+
+  /* ─── HERO IMAGE PLACEHOLDER ─── */
+  .hero-image-wrap {
+    max-width: 1120px;
+    margin: 0 auto 0;
+    padding: 0 40px;
+  }
+
+  .hero-image-placeholder {
+    width: 100%;
+    height: 480px;
+    background: var(--color-pure-white);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    box-shadow: rgba(0,0,0,0.08) 0px 3px 6px, rgba(0,0,0,0.07) 0px 2px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-image-placeholder::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 39px,
+        rgba(224,225,230,0.4) 39px,
+        rgba(224,225,230,0.4) 40px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 39px,
+        rgba(224,225,230,0.4) 39px,
+        rgba(224,225,230,0.4) 40px
+      );
+    border-radius: 24px;
+  }
+
+  .hero-image-inner {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+  }
+
+  .hero-image-icon {
+    width: 56px;
+    height: 56px;
+    background: var(--color-cloud-gray);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 14px;
+  }
+
+  .hero-image-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+  }
+
+  .hero-image-sublabel {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 4px;
+    opacity: 0.7;
+  }
+
+  /* ─── SECTION DIVIDER ─── */
+  .section-divider {
+    border: none;
+    border-top: 1px solid rgba(224,225,230,0.6);
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+
+  /* ─── SECTION WRAPPER ─── */
+  .section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 96px 40px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    flex-shrink: 0;
+  }
+
+  .section-heading {
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.10;
+    letter-spacing: -1.6px;
+    color: var(--color-expo-black);
+  }
+
+  /* ─── RECENT UPDATES ─── */
+  .updates-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .update-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+
+  .update-card:hover {
+    box-shadow: rgba(0,0,0,0.08) 0px 8px 24px, rgba(0,0,0,0.04) 0px 2px 6px;
+    transform: translateY(-2px);
+  }
+
+  .update-card-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--bg-page);
+    border: 1px solid var(--border-color);
+    border-radius: 9999px;
+    padding: 3px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    font-family: var(--font-mono);
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-bottom: 20px;
+    width: fit-content;
+  }
+
+  .update-card-tag.tag-sdk {
+    color: var(--color-link-cobalt);
+    background: rgba(13,116,206,0.06);
+    border-color: rgba(13,116,206,0.18);
+  }
+
+  .update-card-tag.tag-tools {
+    color: #6e4ef2;
+    background: rgba(110,78,242,0.06);
+    border-color: rgba(110,78,242,0.18);
+  }
+
+  .update-card-tag.tag-community {
+    color: #0a7c4e;
+    background: rgba(10,124,78,0.06);
+    border-color: rgba(10,124,78,0.18);
+  }
+
+  .update-card h3 {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.20;
+    letter-spacing: -0.25px;
+    color: var(--color-near-black);
+    margin-bottom: 12px;
+  }
+
+  .update-card p {
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--text-secondary);
+    flex: 1;
+    margin-bottom: 24px;
+  }
+
+  .update-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+  }
+
+  .update-card-date {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+  }
+
+  .update-card-link {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-link-cobalt);
+    text-decoration: none;
+    transition: gap 0.15s;
+  }
+
+  .update-card-link:hover {
+    gap: 8px;
+  }
+
+  .update-card-link svg {
+    transition: transform 0.15s;
+  }
+
+  .update-card-link:hover svg {
+    transform: translateX(2px);
+  }
+
+  /* ─── QUICK LINKS ─── */
+  .quick-links-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: rgba(0,0,0,0.05) 0px 2px 8px, rgba(0,0,0,0.03) 0px 1px 3px;
+  }
+
+  .quick-link-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 32px;
+    border-bottom: 1px solid var(--border-color);
+    text-decoration: none;
+    transition: background 0.15s;
+  }
+
+  .quick-link-item:last-child {
+    border-bottom: none;
+  }
+
+  .quick-link-item:hover {
+    background: var(--bg-page);
+  }
+
+  .quick-link-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .quick-link-num {
+    font-size: 12px;
+    font-weight: 600;
+    font-family: var(--font-mono);
+    color: var(--text-muted);
+    width: 20px;
+    flex-shrink: 0;
+  }
+
+  .quick-link-content {}
+
+  .quick-link-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-near-black);
+    margin-bottom: 3px;
+  }
+
+  .quick-link-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.4;
+  }
+
+  .quick-link-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .quick-link-type {
+    font-size: 11px;
+    font-weight: 500;
+    font-family: var(--font-mono);
+    color: var(--text-muted);
+    background: var(--bg-page);
+    border: 1px solid var(--border-color);
+    border-radius: 9999px;
+    padding: 2px 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+
+  .quick-link-arrow {
+    color: var(--text-muted);
+    transition: color 0.15s, transform 0.15s;
+  }
+
+  .quick-link-item:hover .quick-link-arrow {
+    color: var(--color-link-cobalt);
+    transform: translateX(3px);
+  }
+
+  /* ─── SUBSCRIBE ─── */
+  .subscribe-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px 96px;
+  }
+
+  .subscribe-card {
+    background: var(--color-expo-black);
+    border-radius: 24px;
+    padding: 72px 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 64px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .subscribe-card::before {
+    content: '';
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.03);
+    pointer-events: none;
+  }
+
+  .subscribe-card::after {
+    content: '';
+    position: absolute;
+    bottom: -80px;
+    right: 120px;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.025);
+    pointer-events: none;
+  }
+
+  .subscribe-copy {
+    flex: 1;
+    position: relative;
+    z-index: 1;
+  }
+
+  .subscribe-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 16px;
+  }
+
+  .subscribe-copy h2 {
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -2px;
+    color: #ffffff;
+    margin-bottom: 16px;
+  }
+
+  .subscribe-copy p {
+    font-size: 16px;
+    line-height: 1.55;
+    color: rgba(255,255,255,0.5);
+    max-width: 420px;
+  }
+
+  .subscribe-form {
+    flex-shrink: 0;
+    width: 360px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .subscribe-input-row {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .subscribe-input {
+    width: 100%;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 10px;
+    padding: 13px 18px;
+    font-size: 15px;
+    font-family: var(--font-body);
+    color: #ffffff;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .subscribe-input::placeholder {
+    color: rgba(255,255,255,0.3);
+  }
+
+  .subscribe-input:focus {
+    border-color: rgba(255,255,255,0.35);
+    background: rgba(255,255,255,0.12);
+  }
+
+  .subscribe-btn {
+    width: 100%;
+    background: #ffffff;
+    color: var(--color-expo-black);
+    border: none;
+    border-radius: 9999px;
+    padding: 13px 24px;
+    font-size: 15px;
+    font-family: var(--font-body);
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.15s, transform 0.15s;
+  }
+
+  .subscribe-btn:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+  }
+
+  .subscribe-disclaimer {
+    font-size: 12px;
+    color: rgba(255,255,255,0.25);
+    margin-top: 12px;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--color-pure-white);
+    border-top: 1px solid var(--border-color);
+  }
+
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 56px 40px 48px;
+  }
+
+  .footer-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 64px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 32px;
+  }
+
+  .footer-brand {
+    flex-shrink: 0;
+  }
+
+  .footer-brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--color-expo-black);
+    letter-spacing: -0.2px;
+    text-decoration: none;
+    margin-bottom: 12px;
+  }
+
+  .footer-brand-desc {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--text-secondary);
+    max-width: 220px;
+  }
+
+  .footer-nav-groups {
+    display: flex;
+    gap: 64px;
+  }
+
+  .footer-nav-group {}
+
+  .footer-nav-title {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--color-near-black);
+    margin-bottom: 16px;
+  }
+
+  .footer-nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    list-style: none;
+  }
+
+  .footer-nav-links a {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+
+  .footer-nav-links a:hover {
+    color: var(--color-near-black);
+  }
+
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .footer-copyright {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .footer-legal-links {
+    display: flex;
+    gap: 24px;
+  }
+
+  .footer-legal-links a {
+    font-size: 13px;
+    color: var(--color-legal-blue);
+    text-decoration: none;
+    transition: opacity 0.15s;
+  }
+
+  .footer-legal-links a:hover {
+    opacity: 0.75;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1024px) {
+    .updates-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .subscribe-card {
+      flex-direction: column;
+      gap: 40px;
+      padding: 56px 48px;
+    }
+    .subscribe-form {
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .nav { padding: 12px 20px; }
+    .nav-links { display: none; }
+    .nav-status { display: none; }
+    .hero { padding: 64px 20px 48px; }
+    .hero h1 { font-size: 36px; letter-spacing: -1.5px; }
+    .hero-intro { font-size: 16px; }
+    .hero-image-wrap { padding: 0 20px; }
+    .hero-image-placeholder { height: 280px; }
+    .section { padding: 64px 20px; }
+    .section-heading { font-size: 28px; letter-spacing: -1px; }
+    .updates-grid { grid-template-columns: 1fr; }
+    .subscribe-section { padding: 0 20px 64px; }
+    .subscribe-card { padding: 40px 28px; }
+    .subscribe-copy h2 { font-size: 28px; letter-spacing: -1px; }
+    .footer-inner { padding: 40px 20px 32px; }
+    .footer-top { flex-direction: column; gap: 40px; }
+    .footer-nav-groups { flex-wrap: wrap; gap: 32px; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .quick-link-item { padding: 18px 20px; }
+    .quick-link-type { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─────────────────── NAV ─────────────────── -->
+<nav class="nav">
+  <div class="nav-left">
+    <a href="#" class="nav-brand">
+      <div class="nav-brand-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2L2 7l10 5 10-5-10-5z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M2 17l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      Expo
+    </a>
+    <div class="nav-pill-label">Newsletter</div>
+  </div>
+
+  <div class="nav-right">
+    <nav class="nav-links">
+      <a href="#">Docs</a>
+      <a href="#">Changelog</a>
+      <a href="#">Blog</a>
+      <a href="#">Community</a>
+    </nav>
+    <div class="nav-status">
+      <span class="nav-status-dot"></span>
+      All Systems Operational
+    </div>
+    <a href="#subscribe" class="nav-cta">Subscribe</a>
+  </div>
+</nav>
+
+<!-- ─────────────────── HERO ─────────────────── -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-meta">
+      <span class="hero-issue-badge">Issue #24</span>
+      <span class="hero-separator"></span>
+      <span class="hero-date">April 17, 2026</span>
+    </div>
+    <h1>The State of Design<br>Systems in 2026</h1>
+    <p class="hero-intro">
+      Design systems have quietly become the most strategic investment in product engineering. This issue explores how leading teams are rethinking component architecture, cross-platform token distribution, and the emerging role of AI in maintaining living style guides at scale.
+    </p>
+  </div>
+</section>
+
+<!-- Hero cover image -->
+<div class="hero-image-wrap">
+  <div class="hero-image-placeholder">
+    <div class="hero-image-inner">
+      <div class="hero-image-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="3" y="3" width="18" height="14" rx="3" stroke="#b0b4ba" stroke-width="1.5"/>
+          <path d="M3 17l5-4 4 3 4-5 5 6" stroke="#b0b4ba" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="8" cy="9" r="1.5" fill="#b0b4ba"/>
+        </svg>
+      </div>
+      <div class="hero-image-label">cover-image.png</div>
+      <div class="hero-image-sublabel">1440 × 640 · Issue #24 Cover</div>
+    </div>
+  </div>
+</div>
+
+<hr class="section-divider" style="margin-top: 80px;">
+
+<!-- ─────────────────── RECENT UPDATES ─────────────────── -->
+<section class="section">
+  <div class="section-header">
+    <span class="section-label">01 / Updates</span>
+    <h2 class="section-heading">Recent Updates</h2>
+  </div>
+
+  <div class="updates-grid">
+
+    <!-- Card 1 -->
+    <div class="update-card">
+      <span class="update-card-tag tag-sdk">
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><circle cx="5" cy="5" r="4" stroke="currentColor" stroke-width="1.2"/><path d="M3 5h4M5 3v4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+        SDK
+      </span>
+      <h3>Expo SDK 53 Released</h3>
+      <p>The latest major release ships with native bridgeless architecture enabled by default, a revamped Camera API with portrait mode support, and significant improvements to the File System module on both iOS and Android.</p>
+      <div class="update-card-footer">
+        <span class="update-card-date">Apr 08, 2026</span>
+        <a href="#" class="update-card-link">
+          Read more
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="update-card">
+      <span class="update-card-tag tag-tools">
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 9L9 1M6 1h3v3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Tooling
+      </span>
+      <h3>Expo Go 3.0 & New Dev Client</h3>
+      <p>Expo Go 3.0 introduces a redesigned app browser experience, faster tunnel connections, and full support for React Native 0.78. The Dev Client now bundles Metro 3 for dramatically faster hot-reload on large monorepos.</p>
+      <div class="update-card-footer">
+        <span class="update-card-date">Mar 25, 2026</span>
+        <a href="#" class="update-card-link">
+          Read more
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="update-card">
+      <span class="update-card-tag tag-community">
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><circle cx="4" cy="3.5" r="1.8" stroke="currentColor" stroke-width="1.1"/><circle cx="7.5" cy="4.5" r="1.4" stroke="currentColor" stroke-width="1.1"/><path d="M1 9c0-1.7 1.3-3 3-3s3 1.3 3 3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+        Community
+      </span>
+      <h3>Design System Survey Results</h3>
+      <p>We surveyed 4,200 Expo developers about design system adoption in 2026. Key findings: 68% now use a shared token layer across web and native, and 41% report AI-assisted component generation in their daily workflow.</p>
+      <div class="update-card-footer">
+        <span class="update-card-date">Mar 12, 2026</span>
+        <a href="#" class="update-card-link">
+          Read more
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ─────────────────── QUICK LINKS ─────────────────── -->
+<section class="section">
+  <div class="section-header">
+    <span class="section-label">02 / Links</span>
+    <h2 class="section-heading">Quick Links</h2>
+  </div>
+
+  <div class="quick-links-list">
+
+    <a href="#" class="quick-link-item">
+      <div class="quick-link-left">
+        <span class="quick-link-num">01</span>
+        <div class="quick-link-content">
+          <div class="quick-link-title">Design Tokens in React Native — The 2026 Guide</div>
+          <div class="quick-link-desc">A comprehensive walkthrough of token pipelines from Figma Variables to StyleDictionary to platform-native outputs.</div>
+        </div>
+      </div>
+      <div class="quick-link-right">
+        <span class="quick-link-type">Guide</span>
+        <svg class="quick-link-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M4 8h8M8 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </a>
+
+    <a href="#" class="quick-link-item">
+      <div class="quick-link-left">
+        <span class="quick-link-num">02</span>
+        <div class="quick-link-content">
+          <div class="quick-link-title">Expo Router v4 File-Based Navigation Deep Dive</div>
+          <div class="quick-link-desc">How the new layout groups and parallel routes unlock complex navigation patterns without boilerplate.</div>
+        </div>
+      </div>
+      <div class="quick-link-right">
+        <span class="quick-link-type">Docs</span>
+        <svg class="quick-link-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M4 8h8M8 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </a>
+
+    <a href="#" class="quick-link-item">
+      <div class="quick-link-left">
+        <span class="quick-link-num">03</span>
+        <div class="quick-link-content">
+          <div class="quick-link-title">EAS Build Profiles: Staging, Production, and Beyond</div>
+          <div class="quick-link-desc">Best practices for structuring your build configuration to support multi-environment CI/CD pipelines.</div>
+        </div>
+      </div>
+      <div class="quick-link-right">
+        <span class="quick-link-type">Tutorial</span>
+        <svg class="quick-link-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M4 8h8M8 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </a>
+
+    <a href="#" class="quick-link-item">
+      <div class="quick-link-left">
+        <span class="quick-link-num">04</span>
+        <div class="quick-link-content">
+          <div class="quick-link-title">React Native Reanimated 4 — What Changed</div>
+          <div class="quick-link-desc">Breaking down the new worklet API, shared value primitives, and how bridgeless mode makes animations smoother than ever.</div>
+        </div>
+      </div>
+      <div class="quick-link-right">
+        <span class="quick-link-type">Article</span>
+        <svg class="quick-link-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M4 8h8M8 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </a>
+
+    <a href="#" class="quick-link-item">
+      <div class="quick-link-left">
+        <span class="quick-link-num">05</span>
+        <div class="quick-link-content">
+          <div class="quick-link-title">Building Accessible Apps with Expo — Checklist 2026</div>
+          <div class="quick-link-desc">An updated accessibility checklist covering VoiceOver, TalkBack, dynamic type, and reduced motion for production Expo apps.</div>
+        </div>
+      </div>
+      <div class="quick-link-right">
+        <span class="quick-link-type">Checklist</span>
+        <svg class="quick-link-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M4 8h8M8 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ─────────────────── SUBSCRIBE ─────────────────── -->
+<div style="height: 96px;"></div>
+<div class="subscribe-section" id="subscribe">
+  <div class="subscribe-card">
+
+    <div class="subscribe-copy">
+      <div class="subscribe-eyebrow">Newsletter · Bi-weekly</div>
+      <h2>Stay ahead of<br>every release.</h2>
+      <p>Get the latest on Expo SDK updates, community highlights, and developer deep-dives delivered straight to your inbox, every two weeks.</p>
+    </div>
+
+    <div class="subscribe-form">
+      <div class="subscribe-input-row">
+        <input
+          class="subscribe-input"
+          type="text"
+          placeholder="Your name"
+          autocomplete="name"
+        />
+        <input
+          class="subscribe-input"
+          type="email"
+          placeholder="your@email.com"
+          autocomplete="email"
+        />
+        <button class="subscribe-btn" type="submit">Subscribe to Newsletter</button>
+      </div>
+      <p class="subscribe-disclaimer">No spam, ever. Unsubscribe at any time. ~8,400 developers already subscribed.</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ─────────────────── FOOTER ─────────────────── -->
+<footer>
+  <div class="footer-inner">
+
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="footer-brand-logo">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L2 7l10 5 10-5-10-5z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2 17l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Expo
+        </a>
+        <p class="footer-brand-desc">The platform for universal React applications. Build once, run everywhere.</p>
+      </div>
+
+      <div class="footer-nav-groups">
+        <div class="footer-nav-group">
+          <div class="footer-nav-title">Product</div>
+          <ul class="footer-nav-links">
+            <li><a href="#">Expo Go</a></li>
+            <li><a href="#">EAS Build</a></li>
+            <li><a href="#">EAS Update</a></li>
+            <li><a href="#">EAS Submit</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-nav-group">
+          <div class="footer-nav-title">Resources</div>
+          <ul class="footer-nav-links">
+            <li><a href="#">Documentation</a></li>
+            <li><a href="#">Changelog</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Status</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-nav-group">
+          <div class="footer-nav-title">Community</div>
+          <ul class="footer-nav-links">
+            <li><a href="#">Discord</a></li>
+            <li><a href="#">GitHub</a></li>
+            <li><a href="#">X / Twitter</a></li>
+            <li><a href="#">Newsletter</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span class="footer-copyright">© 2026 650 Industries, Inc. All rights reserved.</span>
+      <div class="footer-legal-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Preferences</a>
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+</body>
+</html>

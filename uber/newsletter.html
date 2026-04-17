@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uber Design — Issue #24 · April 17, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --color-black: #000000;
+    --color-white: #ffffff;
+    --color-hover-gray: #e2e2e2;
+    --color-hover-light: #f3f3f3;
+    --color-chip-gray: #efefef;
+    --color-body-gray: #4b4b4b;
+    --color-muted-gray: #afafaf;
+    --shadow-card: rgba(0,0,0,0.12) 0px 4px 16px 0px;
+    --shadow-medium: rgba(0,0,0,0.16) 0px 4px 16px 0px;
+    --shadow-float: rgba(0,0,0,0.16) 0px 2px 8px 0px;
+    --font-display: 'DM Sans', system-ui, -apple-system, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --font-body: 'DM Sans', system-ui, -apple-system, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--color-white);
+    color: var(--color-black);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.50;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── NAV ─── */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 40px;
+    background: rgba(255,255,255,0.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--color-chip-gray);
+  }
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .nav-brand-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    background: var(--color-black);
+    border-radius: 8px;
+    color: var(--color-white);
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    flex-shrink: 0;
+  }
+  .nav-brand-name {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--color-black);
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .nav-chip {
+    background: var(--color-chip-gray);
+    color: var(--color-black);
+    padding: 10px 16px;
+    border: none;
+    border-radius: 999px;
+    font-size: 14px;
+    font-family: var(--font-body);
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.15s;
+  }
+  .nav-chip:hover { background: var(--color-hover-gray); }
+  .nav-chip.active {
+    background: var(--color-black);
+    color: var(--color-white);
+  }
+  .nav-subscribe {
+    background: var(--color-black);
+    color: var(--color-white);
+    padding: 10px 20px;
+    border: none;
+    border-radius: 999px;
+    font-size: 14px;
+    font-family: var(--font-body);
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.15s;
+    margin-left: 8px;
+  }
+  .nav-subscribe:hover { background: #222222; }
+
+  /* ─── HERO ─── */
+  .hero {
+    max-width: 1136px;
+    margin: 0 auto;
+    padding: 80px 40px 72px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+  .hero-content {}
+  .hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--color-chip-gray);
+    color: var(--color-black);
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-family: var(--font-body);
+    font-weight: 500;
+    margin-bottom: 24px;
+  }
+  .hero-kicker-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--color-black);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 1.23;
+    color: var(--color-black);
+    margin-bottom: 24px;
+  }
+  .hero-lead {
+    font-family: var(--font-body);
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.55;
+    color: var(--color-body-gray);
+    margin-bottom: 36px;
+    max-width: 480px;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--color-black);
+    color: var(--color-white);
+    padding: 14px 24px;
+    border: none;
+    border-radius: 999px;
+    font-size: 15px;
+    font-family: var(--font-body);
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.15s;
+  }
+  .btn-primary:hover { background: #222222; }
+  .btn-secondary {
+    background: var(--color-white);
+    color: var(--color-black);
+    padding: 14px 24px;
+    border: 1px solid var(--color-black);
+    border-radius: 999px;
+    font-size: 15px;
+    font-family: var(--font-body);
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.15s;
+  }
+  .btn-secondary:hover { background: var(--color-hover-gray); }
+
+  /* Hero Visual — pure CSS geometric composition */
+  .hero-visual {
+    position: relative;
+    height: 400px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--color-black);
+    box-shadow: var(--shadow-medium);
+  }
+  /* Grid of lines */
+  .hero-visual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .hero-visual-inner {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  /* Large circle */
+  .geo-circle-lg {
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border: 1.5px solid rgba(255,255,255,0.18);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  /* Medium circle */
+  .geo-circle-md {
+    position: absolute;
+    width: 170px;
+    height: 170px;
+    border: 1.5px solid rgba(255,255,255,0.28);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  /* Small filled circle (center dot) */
+  .geo-circle-sm {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    background: var(--color-white);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  /* Horizontal divider line */
+  .geo-hline {
+    position: absolute;
+    height: 1px;
+    background: rgba(255,255,255,0.14);
+    left: 0;
+    right: 0;
+    top: 50%;
+  }
+  /* Vertical divider line */
+  .geo-vline {
+    position: absolute;
+    width: 1px;
+    background: rgba(255,255,255,0.14);
+    top: 0;
+    bottom: 0;
+    left: 50%;
+  }
+  /* Corner accents */
+  .geo-corner {
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    border-color: rgba(255,255,255,0.3);
+    border-style: solid;
+  }
+  .geo-corner-tl { top: 20px; left: 20px; border-width: 1.5px 0 0 1.5px; }
+  .geo-corner-tr { top: 20px; right: 20px; border-width: 1.5px 1.5px 0 0; }
+  .geo-corner-bl { bottom: 20px; left: 20px; border-width: 0 0 1.5px 1.5px; }
+  .geo-corner-br { bottom: 20px; right: 20px; border-width: 0 1.5px 1.5px 0; }
+  /* Pill badges floating */
+  .geo-badge {
+    position: absolute;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.7);
+    backdrop-filter: blur(4px);
+  }
+  .geo-badge-1 { top: 36px; left: 32px; }
+  .geo-badge-2 { bottom: 44px; right: 28px; }
+  .geo-badge-3 { top: 50%; right: 28px; transform: translateY(-50%); }
+  /* Stat block inside visual */
+  .geo-stat {
+    position: absolute;
+    bottom: 32px;
+    left: 32px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 14px 20px;
+  }
+  .geo-stat-num {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--color-white);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .geo-stat-label {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.5);
+  }
+  /* Issue label top-right */
+  .geo-issue {
+    position: absolute;
+    top: 32px;
+    right: 32px;
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--color-chip-gray);
+    max-width: 1136px;
+    margin: 0 auto;
+  }
+
+  /* ─── SECTION WRAPPER ─── */
+  .section {
+    max-width: 1136px;
+    margin: 0 auto;
+    padding: 72px 40px;
+  }
+  .section-header {
+    margin-bottom: 40px;
+  }
+  .section-label {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.10em;
+    color: var(--color-muted-gray);
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.22;
+    color: var(--color-black);
+  }
+
+  /* ─── RECENT UPDATES ─── */
+  .updates-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .update-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    gap: 24px;
+    padding: 32px 0;
+    border-bottom: 1px solid var(--color-chip-gray);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .update-item:first-child { border-top: 1px solid var(--color-chip-gray); }
+  .update-item:hover .update-title { text-decoration: underline; }
+  .update-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .update-tag {
+    background: var(--color-chip-gray);
+    color: var(--color-black);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-family: var(--font-body);
+    font-weight: 500;
+  }
+  .update-tag.product { background: var(--color-black); color: var(--color-white); }
+  .update-tag.engineering { background: var(--color-chip-gray); color: var(--color-black); }
+  .update-tag.community { background: var(--color-chip-gray); color: var(--color-black); }
+  .update-date {
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--color-muted-gray);
+  }
+  .update-title {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--color-black);
+    margin-bottom: 8px;
+  }
+  .update-desc {
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.55;
+    color: var(--color-body-gray);
+    max-width: 620px;
+  }
+  .update-arrow {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--color-chip-gray);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 4px;
+    transition: background 0.15s;
+  }
+  .update-item:hover .update-arrow {
+    background: var(--color-black);
+  }
+  .update-item:hover .update-arrow svg path {
+    stroke: var(--color-white);
+  }
+  .update-arrow svg {
+    width: 14px;
+    height: 14px;
+  }
+  .update-arrow svg path {
+    stroke: var(--color-black);
+    stroke-width: 2;
+    fill: none;
+    transition: stroke 0.15s;
+  }
+
+  /* ─── QUICK LINKS ─── */
+  .links-section {
+    background: var(--color-chip-gray);
+  }
+  .links-inner {
+    max-width: 1136px;
+    margin: 0 auto;
+    padding: 56px 40px;
+  }
+  .links-header {
+    margin-bottom: 32px;
+  }
+  .links-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .link-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--color-white);
+    color: var(--color-black);
+    padding: 14px 20px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-family: var(--font-body);
+    font-weight: 500;
+    text-decoration: none;
+    box-shadow: var(--shadow-card);
+    transition: background 0.15s, box-shadow 0.15s;
+  }
+  .link-pill:hover {
+    background: var(--color-black);
+    color: var(--color-white);
+    box-shadow: var(--shadow-medium);
+  }
+  .link-pill:hover .link-pill-icon path {
+    stroke: var(--color-white);
+  }
+  .link-pill-icon {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+  .link-pill-icon path {
+    stroke: var(--color-muted-gray);
+    stroke-width: 1.8;
+    fill: none;
+    transition: stroke 0.15s;
+  }
+
+  /* ─── SUBSCRIBE ─── */
+  .subscribe-section {
+    background: var(--color-black);
+    color: var(--color-white);
+    padding: 96px 40px;
+    text-align: center;
+  }
+  .subscribe-inner {
+    max-width: 560px;
+    margin: 0 auto;
+  }
+  .subscribe-eyebrow {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.10em;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 16px;
+  }
+  .subscribe-title {
+    font-family: var(--font-display);
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.22;
+    color: var(--color-white);
+    margin-bottom: 12px;
+  }
+  .subscribe-sub {
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.55;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 36px;
+  }
+  .subscribe-form {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .subscribe-input {
+    flex: 1;
+    min-width: 220px;
+    max-width: 320px;
+    font-family: var(--font-body);
+    font-size: 15px;
+    padding: 14px 20px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 8px;
+    background: rgba(255,255,255,0.07);
+    color: var(--color-white);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .subscribe-input::placeholder {
+    color: rgba(255,255,255,0.3);
+  }
+  .subscribe-input:focus {
+    border-color: rgba(255,255,255,0.5);
+  }
+  .subscribe-btn {
+    background: var(--color-white);
+    color: var(--color-black);
+    padding: 14px 28px;
+    border: none;
+    border-radius: 999px;
+    font-size: 15px;
+    font-family: var(--font-body);
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s;
+  }
+  .subscribe-btn:hover { background: var(--color-hover-gray); }
+  .subscribe-note {
+    margin-top: 16px;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.25);
+  }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    background: var(--color-black);
+    color: var(--color-white);
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .footer-inner {
+    max-width: 1136px;
+    margin: 0 auto;
+    padding: 56px 40px 40px;
+  }
+  .footer-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 48px;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .footer-brand-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: var(--color-white);
+    border-radius: 8px;
+    color: var(--color-black);
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .footer-brand-name {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--color-white);
+  }
+  .footer-social {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 14px;
+    font-family: var(--font-body);
+    font-weight: 500;
+    transition: background 0.15s, color 0.15s;
+  }
+  .social-link:hover {
+    background: rgba(255,255,255,0.18);
+    color: var(--color-white);
+  }
+  .social-link svg {
+    width: 16px;
+    height: 16px;
+  }
+  .footer-divider {
+    border: none;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    margin-bottom: 24px;
+  }
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .footer-copy {
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--color-muted-gray);
+  }
+  .footer-legal {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .footer-legal a {
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--color-muted-gray);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  .footer-legal a:hover { color: var(--color-white); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .hero {
+      grid-template-columns: 1fr;
+      padding: 64px 24px 56px;
+      gap: 40px;
+    }
+    .hero-title { font-size: 40px; }
+    .hero-visual { height: 280px; }
+    .nav { padding: 14px 24px; }
+    .nav-chip { display: none; }
+    .section { padding: 56px 24px; }
+    .section-title { font-size: 28px; }
+    .links-inner { padding: 48px 24px; }
+    .subscribe-title { font-size: 28px; }
+    .footer-inner { padding: 48px 24px 32px; }
+    .footer-top { flex-direction: column; gap: 24px; }
+  }
+  @media (max-width: 600px) {
+    .hero-title { font-size: 32px; }
+    .update-item { grid-template-columns: 1fr; }
+    .update-arrow { display: none; }
+    .subscribe-form { flex-direction: column; align-items: stretch; }
+    .subscribe-input { max-width: 100%; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════ NAV ═══════════════════════════════ -->
+<nav class="nav">
+  <a href="#" class="nav-brand">
+    <span class="nav-brand-mark">U</span>
+    <span class="nav-brand-name">Uber Design</span>
+  </a>
+  <div class="nav-links">
+    <a href="#" class="nav-chip">Archive</a>
+    <a href="#" class="nav-chip active">Latest Issue</a>
+    <a href="#" class="nav-chip">About</a>
+    <a href="#subscribe" class="nav-subscribe">Subscribe</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════ HERO ═══════════════════════════════ -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-kicker">
+      <span class="hero-kicker-dot"></span>
+      Issue #24 · April 17, 2026
+    </div>
+    <h1 class="hero-title">The State of Design Systems in 2026</h1>
+    <p class="hero-lead">Design systems have crossed a threshold. Teams aren't just shipping components — they're shipping intent, consistency, and trust at scale. This issue maps where the discipline stands today, and where it's heading next.</p>
+    <div class="hero-actions">
+      <a href="#updates" class="btn-primary">Read this issue</a>
+      <a href="#subscribe" class="btn-secondary">Get it weekly</a>
+    </div>
+  </div>
+  <div class="hero-visual" aria-hidden="true">
+    <div class="geo-hline"></div>
+    <div class="geo-vline"></div>
+    <div class="geo-corner geo-corner-tl"></div>
+    <div class="geo-corner geo-corner-tr"></div>
+    <div class="geo-corner geo-corner-bl"></div>
+    <div class="geo-corner geo-corner-br"></div>
+    <div class="geo-circle-lg"></div>
+    <div class="geo-circle-md"></div>
+    <div class="geo-circle-sm"></div>
+    <span class="geo-badge geo-badge-1">Design Tokens v2</span>
+    <span class="geo-badge geo-badge-2">Community · 3.4k members</span>
+    <span class="geo-badge geo-badge-3">Rendering Pipeline</span>
+    <div class="geo-stat">
+      <div class="geo-stat-num">2026</div>
+      <div class="geo-stat-label">Year of system-first design</div>
+    </div>
+    <div class="geo-issue">#24</div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════ RECENT UPDATES ═══════════════════════════════ -->
+<section class="section" id="updates">
+  <div class="section-header">
+    <div class="section-label">Recent Updates</div>
+    <h2 class="section-title">What's new this week</h2>
+  </div>
+  <div class="updates-list">
+
+    <!-- Update 1 -->
+    <article class="update-item">
+      <div class="update-body">
+        <div class="update-meta">
+          <span class="update-tag product">Product launch</span>
+          <span class="update-date">Apr 17, 2026</span>
+        </div>
+        <h3 class="update-title">Shipping token studio v2</h3>
+        <p class="update-desc">We redesigned our token pipeline from scratch. Token Studio v2 brings multi-mode theming, automated alias resolution, and direct Figma Variables sync — cutting token-to-production time by more than half. Here's how we built it and what we learned.</p>
+      </div>
+      <div class="update-arrow" aria-hidden="true">
+        <svg viewBox="0 0 14 14" fill="none">
+          <path d="M3 7h8M7 3l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </article>
+
+    <!-- Update 2 -->
+    <article class="update-item">
+      <div class="update-body">
+        <div class="update-meta">
+          <span class="update-tag engineering">Engineering</span>
+          <span class="update-date">Apr 14, 2026</span>
+        </div>
+        <h3 class="update-title">Inside our new rendering pipeline</h3>
+        <p class="update-desc">Our previous renderer hit a ceiling at 400 concurrent components. The new pipeline, built on a server-driven architecture, scales to tens of thousands with no client-side overhead. An inside look at the tradeoffs, the architecture decisions, and the surprising wins.</p>
+      </div>
+      <div class="update-arrow" aria-hidden="true">
+        <svg viewBox="0 0 14 14" fill="none">
+          <path d="M3 7h8M7 3l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </article>
+
+    <!-- Update 3 -->
+    <article class="update-item">
+      <div class="update-body">
+        <div class="update-meta">
+          <span class="update-tag community">Community</span>
+          <span class="update-date">Apr 10, 2026</span>
+        </div>
+        <h3 class="update-title">Voices from our monthly meetup</h3>
+        <p class="update-desc">Over 340 designers and engineers joined our April meetup — our biggest yet. We heard from teams at five different companies about how they govern their systems, resolve component conflicts, and keep cross-functional alignment without slowing down shipping velocity.</p>
+      </div>
+      <div class="update-arrow" aria-hidden="true">
+        <svg viewBox="0 0 14 14" fill="none">
+          <path d="M3 7h8M7 3l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════ QUICK LINKS ═══════════════════════════════ -->
+<div class="links-section">
+  <div class="links-inner">
+    <div class="links-header">
+      <div class="section-label" style="color: var(--color-muted-gray);">Quick Links</div>
+      <h2 class="section-title" style="font-size:24px;">Everything you need</h2>
+    </div>
+    <div class="links-grid">
+      <a href="#" class="link-pill">
+        <svg class="link-pill-icon" viewBox="0 0 14 14">
+          <path d="M2 2h10v10H2zM5 2v10M2 6h10" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Documentation
+      </a>
+      <a href="#" class="link-pill">
+        <svg class="link-pill-icon" viewBox="0 0 14 14">
+          <path d="M7 1v6M4 5l3 2 3-2M2 10h10" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Changelog
+      </a>
+      <a href="#" class="link-pill">
+        <svg class="link-pill-icon" viewBox="0 0 14 14">
+          <path d="M7 1a6 6 0 1 0 0 12A6 6 0 0 0 7 1zM7 4v3l2 2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Events
+      </a>
+      <a href="#" class="link-pill">
+        <svg class="link-pill-icon" viewBox="0 0 14 14">
+          <path d="M2 10V5l5-4 5 4v5a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Careers
+      </a>
+      <a href="#" class="link-pill">
+        <svg class="link-pill-icon" viewBox="0 0 14 14">
+          <path d="M1 3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V3zM5 6v5M9 6v5M3 11h8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        RSS Feed
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ SUBSCRIBE ═══════════════════════════════ -->
+<section class="subscribe-section" id="subscribe">
+  <div class="subscribe-inner">
+    <div class="subscribe-eyebrow">Newsletter</div>
+    <h2 class="subscribe-title">Get weekly insights delivered to your inbox</h2>
+    <p class="subscribe-sub">Every Thursday — one curated deep-dive on design systems, tokens, tooling, and the craft of building at scale. No noise, no filler.</p>
+    <form class="subscribe-form" onsubmit="return false;">
+      <input
+        type="email"
+        class="subscribe-input"
+        placeholder="your@email.com"
+        autocomplete="email"
+        aria-label="Email address"
+      >
+      <button type="submit" class="subscribe-btn">Subscribe</button>
+    </form>
+    <p class="subscribe-note">Unsubscribe at any time. No spam, ever.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ FOOTER ═══════════════════════════════ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="footer-brand-mark">U</span>
+        <span class="footer-brand-name">Uber Design</span>
+      </div>
+      <div class="footer-social">
+        <!-- Twitter / X -->
+        <a href="#" class="social-link" aria-label="Twitter">
+          <svg viewBox="0 0 16 16" fill="currentColor">
+            <path d="M12.6 2H14.9L9.9 7.7 15.8 14h-4.5l-3.6-4.8L3.6 14H1.3l5.3-6.1L1 2h4.6l3.3 4.4L12.6 2zm-.8 10.8h1.3L4.2 3.3H2.8l9 9.5z"/>
+          </svg>
+        </a>
+        <!-- GitHub -->
+        <a href="#" class="social-link" aria-label="GitHub">
+          <svg viewBox="0 0 16 16" fill="currentColor">
+            <path d="M8 1a7 7 0 0 0-2.21 13.64c.35.065.48-.15.48-.34v-1.19c-1.946.423-2.354-.942-2.354-.942-.318-.808-.777-1.023-.777-1.023-.635-.434.048-.425.048-.425.702.049 1.072.72 1.072.72.624 1.07 1.636.76 2.036.582.063-.452.244-.76.444-.934-1.554-.177-3.188-.777-3.188-3.454 0-.763.273-1.387.72-1.876-.072-.177-.312-.887.068-1.849 0 0 .587-.188 1.923.716A6.7 6.7 0 0 1 8 5.048a6.7 6.7 0 0 1 1.755.236c1.334-.904 1.921-.716 1.921-.716.38.962.14 1.672.068 1.849.448.489.72 1.113.72 1.876 0 2.684-1.637 3.275-3.196 3.448.251.217.474.645.474 1.3v1.927c0 .19.13.41.485.34A7 7 0 0 0 8 1z"/>
+          </svg>
+        </a>
+        <!-- LinkedIn -->
+        <a href="#" class="social-link" aria-label="LinkedIn">
+          <svg viewBox="0 0 16 16" fill="currentColor">
+            <path d="M1.5 3.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm-1 1.5h2v10h-2V5zm4.5 0h1.9v1.4h.027C7.265 5.594 8.39 4.9 9.8 4.9c2.07 0 3.2 1.36 3.2 3.13V15h-2V8.5c0-.87-.31-1.5-1.11-1.5-.9 0-1.44.61-1.44 1.47V15h-2V5z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+    <hr class="footer-divider">
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2026 Uber Technologies, Inc. Uber Design Newsletter.</span>
+      <nav class="footer-legal">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Unsubscribe</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

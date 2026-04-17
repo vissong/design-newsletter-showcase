@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BMW Design Systems Newsletter — Issue #24</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --white:      #ffffff;
+    --black:      #262626;
+    --bmw-blue:   #1c69d4;
+    --focus-blue: #0653b6;
+    --meta:       #757575;
+    --silver:     #bbbbbb;
+    --dark:       #1a1a1a;
+    --divider:    #e0e0e0;
+    --font:       'Inter', Helvetica, Arial, sans-serif;
+  }
+
+  *, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--white);
+    color: var(--black);
+    font-family: var(--font);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.15;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* ─── HEADER / NAV ─────────────────────────────────────── */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--dark);
+    border-bottom: 1px solid #2e2e2e;
+  }
+
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  /* BMW roundel — pure CSS */
+  .bmw-roundel {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid var(--silver);
+    background: var(--dark);
+    position: relative;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .bmw-roundel::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%;
+    width: 50%; height: 50%;
+    background: var(--bmw-blue);
+    border-bottom-left-radius: 0;
+  }
+  .bmw-roundel::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 50%; height: 50%;
+    background: var(--bmw-blue);
+    border-top-right-radius: 0;
+  }
+  /* cross dividers */
+  .roundel-h {
+    position: absolute;
+    top: 50%; left: 0;
+    width: 100%; height: 2px;
+    background: var(--dark);
+    transform: translateY(-50%);
+    z-index: 2;
+  }
+  .roundel-v {
+    position: absolute;
+    top: 0; left: 50%;
+    width: 2px; height: 100%;
+    background: var(--dark);
+    transform: translateX(-50%);
+    z-index: 2;
+  }
+
+  .brand-name {
+    font-size: 13px;
+    font-weight: 900;
+    color: var(--white);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    line-height: 1.30;
+  }
+
+  .header-nav {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .header-nav a {
+    font-size: 14px;
+    font-weight: 900;
+    color: var(--silver);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    line-height: 1.30;
+    transition: color 0.12s;
+  }
+
+  .header-nav a:hover { color: var(--white); }
+
+  .header-nav .nav-active { color: var(--white); }
+
+  .header-subscribe {
+    display: inline-block;
+    background: var(--bmw-blue);
+    color: var(--white);
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: none;
+    cursor: pointer;
+    border-radius: 0;
+    white-space: nowrap;
+    transition: background 0.12s;
+    flex-shrink: 0;
+  }
+
+  .header-subscribe:hover { background: var(--focus-blue); }
+
+  /* ─── HERO ─────────────────────────────────────────────── */
+  .hero {
+    background: var(--dark);
+    color: var(--white);
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .hero-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .hero-content { position: relative; }
+
+  .hero-kicker {
+    font-size: 12px;
+    font-weight: 900;
+    color: var(--bmw-blue);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    line-height: 1.30;
+    margin-bottom: 20px;
+  }
+
+  .hero-title {
+    font-size: 56px;
+    font-weight: 300;
+    line-height: 1.20;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 24px;
+    letter-spacing: -0.5px;
+  }
+
+  .hero-lead {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.60;
+    color: var(--silver);
+    max-width: 480px;
+    margin-bottom: 40px;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--bmw-blue);
+    color: var(--white);
+    padding: 14px 28px;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: none;
+    cursor: pointer;
+    border-radius: 0;
+    transition: background 0.12s;
+  }
+
+  .btn-primary:hover { background: var(--focus-blue); }
+
+  .btn-ghost {
+    display: inline-block;
+    background: transparent;
+    color: var(--white);
+    padding: 13px 28px;
+    font-size: 14px;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: 1px solid var(--white);
+    cursor: pointer;
+    border-radius: 0;
+    transition: border-color 0.12s, color 0.12s;
+  }
+
+  .btn-ghost:hover { border-color: var(--silver); color: var(--silver); }
+
+  /* geometric hero visual */
+  .hero-visual {
+    position: relative;
+    height: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-geo {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* large gradient rectangle — precision engineering made visual */
+  .geo-rect-main {
+    position: absolute;
+    top: 40px; right: 0;
+    width: 320px; height: 260px;
+    background: linear-gradient(145deg, #1c3a60 0%, #0d1f35 60%, #1a1a1a 100%);
+    border-left: 3px solid var(--bmw-blue);
+  }
+
+  .geo-rect-accent {
+    position: absolute;
+    bottom: 60px; left: 20px;
+    width: 200px; height: 140px;
+    background: linear-gradient(135deg, #0e2a4a 0%, #1c3a60 100%);
+    border-top: 2px solid var(--bmw-blue);
+    border-right: 1px solid #2a4a70;
+  }
+
+  .geo-line-h {
+    position: absolute;
+    top: 50%; left: 0;
+    width: 100%; height: 1px;
+    background: linear-gradient(90deg, transparent 0%, #2a4a70 30%, var(--bmw-blue) 60%, transparent 100%);
+    transform: translateY(-50%);
+  }
+
+  .geo-line-v {
+    position: absolute;
+    top: 0; left: 55%;
+    width: 1px; height: 100%;
+    background: linear-gradient(180deg, transparent 0%, #2a4a70 40%, var(--bmw-blue) 70%, transparent 100%);
+  }
+
+  .geo-dot {
+    position: absolute;
+    width: 6px; height: 6px;
+    background: var(--bmw-blue);
+    top: calc(50% - 3px);
+    left: calc(55% - 3px);
+  }
+
+  /* small detail marks */
+  .geo-mark-1 {
+    position: absolute;
+    top: 40px; right: 0;
+    width: 32px; height: 3px;
+    background: var(--bmw-blue);
+  }
+  .geo-mark-2 {
+    position: absolute;
+    bottom: 60px; left: 20px;
+    width: 3px; height: 24px;
+    background: var(--bmw-blue);
+  }
+
+  .hero-issue-badge {
+    position: absolute;
+    bottom: 0; right: 0;
+    background: var(--bmw-blue);
+    color: var(--white);
+    padding: 16px 20px;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    line-height: 1.30;
+  }
+
+  .hero-issue-badge span {
+    display: block;
+    font-size: 28px;
+    font-weight: 300;
+    letter-spacing: 0;
+    line-height: 1.15;
+  }
+
+  /* ─── RECENT UPDATES ────────────────────────────────────── */
+  .updates-section {
+    padding: 80px 40px;
+    border-bottom: 1px solid var(--divider);
+  }
+
+  .updates-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-eyebrow {
+    font-size: 11px;
+    font-weight: 900;
+    color: var(--meta);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    line-height: 1.30;
+    margin-bottom: 8px;
+  }
+
+  .section-heading {
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 1.30;
+    color: var(--black);
+    margin-bottom: 48px;
+  }
+
+  .updates-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--divider);
+    border: 1px solid var(--divider);
+  }
+
+  .update-card {
+    background: var(--white);
+    padding: 40px 32px;
+    position: relative;
+    transition: background 0.15s;
+  }
+
+  .update-card:hover { background: #fafafa; }
+
+  .update-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    line-height: 1.30;
+    padding: 4px 10px;
+    margin-bottom: 20px;
+    border-radius: 0;
+  }
+
+  .tag-product {
+    background: var(--bmw-blue);
+    color: var(--white);
+  }
+
+  .tag-engineering {
+    background: var(--black);
+    color: var(--white);
+  }
+
+  .tag-community {
+    background: transparent;
+    color: var(--black);
+    border: 1px solid var(--black);
+  }
+
+  .update-title {
+    font-size: 22px;
+    font-weight: 300;
+    line-height: 1.30;
+    color: var(--black);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    letter-spacing: -0.2px;
+  }
+
+  .update-desc {
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.55;
+    color: var(--meta);
+    margin-bottom: 32px;
+  }
+
+  .update-link {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--bmw-blue);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .update-link::after {
+    content: '→';
+    font-size: 14px;
+    transition: transform 0.12s;
+  }
+
+  .update-link:hover::after { transform: translateX(4px); }
+
+  .update-meta {
+    position: absolute;
+    bottom: 40px; right: 32px;
+    font-size: 11px;
+    color: var(--silver);
+    font-weight: 400;
+  }
+
+  /* ─── QUICK LINKS ───────────────────────────────────────── */
+  .quicklinks-section {
+    background: var(--dark);
+    padding: 64px 40px;
+    border-bottom: 1px solid #2a2a2a;
+  }
+
+  .quicklinks-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .quicklinks-label {
+    font-size: 11px;
+    font-weight: 900;
+    color: var(--meta);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    white-space: nowrap;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+
+  .quicklinks-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    list-style: none;
+  }
+
+  .quicklinks-list li {
+    border-right: 1px solid #333;
+  }
+
+  .quicklinks-list li:last-child { border-right: none; }
+
+  .quicklinks-list a {
+    display: block;
+    padding: 16px 32px;
+    font-size: 15px;
+    font-weight: 900;
+    color: var(--silver);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    line-height: 1.30;
+    transition: color 0.12s;
+    white-space: nowrap;
+  }
+
+  .quicklinks-list a:hover { color: var(--white); }
+
+  .quicklinks-list a span {
+    display: block;
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--meta);
+    text-transform: none;
+    letter-spacing: 0;
+    margin-top: 4px;
+  }
+
+  /* ─── SUBSCRIBE MODULE ──────────────────────────────────── */
+  .subscribe-section {
+    padding: 100px 40px;
+    background: var(--white);
+    border-bottom: 1px solid var(--divider);
+  }
+
+  .subscribe-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .subscribe-copy { }
+
+  .subscribe-eyebrow {
+    font-size: 11px;
+    font-weight: 900;
+    color: var(--bmw-blue);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    line-height: 1.30;
+    margin-bottom: 16px;
+  }
+
+  .subscribe-heading {
+    font-size: 40px;
+    font-weight: 300;
+    line-height: 1.25;
+    text-transform: uppercase;
+    color: var(--black);
+    margin-bottom: 20px;
+    letter-spacing: -0.3px;
+  }
+
+  .subscribe-desc {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.55;
+    color: var(--meta);
+  }
+
+  .subscribe-form { }
+
+  .form-row {
+    display: flex;
+    gap: 0;
+    margin-bottom: 16px;
+  }
+
+  .form-input {
+    flex: 1;
+    background: var(--white);
+    color: var(--black);
+    border: 1px solid var(--silver);
+    border-right: none;
+    padding: 14px 16px;
+    font-family: var(--font);
+    font-size: 16px;
+    font-weight: 400;
+    outline: none;
+    border-radius: 0;
+    line-height: 1.15;
+    transition: border-color 0.12s;
+  }
+
+  .form-input::placeholder { color: var(--silver); }
+
+  .form-input:focus {
+    border-color: var(--focus-blue);
+    box-shadow: inset 0 0 0 1px var(--focus-blue);
+    z-index: 1;
+  }
+
+  .form-submit {
+    display: inline-block;
+    background: var(--bmw-blue);
+    color: var(--white);
+    padding: 14px 28px;
+    font-family: var(--font);
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: 1px solid var(--bmw-blue);
+    cursor: pointer;
+    border-radius: 0;
+    white-space: nowrap;
+    transition: background 0.12s, border-color 0.12s;
+  }
+
+  .form-submit:hover {
+    background: var(--focus-blue);
+    border-color: var(--focus-blue);
+  }
+
+  .form-note {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--silver);
+    line-height: 1.50;
+  }
+
+  /* frequency pills */
+  .form-meta {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 32px;
+  }
+
+  .form-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--meta);
+  }
+
+  .form-meta-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--bmw-blue);
+    flex-shrink: 0;
+  }
+
+  /* ─── FOOTER ────────────────────────────────────────────── */
+  .site-footer {
+    background: var(--dark);
+    padding: 56px 40px 32px;
+    color: var(--silver);
+  }
+
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 40px;
+    align-items: start;
+    padding-bottom: 40px;
+    border-bottom: 1px solid #2e2e2e;
+    margin-bottom: 32px;
+  }
+
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .footer-brand-name {
+    font-size: 13px;
+    font-weight: 900;
+    color: var(--white);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .footer-tagline {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--meta);
+    line-height: 1.55;
+    max-width: 360px;
+  }
+
+  .footer-social {
+    display: flex;
+    gap: 0;
+    list-style: none;
+  }
+
+  .footer-social li { border-left: 1px solid #2e2e2e; }
+  .footer-social li:first-child { border-left: none; }
+
+  .footer-social a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 20px;
+    gap: 6px;
+    color: var(--meta);
+    font-size: 11px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: color 0.12s;
+    min-width: 72px;
+  }
+
+  .footer-social a:hover { color: var(--white); }
+
+  /* social icons — inline SVG via css content (we use simple text glyphs) */
+  .social-icon {
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .footer-copy {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--meta);
+    line-height: 1.30;
+  }
+
+  .footer-copy strong {
+    color: var(--silver);
+    font-weight: 700;
+  }
+
+  .footer-legal {
+    display: flex;
+    gap: 24px;
+    list-style: none;
+  }
+
+  .footer-legal a {
+    font-size: 12px;
+    color: var(--meta);
+    transition: color 0.12s;
+  }
+
+  .footer-legal a:hover { color: var(--silver); }
+
+  /* ─── RESPONSIVE ────────────────────────────────────────── */
+  @media (max-width: 1024px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 48px; padding: 60px 32px; }
+    .hero-visual { height: 280px; }
+    .hero-title { font-size: 40px; }
+    .updates-grid { grid-template-columns: 1fr; gap: 1px; }
+    .subscribe-inner { grid-template-columns: 1fr; gap: 48px; }
+    .quicklinks-inner { grid-template-columns: 1fr; gap: 24px; }
+    .quicklinks-label { writing-mode: horizontal-tb; transform: none; }
+    .footer-top { grid-template-columns: 1fr; }
+    .footer-social { flex-wrap: wrap; }
+  }
+
+  @media (max-width: 768px) {
+    .header-inner { padding: 0 20px; }
+    .header-nav { display: none; }
+    .hero-inner { padding: 48px 20px; }
+    .hero-title { font-size: 32px; }
+    .updates-section,
+    .quicklinks-section,
+    .subscribe-section { padding: 60px 20px; }
+    .update-card { padding: 28px 20px; }
+    .subscribe-heading { font-size: 28px; }
+    .form-row { flex-direction: column; }
+    .form-input { border-right: 1px solid var(--silver); }
+    .footer-inner { padding: 0; }
+    .site-footer { padding: 48px 20px 24px; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .quicklinks-list a { padding: 12px 16px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════ HEADER ═══════════════════════ -->
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#">
+      <div class="bmw-roundel">
+        <div class="roundel-h"></div>
+        <div class="roundel-v"></div>
+      </div>
+      <span class="brand-name">BMW Design Systems</span>
+    </a>
+    <nav>
+      <ul class="header-nav">
+        <li><a href="#" class="nav-active">Newsletter</a></li>
+        <li><a href="#">Archive</a></li>
+        <li><a href="#">Subscribe</a></li>
+      </ul>
+    </nav>
+    <a class="header-subscribe" href="#subscribe">Subscribe Free</a>
+  </div>
+</header>
+
+<!-- ═══════════════════════ HERO ═══════════════════════ -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-kicker">Issue #24 &nbsp;·&nbsp; April 17, 2026</div>
+      <h1 class="hero-title">The State of<br>Design Systems<br>in 2026</h1>
+      <p class="hero-lead">
+        Tokens, tooling, and team culture converge in ways we didn't predict.
+        Our fourth annual industry survey reveals the patterns that are reshaping
+        how product teams build at scale — and the cracks that remain.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#updates">Read Now</a>
+        <a class="btn-ghost" href="#">Share Issue</a>
+      </div>
+    </div>
+
+    <!-- geometric visual — no external images -->
+    <div class="hero-visual">
+      <div class="hero-geo">
+        <div class="geo-rect-main"></div>
+        <div class="geo-rect-accent"></div>
+        <div class="geo-line-h"></div>
+        <div class="geo-line-v"></div>
+        <div class="geo-dot"></div>
+        <div class="geo-mark-1"></div>
+        <div class="geo-mark-2"></div>
+      </div>
+      <div class="hero-issue-badge">
+        <span>#24</span>
+        Weekly Issue
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ RECENT UPDATES ═══════════════════════ -->
+<section class="updates-section" id="updates">
+  <div class="updates-inner">
+    <div class="section-eyebrow">Recent Updates</div>
+    <h2 class="section-heading">What Shipped This Week</h2>
+
+    <div class="updates-grid">
+
+      <!-- Card 1 — Product -->
+      <article class="update-card">
+        <div class="update-tag tag-product">Product Launch</div>
+        <h3 class="update-title">Shipping Token Studio v2</h3>
+        <p class="update-desc">
+          After 14 months of internal testing across five product lines, Token Studio v2
+          lands with multi-brand theming support, a new resolver engine, and first-class
+          Figma Variables sync. Breaking changes are documented; migration takes under an hour.
+        </p>
+        <a class="update-link" href="#">Read the release notes</a>
+        <div class="update-meta">Apr 15</div>
+      </article>
+
+      <!-- Card 2 — Engineering -->
+      <article class="update-card">
+        <div class="update-tag tag-engineering">Engineering</div>
+        <h3 class="update-title">Inside Our New Rendering Pipeline</h3>
+        <p class="update-desc">
+          We rebuilt the component rendering stack from scratch — replacing the legacy
+          render loop with a deterministic diffing model that halves hydration time on
+          first load. Here's what we learned, what broke, and how we shipped it safely.
+        </p>
+        <a class="update-link" href="#">Deep dive the architecture</a>
+        <div class="update-meta">Apr 14</div>
+      </article>
+
+      <!-- Card 3 — Community -->
+      <article class="update-card">
+        <div class="update-tag tag-community">Community</div>
+        <h3 class="update-title">Voices From Our Monthly Meetup</h3>
+        <p class="update-desc">
+          86 practitioners joined our April meetup to debate governance models, share
+          adoption playbooks, and demo real-world token architectures. We compiled the
+          top insights and the five questions the community still can't agree on.
+        </p>
+        <a class="update-link" href="#">See the recap</a>
+        <div class="update-meta">Apr 12</div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ QUICK LINKS ═══════════════════════ -->
+<section class="quicklinks-section">
+  <div class="quicklinks-inner">
+    <div class="quicklinks-label">Quick Links</div>
+    <ul class="quicklinks-list">
+      <li>
+        <a href="#">
+          Documentation
+          <span>Full component library</span>
+        </a>
+      </li>
+      <li>
+        <a href="#">
+          Changelog
+          <span>What's new each release</span>
+        </a>
+      </li>
+      <li>
+        <a href="#">
+          Events
+          <span>Upcoming meetups &amp; talks</span>
+        </a>
+      </li>
+      <li>
+        <a href="#">
+          Careers
+          <span>Open design system roles</span>
+        </a>
+      </li>
+      <li>
+        <a href="#">
+          RSS Feed
+          <span>Subscribe via RSS</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════════════════ SUBSCRIBE ═══════════════════════ -->
+<section class="subscribe-section" id="subscribe">
+  <div class="subscribe-inner">
+    <div class="subscribe-copy">
+      <div class="subscribe-eyebrow">Newsletter</div>
+      <h2 class="subscribe-heading">Get Weekly Insights<br>Delivered to Your Inbox</h2>
+      <p class="subscribe-desc">
+        Every Friday — curated updates on tokens, tooling, governance, and the people
+        shaping design systems at scale. No noise. No sponsorship.
+        Just the signal that matters.
+      </p>
+    </div>
+
+    <div class="subscribe-form">
+      <div class="form-meta">
+        <div class="form-meta-item">
+          <div class="form-meta-dot"></div>
+          Weekly cadence
+        </div>
+        <div class="form-meta-item">
+          <div class="form-meta-dot"></div>
+          No spam, ever
+        </div>
+        <div class="form-meta-item">
+          <div class="form-meta-dot"></div>
+          Unsubscribe anytime
+        </div>
+      </div>
+
+      <form onsubmit="return false;">
+        <div class="form-row">
+          <input
+            class="form-input"
+            type="email"
+            placeholder="your@email.com"
+            aria-label="Email address"
+          >
+          <button class="form-submit" type="submit">Subscribe</button>
+        </div>
+      </form>
+      <p class="form-note">
+        Joining 4,200+ designers and engineers who read the BMW Design Systems Newsletter.
+        Your data is never shared.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ FOOTER ═══════════════════════ -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">
+          <div class="bmw-roundel">
+            <div class="roundel-h"></div>
+            <div class="roundel-v"></div>
+          </div>
+          <span class="footer-brand-name">BMW Design Systems</span>
+        </div>
+        <p class="footer-tagline">
+          Precision. Performance. Every pixel engineered.<br>
+          The official newsletter of the BMW Design Systems team.
+        </p>
+      </div>
+
+      <ul class="footer-social">
+        <li>
+          <a href="#" aria-label="Twitter">
+            <div class="social-icon">
+              <!-- Twitter / X icon SVG inline -->
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.747l7.737-8.833L1.25 2.25h7.048l4.258 5.632L18.244 2.25Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z" fill="currentColor"/>
+              </svg>
+            </div>
+            Twitter
+          </a>
+        </li>
+        <li>
+          <a href="#" aria-label="GitHub">
+            <div class="social-icon">
+              <!-- GitHub icon SVG inline -->
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.604-3.369-1.341-3.369-1.341-.454-1.154-1.11-1.462-1.11-1.462-.908-.620.069-.608.069-.608 1.003.070 1.531 1.030 1.531 1.030.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.087.636-1.337-2.22-.253-4.555-1.110-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0 1 12 6.836c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.579.688.481C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10Z" fill="currentColor"/>
+              </svg>
+            </div>
+            GitHub
+          </a>
+        </li>
+        <li>
+          <a href="#" aria-label="LinkedIn">
+            <div class="social-icon">
+              <!-- LinkedIn icon SVG inline -->
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286ZM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065Zm1.782 13.019H3.555V9h3.564v11.452ZM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003Z" fill="currentColor"/>
+              </svg>
+            </div>
+            LinkedIn
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">
+        <strong>BMW Design Systems Newsletter</strong> &nbsp;·&nbsp; &copy; 2026 BMW AG. All rights reserved.
+      </p>
+      <ul class="footer-legal">
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Imprint</a></li>
+        <li><a href="#">Unsubscribe</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SpaceX Design · Newsletter</title>
+<style>
+  :root {
+    --black: #000000;
+    --spectral: #f0f0fa;
+    --ghost-bg: rgba(240, 240, 250, 0.1);
+    --ghost-border: rgba(240, 240, 250, 0.35);
+    --ghost-hover: rgba(240, 240, 250, 0.2);
+    --overlay: rgba(0, 0, 0, 0.5);
+    --dim: rgba(240, 240, 250, 0.5);
+    --dimmer: rgba(240, 240, 250, 0.3);
+    --dimmest: rgba(240, 240, 250, 0.15);
+    --divider: rgba(240, 240, 250, 0.1);
+    --font: Arial, Verdana, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--black);
+    color: var(--spectral);
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── Navigation ── */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--divider);
+  }
+
+  .nav-brand {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.17px;
+    color: var(--spectral);
+    text-decoration: none;
+    line-height: 0.94;
+  }
+
+  /* SVG wordmark placeholder */
+  .nav-wordmark {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .nav-wordmark-svg {
+    width: 120px;
+    height: 14px;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 1.17px;
+    color: var(--dim);
+    text-decoration: none;
+    line-height: 2;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--spectral); }
+
+  .nav-cta {
+    display: inline-block;
+    background: var(--ghost-bg);
+    color: var(--spectral);
+    padding: 10px 18px;
+    border-radius: 32px;
+    border: 1px solid var(--ghost-border);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.17px;
+    text-decoration: none;
+    line-height: 0.94;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--ghost-hover); }
+
+  /* ── Hero ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 80px 48px;
+    overflow: hidden;
+  }
+
+  /* CSS geometric/gradient art — no external images */
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  /* Dark starfield base */
+  .hero-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(1px 1px at 12% 8%, rgba(240,240,250,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 28% 22%, rgba(240,240,250,0.4) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 43% 6%, rgba(240,240,250,0.7) 0%, transparent 100%),
+      radial-gradient(1px 1px at 57% 18%, rgba(240,240,250,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 71% 9%, rgba(240,240,250,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 83% 25%, rgba(240,240,250,0.4) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 92% 4%, rgba(240,240,250,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 6% 35%, rgba(240,240,250,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 19% 48%, rgba(240,240,250,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 35% 40%, rgba(240,240,250,0.2) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 49% 55%, rgba(240,240,250,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 63% 38%, rgba(240,240,250,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 78% 52%, rgba(240,240,250,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 88% 44%, rgba(240,240,250,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 5% 65%, rgba(240,240,250,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 24% 72%, rgba(240,240,250,0.4) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 38% 80%, rgba(240,240,250,0.2) 0%, transparent 100%),
+      radial-gradient(1px 1px at 55% 68%, rgba(240,240,250,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 69% 77%, rgba(240,240,250,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 82% 63%, rgba(240,240,250,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 95% 75%, rgba(240,240,250,0.6) 0%, transparent 100%),
+      #000000;
+  }
+
+  /* Rocket silhouette via SVG clip path — geometric shape */
+  .hero-rocket {
+    position: absolute;
+    right: 8%;
+    bottom: 0;
+    width: 180px;
+    height: 640px;
+    opacity: 0.18;
+  }
+
+  /* Planet arc — right side */
+  .hero-planet {
+    position: absolute;
+    top: -180px;
+    right: -180px;
+    width: 560px;
+    height: 560px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 38% 42%, rgba(60,60,80,0.9) 0%, rgba(20,20,30,0.8) 50%, rgba(0,0,0,0) 70%);
+    border: 1px solid rgba(240,240,250,0.06);
+  }
+
+  /* Exhaust plume */
+  .hero-plume {
+    position: absolute;
+    right: calc(8% + 50px);
+    bottom: 0;
+    width: 80px;
+    height: 320px;
+    background: linear-gradient(to top,
+      rgba(240,240,250,0.3) 0%,
+      rgba(200,200,220,0.12) 30%,
+      rgba(240,240,250,0.04) 65%,
+      transparent 100%);
+    clip-path: polygon(30% 100%, 50% 0%, 70% 100%);
+    filter: blur(8px);
+  }
+
+  /* Dark overlay for text legibility */
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to right,
+      rgba(0, 0, 0, 0.75) 0%,
+      rgba(0, 0, 0, 0.55) 50%,
+      rgba(0, 0, 0, 0.2) 100%
+    ),
+    linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.8) 0%,
+      rgba(0, 0, 0, 0.1) 40%,
+      transparent 100%
+    );
+    z-index: 1;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 760px;
+  }
+
+  .hero-kicker {
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    color: var(--dim);
+    line-height: 0.94;
+    margin-bottom: 20px;
+  }
+
+  .hero-title {
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.00;
+    letter-spacing: 0.96px;
+    color: var(--spectral);
+    margin-bottom: 24px;
+  }
+
+  .hero-lead {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.70;
+    letter-spacing: 0.3px;
+    color: rgba(240, 240, 250, 0.65);
+    max-width: 560px;
+    margin-bottom: 40px;
+    text-transform: none;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 12px;
+  }
+
+  .btn-ghost {
+    display: inline-block;
+    background: var(--ghost-bg);
+    color: var(--spectral);
+    padding: 14px 24px;
+    border-radius: 32px;
+    border: 1px solid var(--ghost-border);
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.17px;
+    text-decoration: none;
+    cursor: pointer;
+    line-height: 0.94;
+    transition: background 0.2s;
+    text-transform: uppercase;
+  }
+  .btn-ghost:hover { background: var(--ghost-hover); }
+
+  /* ── Section base ── */
+  .section-divider {
+    border: none;
+    border-top: 1px solid var(--divider);
+    margin: 0;
+  }
+
+  .section {
+    padding: 80px 48px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    color: var(--dimmer);
+    line-height: 0.94;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.00;
+    letter-spacing: 0.96px;
+    color: var(--spectral);
+    margin-bottom: 48px;
+  }
+
+  /* ── Recent Updates ── */
+  .updates-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+
+  .update-item {
+    padding: 32px;
+    border: 1px solid var(--divider);
+    position: relative;
+    transition: background 0.2s;
+  }
+  .update-item:hover { background: rgba(240, 240, 250, 0.02); }
+
+  /* Remove double-borders between items */
+  .update-item + .update-item { border-left: none; }
+
+  .update-tag {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--dimmer);
+    line-height: 0.94;
+    margin-bottom: 15px;
+    display: inline-block;
+    padding: 5px 10px;
+    border: 1px solid var(--dimmest);
+    border-radius: 4px;
+  }
+
+  .update-title {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.00;
+    letter-spacing: 0.96px;
+    color: var(--spectral);
+    margin-bottom: 12px;
+  }
+
+  .update-desc {
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.70;
+    letter-spacing: 0.3px;
+    color: var(--dim);
+    margin-bottom: 24px;
+    text-transform: none;
+  }
+
+  .update-link {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.17px;
+    color: var(--spectral);
+    text-decoration: none;
+    border-bottom: 1px solid var(--ghost-border);
+    padding-bottom: 2px;
+    transition: border-color 0.2s;
+  }
+  .update-link:hover { border-color: var(--spectral); }
+
+  /* Update geometric accent */
+  .update-item::before {
+    content: '';
+    display: block;
+    width: 30px;
+    height: 1px;
+    background: var(--dimmest);
+    margin-bottom: 20px;
+  }
+
+  /* ── Quick Links ── */
+  .links-section {
+    padding: 64px 48px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .links-row {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-wrap: wrap;
+  }
+
+  .quick-link {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.17px;
+    color: var(--dim);
+    text-decoration: none;
+    padding: 12px 24px;
+    position: relative;
+    transition: color 0.2s;
+  }
+  .quick-link:hover { color: var(--spectral); }
+
+  .quick-link + .quick-link::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+    height: 12px;
+    background: var(--dimmest);
+  }
+
+  .quick-link:first-child { padding-left: 0; }
+
+  /* ── Subscribe ── */
+  .subscribe-section {
+    position: relative;
+    overflow: hidden;
+    padding: 120px 48px;
+  }
+
+  /* Geometric art background for subscribe */
+  .subscribe-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 50%, rgba(30,30,50,0.6) 0%, rgba(0,0,0,0) 70%),
+      #000;
+  }
+
+  /* Concentric ring decoration */
+  .subscribe-rings {
+    position: absolute;
+    right: -120px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 640px;
+    height: 640px;
+    z-index: 0;
+  }
+
+  .subscribe-content {
+    position: relative;
+    z-index: 2;
+    max-width: 640px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .subscribe-label {
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    color: var(--dimmer);
+    line-height: 0.94;
+    margin-bottom: 20px;
+  }
+
+  .subscribe-title {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.00;
+    letter-spacing: 0.96px;
+    color: var(--spectral);
+    margin-bottom: 16px;
+  }
+
+  .subscribe-sub {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.70;
+    letter-spacing: 0.3px;
+    color: var(--dim);
+    margin-bottom: 40px;
+    text-transform: none;
+  }
+
+  .subscribe-form {
+    display: flex;
+    gap: 0;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .subscribe-input {
+    flex: 1;
+    background: rgba(240, 240, 250, 0.05);
+    color: var(--spectral);
+    border: 1px solid var(--ghost-border);
+    border-right: none;
+    padding: 14px 18px;
+    border-radius: 32px 0 0 32px;
+    font-family: var(--font);
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    outline: none;
+    text-transform: none;
+    transition: border-color 0.2s;
+  }
+  .subscribe-input::placeholder {
+    color: var(--dimmer);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 11px;
+  }
+  .subscribe-input:focus {
+    border-color: var(--spectral);
+    background: rgba(240, 240, 250, 0.08);
+  }
+
+  .subscribe-btn {
+    background: var(--ghost-bg);
+    color: var(--spectral);
+    padding: 14px 24px;
+    border-radius: 0 32px 32px 0;
+    border: 1px solid var(--ghost-border);
+    font-family: var(--font);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.17px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+  .subscribe-btn:hover { background: var(--ghost-hover); }
+
+  .subscribe-note {
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    color: var(--dimmer);
+    margin-top: 16px;
+    text-transform: none;
+    letter-spacing: 0.3px;
+  }
+
+  /* ── Footer ── */
+  .footer {
+    padding: 40px 48px;
+    border-top: 1px solid var(--divider);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .footer-brand {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.17px;
+    color: var(--spectral);
+  }
+
+  .footer-copy {
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    color: var(--dimmer);
+    line-height: 0.94;
+  }
+
+  .footer-social {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    list-style: none;
+  }
+
+  .footer-social a {
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 1.17px;
+    color: var(--dim);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-social a:hover { color: var(--spectral); }
+
+  /* ── Horizontal rule inside footer area ── */
+  .footer-meta {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding-top: 20px;
+    border-top: 1px solid var(--divider);
+    margin-top: 20px;
+  }
+
+  .footer-unsubscribe {
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--dimmer);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-unsubscribe:hover { color: var(--dim); }
+
+  /* ── Responsive ── */
+  @media (max-width: 960px) {
+    .updates-grid { grid-template-columns: 1fr; }
+    .update-item + .update-item { border-left: 1px solid var(--divider); border-top: none; }
+    .hero-title { font-size: 36px; }
+    .section-title { font-size: 24px; }
+    .subscribe-title { font-size: 24px; }
+    .nav { padding: 15px 24px; }
+    .section, .links-section { padding: 56px 24px; }
+    .subscribe-section { padding: 80px 24px; }
+    .footer { padding: 32px 24px; }
+    .hero { padding: 64px 24px; }
+    .hero-planet { display: none; }
+    .hero-rocket { display: none; }
+    .hero-plume { display: none; }
+  }
+
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .hero-title { font-size: 28px; }
+    .subscribe-form { flex-direction: column; }
+    .subscribe-input { border-right: 1px solid var(--ghost-border); border-radius: 32px; }
+    .subscribe-btn { border-radius: 32px; }
+    .footer { flex-direction: column; align-items: flex-start; }
+    .subscribe-rings { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── Navigation ── -->
+<nav class="nav">
+  <a class="nav-brand" href="#">
+    <svg class="nav-wordmark-svg" viewBox="0 0 120 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SpaceX">
+      <!-- SpaceX lettering in geometric uppercase style -->
+      <!-- S -->
+      <path d="M0 11h5.5c.8 0 1.5-.7 1.5-1.5S6.3 8 5.5 8H2C.9 8 0 7.1 0 6V3C0 1.3 1.3 0 3 0h6v2H3C2.4 2 2 2.4 2 3v3c0 .6.4 1 1 1h3.5C7.9 7 9 8.1 9 9.5S7.9 12 6.5 12H0v-1z" fill="#f0f0fa"/>
+      <!-- P -->
+      <path d="M11 12V0h5c1.7 0 3 1.3 3 3v3c0 1.7-1.3 3-3 3h-3v3h-2zm2-5h3c.6 0 1-.4 1-1V3c0-.6-.4-1-1-1h-3v5z" fill="#f0f0fa"/>
+      <!-- A -->
+      <path d="M28 12h-2l-1-3h-5l-1 3h-2L21 0h3l4 12zm-4.5-5L22 3l-1.5 4h3z" fill="#f0f0fa"/>
+      <!-- C -->
+      <path d="M30 9.5C30 11 31.3 12 33 12h5v-2h-5c-.6 0-1-.4-1-1V3c0-.6.4-1 1-1h5V0h-5C31.3 0 30 1 30 2.5v7z" fill="#f0f0fa"/>
+      <!-- E -->
+      <path d="M40 12V0h8v2h-6v3h5v2h-5v3h6v2h-8z" fill="#f0f0fa"/>
+      <!-- X -->
+      <path d="M52 12l-4-5-4 5h-2.5L47 6 41.5 0H44l3.5 4.5L51 0h2.5L48 6l5.5 6H52z" fill="#f0f0fa"/>
+    </svg>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#">Archive</a></li>
+    <li><a href="#">Subscribe</a></li>
+    <li><a href="#">About</a></li>
+  </ul>
+  <a class="nav-cta" href="#">Subscribe</a>
+</nav>
+
+<!-- ── Hero ── -->
+<section class="hero">
+  <div class="hero-bg"></div>
+
+  <!-- Planet ring arc -->
+  <div class="hero-planet"></div>
+
+  <!-- Rocket silhouette (SVG geometric) -->
+  <svg class="hero-rocket" viewBox="0 0 180 640" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <!-- Rocket body -->
+    <ellipse cx="90" cy="120" rx="30" ry="80" fill="rgba(240,240,250,0.9)"/>
+    <!-- Nose cone -->
+    <path d="M60 120 Q90 0 120 120 Z" fill="rgba(240,240,250,0.9)"/>
+    <!-- Main body -->
+    <rect x="60" y="120" width="60" height="340" fill="rgba(240,240,250,0.85)"/>
+    <!-- Fins -->
+    <path d="M60 400 L20 500 L60 460 Z" fill="rgba(240,240,250,0.7)"/>
+    <path d="M120 400 L160 500 L120 460 Z" fill="rgba(240,240,250,0.7)"/>
+    <!-- Engine nozzle -->
+    <path d="M70 460 L60 520 L120 520 L110 460 Z" fill="rgba(240,240,250,0.6)"/>
+    <!-- Window -->
+    <circle cx="90" cy="200" r="14" fill="rgba(0,0,0,0.6)" stroke="rgba(240,240,250,0.4)" stroke-width="2"/>
+    <!-- Grid lines / panel detail -->
+    <line x1="90" y1="120" x2="90" y2="460" stroke="rgba(0,0,0,0.3)" stroke-width="1"/>
+    <line x1="60" y1="260" x2="120" y2="260" stroke="rgba(0,0,0,0.2)" stroke-width="0.5"/>
+    <line x1="60" y1="320" x2="120" y2="320" stroke="rgba(0,0,0,0.2)" stroke-width="0.5"/>
+    <line x1="60" y1="380" x2="120" y2="380" stroke="rgba(0,0,0,0.2)" stroke-width="0.5"/>
+  </svg>
+
+  <!-- Exhaust plume -->
+  <div class="hero-plume"></div>
+
+  <!-- Legibility overlay -->
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <p class="hero-kicker">Issue #24 · April 17, 2026</p>
+    <h1 class="hero-title">The State of<br>Design Systems<br>in 2026</h1>
+    <p class="hero-lead">
+      From token architecture to AI-assisted component generation — we survey
+      the tools, workflows, and decisions shaping how the industry builds
+      at scale. Inside this issue: how teams are navigating complexity without
+      losing velocity.
+    </p>
+    <div class="hero-actions">
+      <a class="btn-ghost" href="#">Read Issue</a>
+      <a class="btn-ghost" href="#">Subscribe</a>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ── Recent Updates ── -->
+<section class="section">
+  <div class="section-label">01 / Recent Updates</div>
+  <h2 class="section-title">From This Issue</h2>
+
+  <div class="updates-grid">
+    <!-- Update 1 -->
+    <div class="update-item">
+      <span class="update-tag">Product Launch</span>
+      <h3 class="update-title">Shipping Token Studio V2</h3>
+      <p class="update-desc">
+        The second major release of Token Studio brings multi-dimensional
+        theming, semantic alias resolution, and a restructured export pipeline
+        built for design-to-code continuity.
+      </p>
+      <a class="update-link" href="#">Read More</a>
+    </div>
+
+    <!-- Update 2 -->
+    <div class="update-item">
+      <span class="update-tag">Engineering</span>
+      <h3 class="update-title">Inside Our New Rendering Pipeline</h3>
+      <p class="update-desc">
+        A deep dive into how our team rebuilt the component rendering engine
+        from scratch — trading React subtree reconciliation for a
+        signal-driven incremental model that cuts re-render cost by 60%.
+      </p>
+      <a class="update-link" href="#">Read More</a>
+    </div>
+
+    <!-- Update 3 -->
+    <div class="update-item">
+      <span class="update-tag">Community</span>
+      <h3 class="update-title">Voices From Our Monthly Meetup</h3>
+      <p class="update-desc">
+        Fourteen practitioners joined April's virtual roundtable. Key themes:
+        contribution governance, AI-generated component review, and the
+        tension between velocity and coherence in large-scale systems.
+      </p>
+      <a class="update-link" href="#">Read More</a>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ── Quick Links ── -->
+<section class="links-section">
+  <nav class="links-row" aria-label="Quick links">
+    <a class="quick-link" href="#">Documentation</a>
+    <a class="quick-link" href="#">Changelog</a>
+    <a class="quick-link" href="#">Events</a>
+    <a class="quick-link" href="#">Careers</a>
+    <a class="quick-link" href="#">RSS Feed</a>
+  </nav>
+</section>
+
+<hr class="section-divider">
+
+<!-- ── Subscribe ── -->
+<section class="subscribe-section">
+  <div class="subscribe-bg"></div>
+
+  <!-- Concentric rings (SVG) -->
+  <svg class="subscribe-rings" viewBox="0 0 640 640" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <circle cx="320" cy="320" r="300" stroke="rgba(240,240,250,0.04)" stroke-width="1"/>
+    <circle cx="320" cy="320" r="240" stroke="rgba(240,240,250,0.04)" stroke-width="1"/>
+    <circle cx="320" cy="320" r="180" stroke="rgba(240,240,250,0.05)" stroke-width="1"/>
+    <circle cx="320" cy="320" r="120" stroke="rgba(240,240,250,0.06)" stroke-width="1"/>
+    <circle cx="320" cy="320" r="60" stroke="rgba(240,240,250,0.07)" stroke-width="1"/>
+    <!-- Cross hairs -->
+    <line x1="0" y1="320" x2="640" y2="320" stroke="rgba(240,240,250,0.03)" stroke-width="1"/>
+    <line x1="320" y1="0" x2="320" y2="640" stroke="rgba(240,240,250,0.03)" stroke-width="1"/>
+  </svg>
+
+  <div class="subscribe-content">
+    <p class="subscribe-label">Newsletter</p>
+    <h2 class="subscribe-title">Get Weekly Insights<br>Delivered to Your Inbox</h2>
+    <p class="subscribe-sub">
+      Every Friday: curated design system news, deep technical reads,
+      and community highlights — no noise, no filler.
+    </p>
+    <form class="subscribe-form" onsubmit="return false;">
+      <input
+        class="subscribe-input"
+        type="email"
+        placeholder="Your email address"
+        autocomplete="email"
+        aria-label="Email address"
+      >
+      <button class="subscribe-btn" type="submit">Subscribe</button>
+    </form>
+    <p class="subscribe-note">No spam. Unsubscribe at any time.</p>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ── Footer ── -->
+<footer class="footer">
+  <span class="footer-brand">SpaceX Design</span>
+
+  <ul class="footer-social">
+    <li><a href="#">Twitter</a></li>
+    <li><a href="#">GitHub</a></li>
+    <li><a href="#">LinkedIn</a></li>
+  </ul>
+
+  <div class="footer-meta">
+    <span class="footer-copy">© 2026 SpaceX. All rights reserved.</span>
+    <a class="footer-unsubscribe" href="#">Unsubscribe</a>
+  </div>
+</footer>
+
+</body>
+</html>

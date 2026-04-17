@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spotify Design — Issue #24 · The State of Design Systems in 2026</title>
+<style>
+  :root {
+    --bg:            #121212;
+    --surface:       #181818;
+    --mid:           #1f1f1f;
+    --card:          #252525;
+    --green:         #1ed760;
+    --green-border:  #1db954;
+    --white:         #ffffff;
+    --silver:        #b3b3b3;
+    --near-white:    #cbcbcb;
+    --muted:         #7c7c7c;
+    --border:        #4d4d4d;
+    --light-border:  #7c7c7c;
+    --info:          #539df5;
+    --shadow-heavy:  rgba(0,0,0,0.5) 0px 8px 24px;
+    --shadow-med:    rgba(0,0,0,0.3) 0px 8px 8px;
+    --inset-border:  rgb(18,18,18) 0px 1px 0px, rgb(124,124,124) 0px 0px 0px 1px inset;
+    --font:          SpotifyMixUI, CircularSp-Arab, CircularSp-Hebr, CircularSp-Cyrl, CircularSp-Grek, CircularSp-Deva, "Helvetica Neue", helvetica, arial, "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, "MS Gothic", sans-serif;
+    --font-title:    SpotifyMixUITitle, CircularSp-Arab, CircularSp-Hebr, CircularSp-Cyrl, CircularSp-Grek, CircularSp-Deva, "Helvetica Neue", helvetica, arial, sans-serif;
+  }
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: var(--font);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* ─── NAV ─────────────────────────────────────────────────────── */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--surface);
+    box-shadow: var(--shadow-heavy);
+  }
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+  .nav-logo {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+  }
+  .nav-name {
+    font-family: var(--font-title);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: -0.3px;
+  }
+  .nav-name span { color: var(--green); }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    list-style: none;
+  }
+  .nav-links a {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 9999px;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--silver);
+    text-decoration: none;
+    transition: color 0.15s, background 0.15s;
+  }
+  .nav-links a:hover {
+    color: var(--white);
+    background: var(--mid);
+  }
+  .nav-links a.active {
+    background: var(--mid);
+    color: var(--white);
+    font-weight: 700;
+  }
+  .nav-subscribe {
+    display: inline-block;
+    background: var(--green);
+    color: #000000;
+    padding: 8px 20px;
+    border-radius: 500px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+    white-space: nowrap;
+    transition: transform 0.1s, background 0.15s;
+  }
+  .nav-subscribe:hover {
+    background: #1fdf64;
+    transform: scale(1.02);
+  }
+
+  /* ─── LAYOUT WRAPPER ──────────────────────────────────────────── */
+  .page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px 80px;
+  }
+
+  /* ─── HERO ────────────────────────────────────────────────────── */
+  .hero {
+    padding: 72px 0 64px;
+    display: grid;
+    grid-template-columns: 1fr 480px;
+    gap: 48px;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .hero-content {}
+  .hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--mid);
+    border-radius: 9999px;
+    padding: 4px 14px 4px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--silver);
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+    margin-bottom: 20px;
+  }
+  .hero-kicker-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--green);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .hero-title {
+    font-family: var(--font-title);
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+    color: var(--white);
+    margin-bottom: 20px;
+  }
+  .hero-title em {
+    font-style: normal;
+    color: var(--green);
+  }
+  .hero-lead {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--near-white);
+    max-width: 520px;
+    margin-bottom: 32px;
+  }
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    display: inline-block;
+    background: var(--green);
+    color: #000000;
+    padding: 12px 28px;
+    border-radius: 500px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+    transition: transform 0.1s, background 0.15s;
+    border: none;
+    cursor: pointer;
+  }
+  .btn-primary:hover { background: #1fdf64; transform: scale(1.02); }
+  .btn-ghost {
+    display: inline-block;
+    background: transparent;
+    color: var(--white);
+    padding: 11px 28px;
+    border-radius: 9999px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+    border: 1px solid var(--light-border);
+    transition: border-color 0.15s, color 0.15s;
+    cursor: pointer;
+  }
+  .btn-ghost:hover { border-color: var(--white); }
+
+  /* Hero visual */
+  .hero-visual {
+    position: relative;
+    height: 360px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--shadow-heavy);
+  }
+  .hero-visual-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #0d2b1a 0%, #122a22 30%, #1a1a2e 60%, #121212 100%);
+  }
+  /* Waveform bars decoration */
+  .hero-waveform {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 160px;
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    padding: 0 24px 24px;
+    opacity: 0.35;
+  }
+  .hero-waveform-bar {
+    flex: 1;
+    background: var(--green);
+    border-radius: 2px 2px 0 0;
+    min-height: 4px;
+  }
+  /* Floating circles decoration */
+  .hero-circle-1 {
+    position: absolute;
+    top: 40px;
+    right: 40px;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #1ed760 0%, #0d7a32 50%, transparent 75%);
+    opacity: 0.6;
+  }
+  .hero-circle-2 {
+    position: absolute;
+    top: 100px;
+    left: 60px;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #539df5 0%, #1a3a6e 60%, transparent 80%);
+    opacity: 0.4;
+  }
+  .hero-circle-3 {
+    position: absolute;
+    bottom: 80px;
+    right: 80px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 40%, #ffa42b 0%, #7a4200 60%, transparent 80%);
+    opacity: 0.35;
+  }
+  .hero-visual-label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+  }
+  .hero-visual-issue {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--silver);
+    margin-bottom: 8px;
+  }
+  .hero-visual-num {
+    font-family: var(--font-title);
+    font-size: 72px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1;
+    opacity: 0.08;
+    user-select: none;
+  }
+  .hero-visual-tag {
+    display: inline-block;
+    background: rgba(30, 215, 96, 0.15);
+    border: 1px solid rgba(30, 215, 96, 0.3);
+    color: var(--green);
+    border-radius: 9999px;
+    padding: 4px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+    margin-top: 12px;
+  }
+
+  /* ─── SECTION UTILITIES ───────────────────────────────────────── */
+  .section { padding: 56px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .section:last-of-type { border-bottom: none; }
+  .section-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .section-heading {
+    font-family: var(--font-title);
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 32px;
+  }
+
+  /* ─── RECENT UPDATES ──────────────────────────────────────────── */
+  .updates-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .update-card {
+    background: var(--surface);
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: var(--shadow-med);
+    transition: background 0.2s, box-shadow 0.2s, transform 0.15s;
+    cursor: pointer;
+  }
+  .update-card:hover {
+    background: var(--card);
+    box-shadow: var(--shadow-heavy);
+    transform: translateY(-2px);
+  }
+  .update-tag {
+    display: inline-block;
+    border-radius: 2px;
+    padding: 2px 8px;
+    font-size: 10.5px;
+    font-weight: 600;
+    text-transform: capitalize;
+    margin-bottom: 14px;
+    letter-spacing: 0.3px;
+  }
+  .update-tag--product  { background: rgba(30,215,96,0.12);  color: var(--green); }
+  .update-tag--eng      { background: rgba(83,157,245,0.12); color: var(--info); }
+  .update-tag--community{ background: rgba(255,164,43,0.12); color: #ffa42b; }
+  .update-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 10px;
+    color: var(--white);
+  }
+  .update-card p {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--silver);
+    line-height: 1.5;
+    margin-bottom: 20px;
+  }
+  .update-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .update-date {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--muted);
+  }
+  .update-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--green);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+    transition: opacity 0.15s;
+  }
+  .update-link:hover { opacity: 0.75; }
+  .update-link svg { width: 10px; height: 10px; }
+
+  /* ─── QUICK LINKS ─────────────────────────────────────────────── */
+  .quicklinks-wrap {
+    background: var(--mid);
+    border-radius: 8px;
+    padding: 32px 40px;
+    box-shadow: var(--shadow-med);
+  }
+  .quicklinks-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    list-style: none;
+  }
+  .quicklinks-list a {
+    display: inline-block;
+    background: var(--surface);
+    color: var(--silver);
+    padding: 8px 20px;
+    border-radius: 9999px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: color 0.15s, border-color 0.15s, background 0.15s;
+  }
+  .quicklinks-list a:hover {
+    color: var(--white);
+    border-color: var(--border);
+    background: var(--card);
+  }
+  .quicklinks-divider {
+    border: none;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    margin: 28px 0;
+  }
+  .quicklinks-meta {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .quicklinks-meta a {
+    color: var(--silver);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    transition: color 0.15s;
+  }
+  .quicklinks-meta a:hover { color: var(--white); }
+
+  /* ─── SUBSCRIBE MODULE ────────────────────────────────────────── */
+  .subscribe-section { padding: 56px 0; }
+  .subscribe-box {
+    background: var(--surface);
+    border-radius: 8px;
+    padding: 48px 56px;
+    box-shadow: var(--shadow-heavy);
+    display: grid;
+    grid-template-columns: 1fr 440px;
+    gap: 48px;
+    align-items: center;
+  }
+  .subscribe-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .subscribe-heading {
+    font-family: var(--font-title);
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+  .subscribe-heading em {
+    font-style: normal;
+    color: var(--green);
+  }
+  .subscribe-sub {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--silver);
+    line-height: 1.6;
+  }
+  .subscribe-stats {
+    display: flex;
+    gap: 32px;
+    margin-top: 24px;
+  }
+  .subscribe-stat-val {
+    font-family: var(--font-title);
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 2px;
+  }
+  .subscribe-stat-lbl {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--muted);
+  }
+  .subscribe-form {}
+  .subscribe-form-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--silver);
+    margin-bottom: 8px;
+  }
+  .subscribe-input-row {
+    display: flex;
+    gap: 8px;
+  }
+  .subscribe-input {
+    flex: 1;
+    background: var(--mid);
+    color: var(--white);
+    border: none;
+    padding: 14px 20px;
+    border-radius: 500px;
+    font-family: var(--font);
+    font-size: 14px;
+    font-weight: 400;
+    outline: none;
+    box-shadow: var(--inset-border);
+    transition: box-shadow 0.15s;
+  }
+  .subscribe-input::placeholder { color: var(--muted); }
+  .subscribe-input:focus { box-shadow: 0 0 0 2px var(--green); }
+  .subscribe-btn {
+    background: var(--green);
+    color: #000000;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 500px;
+    font-family: var(--font);
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s, transform 0.1s;
+  }
+  .subscribe-btn:hover { background: #1fdf64; transform: scale(1.02); }
+  .subscribe-note {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--muted);
+    margin-top: 12px;
+    line-height: 1.5;
+  }
+  .subscribe-note a {
+    color: var(--muted);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  /* ─── FOOTER ──────────────────────────────────────────────────── */
+  footer {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 40px 32px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .footer-brand-name {
+    font-family: var(--font-title);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--white);
+  }
+  .footer-brand-name span { color: var(--green); }
+  .footer-meta {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .footer-meta a {
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  .footer-meta a:hover { color: var(--silver); }
+  .footer-sep { color: var(--border); }
+  .footer-socials {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .footer-social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--mid);
+    color: var(--silver);
+    text-decoration: none;
+    transition: background 0.15s, color 0.15s;
+  }
+  .footer-social-link:hover {
+    background: var(--card);
+    color: var(--white);
+  }
+  .footer-social-link svg {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+  }
+
+  /* ─── RESPONSIVE ──────────────────────────────────────────────── */
+  @media (max-width: 1024px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-visual { height: 260px; }
+    .updates-grid { grid-template-columns: 1fr 1fr; }
+    .subscribe-box { grid-template-columns: 1fr; padding: 36px; }
+  }
+  @media (max-width: 768px) {
+    .page { padding: 0 20px 60px; }
+    .nav-inner { padding: 0 20px; }
+    .nav-links { display: none; }
+    footer { padding: 32px 20px; }
+    .hero { padding: 48px 0 40px; }
+    .hero-title { font-size: 28px; }
+    .updates-grid { grid-template-columns: 1fr; }
+    .subscribe-input-row { flex-direction: column; }
+    .subscribe-btn { border-radius: 500px; }
+    .quicklinks-wrap { padding: 24px; }
+    .footer-inner { flex-direction: column; align-items: flex-start; gap: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── NAVIGATION ────────────────────────────────────────────────── -->
+<nav class="nav" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="nav-brand" href="#">
+      <!-- Spotify-style logo mark: circle with sound waves -->
+      <svg class="nav-logo" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="16" cy="16" r="16" fill="#1ed760"/>
+        <path d="M8 12.5c4.5-1.5 9.5-1.5 14 0" stroke="#000" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M9.5 16.5c3.5-1.2 8-1.2 12 0" stroke="#000" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M11 20.5c2.5-0.8 6-0.8 9 0" stroke="#000" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      <span class="nav-name"><span>Spotify</span> Design</span>
+    </a>
+    <ul class="nav-links" role="list">
+      <li><a href="#updates">Updates</a></li>
+      <li><a href="#links">Documentation</a></li>
+      <li><a href="javascript:void(0)" class="active">Issue #24</a></li>
+      <li><a href="javascript:void(0)">Archive</a></li>
+    </ul>
+    <a class="nav-subscribe" href="#subscribe">Subscribe</a>
+  </div>
+</nav>
+
+<!-- ─── PAGE WRAPPER ──────────────────────────────────────────────── -->
+<div class="page">
+
+  <!-- ─── HERO ───────────────────────────────────────────────────── -->
+  <section class="hero" aria-label="Hero">
+    <div class="hero-content">
+      <div class="hero-kicker">
+        <span class="hero-kicker-dot" aria-hidden="true"></span>
+        Issue #24 &middot; April 17, 2026
+      </div>
+      <h1 class="hero-title">The State of<br><em>Design Systems</em><br>in 2026</h1>
+      <p class="hero-lead">
+        Tokens are standardized, AI-assisted component generation is real, and cross-platform parity has never been closer — yet teams still wrestle with governance, documentation debt, and the gap between design intent and shipped code. This issue maps the landscape.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#updates">Read This Issue</a>
+        <a class="btn-ghost" href="javascript:void(0)">Browse Archive</a>
+      </div>
+    </div>
+    <!-- Decorative visual — pure CSS/SVG, no external images -->
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hero-visual-bg"></div>
+      <!-- Waveform bars -->
+      <div class="hero-waveform">
+        <div class="hero-waveform-bar" style="height:20%"></div>
+        <div class="hero-waveform-bar" style="height:40%"></div>
+        <div class="hero-waveform-bar" style="height:65%"></div>
+        <div class="hero-waveform-bar" style="height:85%"></div>
+        <div class="hero-waveform-bar" style="height:70%"></div>
+        <div class="hero-waveform-bar" style="height:55%"></div>
+        <div class="hero-waveform-bar" style="height:90%"></div>
+        <div class="hero-waveform-bar" style="height:75%"></div>
+        <div class="hero-waveform-bar" style="height:100%"></div>
+        <div class="hero-waveform-bar" style="height:80%"></div>
+        <div class="hero-waveform-bar" style="height:60%"></div>
+        <div class="hero-waveform-bar" style="height:45%"></div>
+        <div class="hero-waveform-bar" style="height:70%"></div>
+        <div class="hero-waveform-bar" style="height:50%"></div>
+        <div class="hero-waveform-bar" style="height:35%"></div>
+        <div class="hero-waveform-bar" style="height:20%"></div>
+        <div class="hero-waveform-bar" style="height:15%"></div>
+        <div class="hero-waveform-bar" style="height:30%"></div>
+        <div class="hero-waveform-bar" style="height:50%"></div>
+        <div class="hero-waveform-bar" style="height:40%"></div>
+        <div class="hero-waveform-bar" style="height:25%"></div>
+        <div class="hero-waveform-bar" style="height:10%"></div>
+        <div class="hero-waveform-bar" style="height:18%"></div>
+        <div class="hero-waveform-bar" style="height:30%"></div>
+      </div>
+      <!-- Floating circles -->
+      <div class="hero-circle-1"></div>
+      <div class="hero-circle-2"></div>
+      <div class="hero-circle-3"></div>
+      <!-- Center label -->
+      <div class="hero-visual-label">
+        <div class="hero-visual-num">24</div>
+        <div class="hero-visual-issue">Design Weekly</div>
+        <div class="hero-visual-tag">New Issue</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── RECENT UPDATES ─────────────────────────────────────────── -->
+  <section class="section" id="updates" aria-label="Recent updates">
+    <div class="section-eyebrow">Recent Updates</div>
+    <h2 class="section-heading">From the Team</h2>
+    <div class="updates-grid">
+
+      <article class="update-card">
+        <span class="update-tag update-tag--product">Product</span>
+        <h3>Shipping Token Studio v2</h3>
+        <p>
+          After six months of internal testing, Token Studio v2 is now available to all teams.
+          The new engine brings multi-dimensional aliasing, dark mode automation, and a Figma
+          plugin that syncs directly to your repo — no JSON wrangling required.
+        </p>
+        <div class="update-meta">
+          <span class="update-date">Apr 14, 2026</span>
+          <a class="update-link" href="javascript:void(0)">
+            Read more
+            <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 5h8M5.5 1.5L9 5l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="update-card">
+        <span class="update-tag update-tag--eng">Engineering</span>
+        <h3>Inside Our New Rendering Pipeline</h3>
+        <p>
+          We rewrote the component rendering layer from scratch using a virtual-DOM-less
+          approach. The result: 40% faster initial paint, sub-100ms interaction latency,
+          and a bundle that's 30% smaller than before. Here's how it works.
+        </p>
+        <div class="update-meta">
+          <span class="update-date">Apr 10, 2026</span>
+          <a class="update-link" href="javascript:void(0)">
+            Read more
+            <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 5h8M5.5 1.5L9 5l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="update-card">
+        <span class="update-tag update-tag--community">Community</span>
+        <h3>Voices from Our Monthly Meetup</h3>
+        <p>
+          Over 300 designers and engineers joined our April meetup. Key themes: AI-generated
+          component variants, cross-platform token parity, and the perennial challenge of
+          keeping documentation alive. We compiled the top takeaways here.
+        </p>
+        <div class="update-meta">
+          <span class="update-date">Apr 7, 2026</span>
+          <a class="update-link" href="javascript:void(0)">
+            Read more
+            <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 5h8M5.5 1.5L9 5l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          </a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ─── QUICK LINKS ────────────────────────────────────────────── -->
+  <section class="section" id="links" aria-label="Quick links">
+    <div class="section-eyebrow">Quick Links</div>
+    <h2 class="section-heading">Explore & Connect</h2>
+    <div class="quicklinks-wrap">
+      <ul class="quicklinks-list" role="list">
+        <li><a href="javascript:void(0)">Documentation</a></li>
+        <li><a href="javascript:void(0)">Changelog</a></li>
+        <li><a href="javascript:void(0)">Events</a></li>
+        <li><a href="javascript:void(0)">Careers</a></li>
+        <li><a href="javascript:void(0)">RSS Feed</a></li>
+      </ul>
+      <hr class="quicklinks-divider" aria-hidden="true">
+      <p class="quicklinks-meta">
+        Spotify Design is published weekly by the Spotify design team.&nbsp;
+        Questions or pitches? Reach us at <a href="mailto:design@spotify.com">design@spotify.com</a>.
+        Past issues are available in the <a href="javascript:void(0)">Archive</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- ─── SUBSCRIBE ──────────────────────────────────────────────── -->
+  <section class="subscribe-section" id="subscribe" aria-label="Subscribe">
+    <div class="subscribe-box">
+      <div>
+        <div class="subscribe-label">Newsletter</div>
+        <h2 class="subscribe-heading">
+          Get <em>weekly insights</em><br>delivered to your inbox
+        </h2>
+        <p class="subscribe-sub">
+          Every Thursday: product updates, deep engineering dives, and community voices
+          from the people building Spotify's design system.
+        </p>
+        <div class="subscribe-stats">
+          <div>
+            <div class="subscribe-stat-val">12k+</div>
+            <div class="subscribe-stat-lbl">Subscribers</div>
+          </div>
+          <div>
+            <div class="subscribe-stat-val">48%</div>
+            <div class="subscribe-stat-lbl">Open rate</div>
+          </div>
+          <div>
+            <div class="subscribe-stat-val">24</div>
+            <div class="subscribe-stat-lbl">Issues</div>
+          </div>
+        </div>
+      </div>
+      <div class="subscribe-form">
+        <label class="subscribe-form-label" for="subscribe-email">Your email address</label>
+        <div class="subscribe-input-row">
+          <input
+            class="subscribe-input"
+            id="subscribe-email"
+            type="email"
+            placeholder="name@example.com"
+            autocomplete="email"
+          >
+          <button class="subscribe-btn" type="button">Subscribe</button>
+        </div>
+        <p class="subscribe-note">
+          No spam. Unsubscribe at any time.
+          Read our <a href="javascript:void(0)">Privacy Policy</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /page -->
+
+<!-- ─── FOOTER ────────────────────────────────────────────────────── -->
+<footer role="contentinfo">
+  <div class="footer-inner">
+    <a class="footer-brand" href="#">
+      <svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="16" cy="16" r="16" fill="#1ed760"/>
+        <path d="M8 12.5c4.5-1.5 9.5-1.5 14 0" stroke="#000" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M9.5 16.5c3.5-1.2 8-1.2 12 0" stroke="#000" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M11 20.5c2.5-0.8 6-0.8 9 0" stroke="#000" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      <span class="footer-brand-name"><span>Spotify</span> Design</span>
+    </a>
+
+    <div class="footer-meta">
+      <span>&copy; 2026 Spotify AB</span>
+      <span class="footer-sep" aria-hidden="true">&middot;</span>
+      <a href="javascript:void(0)">Privacy</a>
+      <span class="footer-sep" aria-hidden="true">&middot;</span>
+      <a href="javascript:void(0)">Terms</a>
+      <span class="footer-sep" aria-hidden="true">&middot;</span>
+      <a href="javascript:void(0)">Archive</a>
+    </div>
+
+    <div class="footer-socials">
+      <!-- Twitter / X -->
+      <a class="footer-social-link" href="javascript:void(0)" aria-label="Twitter">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+      </a>
+      <!-- GitHub -->
+      <a class="footer-social-link" href="javascript:void(0)" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
+        </svg>
+      </a>
+      <!-- LinkedIn -->
+      <a class="footer-social-link" href="javascript:void(0)" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
